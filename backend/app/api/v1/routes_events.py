@@ -44,7 +44,8 @@ async def _ingest_event(org: Organization, user: User, body: EventIngestRequest)
         DLPCustomPattern.is_active == True,
     ).to_list()
     custom_rules = [(p.name, p.pattern, p.severity) for p in custom]
-    scan = scan_prompt(body.prompt_text, custom_rules)
+    sensitivity = (org.settings or {}).get("dlp_sensitivity", "medium")
+    scan = scan_prompt(body.prompt_text, custom_rules, sensitivity=sensitivity)
     lineage_label = None
     if body.clipboard_lineage and body.clipboard_lineage.status == "resolved":
         lineage_label = body.clipboard_lineage.sensitivity_label
@@ -137,6 +138,8 @@ async def ingest_event(
     user = await User.find_one(User.user_token == body.user_token, User.org_id == org.id)
     if not user:
         raise HTTPException(status_code=401, detail={"error": {"code": "INVALID_CREDENTIALS", "message": "Invalid user token"}})
+    if user.status != "active":
+        raise HTTPException(status_code=403, detail={"error": {"code": "FORBIDDEN", "message": "User is not active"}})
 
     user.last_active_at = datetime.utcnow()
     await user.save()
@@ -221,19 +224,24 @@ async def update_event_response(
     user = await User.find_one(User.user_token == body.user_token, User.org_id == org.id)
     if not user:
         raise HTTPException(status_code=401, detail={"error": {"code": "INVALID_CREDENTIALS", "message": "Invalid user token"}})
+    if user.status != "active":
+        raise HTTPException(status_code=403, detail={"error": {"code": "FORBIDDEN", "message": "User is not active"}})
     try:
         e = await Event.get(PydanticObjectId(event_id))
     except Exception:
         raise HTTPException(status_code=404, detail={"error": {"code": "NOT_FOUND", "message": "Event not found"}})
     if not e or e.org_id != org.id:
         raise HTTPException(status_code=404, detail={"error": {"code": "NOT_FOUND", "message": "Event not found"}})
+    if e.user_id != user.id:
+        raise HTTPException(status_code=403, detail={"error": {"code": "FORBIDDEN", "message": "Only the event owner can attach a response"}})
 
     custom = await DLPCustomPattern.find(
         DLPCustomPattern.org_id == org.id,
         DLPCustomPattern.is_active == True,
     ).to_list()
     custom_rules = [(p.name, p.pattern, p.severity) for p in custom]
-    scan = scan_prompt(body.response_text, custom_rules)
+    sensitivity = (org.settings or {}).get("dlp_sensitivity", "medium")
+    scan = scan_prompt(body.response_text, custom_rules, sensitivity=sensitivity)
 
     e.response_text = body.response_text[:50000]
     e.response_risk_level = scan.risk_level
@@ -291,6 +299,9 @@ async def update_event_status(
         raise HTTPException(status_code=404, detail={"error": {"code": "NOT_FOUND", "message": "Event not found"}})
     if not e or e.org_id != current.org_id:
         raise HTTPException(status_code=404, detail={"error": {"code": "NOT_FOUND", "message": "Event not found"}})
+    allowed = {"clean", "flagged", "reviewed", "closed"}
+    if body.status not in allowed:
+        raise HTTPException(status_code=400, detail={"error": {"code": "VALIDATION_ERROR", "message": "Invalid event status"}})
     e.status = body.status
     await e.save()
     u = await User.get(e.user_id) if e.user_id else None

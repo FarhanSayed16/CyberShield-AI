@@ -40,7 +40,6 @@ def _policy_bundle(org: Organization) -> dict:
         "anonymize_mode": s.get("anonymize_mode", "off"),
         "submit_mode": submit_mode,
         "block_threshold": block_threshold,
-        "alert_email": s.get("alert_email") or "",
         "notify_on_critical": bool(s.get("notify_on_critical", True)),
         "daily_digest": bool(s.get("daily_digest", False)),
         "shadow_ai_threshold": s.get("shadow_ai_threshold", 65),
@@ -60,7 +59,7 @@ async def get_org(current: User = Depends(get_current_user)):
     ).count()
     total_users = await User.find(User.org_id == org.id).count()
     alerts_open = await Alert.find(Alert.org_id == org.id, Alert.status == "open").count()
-    data = org_public(org)
+    data = org_public(org, include_secrets=current.role == "admin")
     data["stats"] = {
         "total_users": total_users,
         "prompts_today": prompts_today,
@@ -76,7 +75,19 @@ async def update_org(body: OrgSettingsUpdate, admin: User = Depends(require_admi
     if body.name:
         org.name = body.name
     if body.settings:
-        org.settings = {**org.settings, **body.settings}
+        protected = {
+            "submit_mode",
+            "block_threshold",
+            "alert_email",
+            "notify_on_critical",
+            "daily_digest",
+            "last_digest_at",
+            "stripe_event_ids",
+            "policy_version",
+            "dlp_sensitivity",
+        }
+        safe = {k: v for k, v in body.settings.items() if k not in protected}
+        org.settings = {**(org.settings or {}), **safe}
     org.updated_at = datetime.utcnow()
     await org.save()
     return org_public(org)
@@ -85,7 +96,10 @@ async def update_org(body: OrgSettingsUpdate, admin: User = Depends(require_admi
 @router.get("/policies")
 async def get_policies(current: User = Depends(get_current_user)):
     org = await Organization.get(current.org_id)
-    return _policy_bundle(org)
+    bundle = _policy_bundle(org)
+    if current.role == "admin":
+        bundle["alert_email"] = (org.settings or {}).get("alert_email") or ""
+    return bundle
 
 
 @router.put("/policies")
@@ -113,7 +127,13 @@ async def update_policies(body: OrgPoliciesUpdate, admin: User = Depends(require
             raise HTTPException(status_code=400, detail={"error": {"code": "VALIDATION_ERROR", "message": "block_threshold must be high or critical"}})
         settings["block_threshold"] = body.block_threshold
     if body.alert_email is not None:
-        settings["alert_email"] = body.alert_email.strip()
+        email = body.alert_email.strip()
+        if email and ("@" not in email or "." not in email.split("@")[-1]):
+            raise HTTPException(
+                status_code=400,
+                detail={"error": {"code": "VALIDATION_ERROR", "message": "alert_email must be a valid email address"}},
+            )
+        settings["alert_email"] = email
     if body.notify_on_critical is not None:
         settings["notify_on_critical"] = body.notify_on_critical
     if body.daily_digest is not None:
@@ -122,7 +142,10 @@ async def update_policies(body: OrgPoliciesUpdate, admin: User = Depends(require
     org.settings = settings
     org.updated_at = datetime.utcnow()
     await org.save()
-    return _policy_bundle(org)
+    bundle = _policy_bundle(org)
+    s = org.settings or {}
+    bundle["alert_email"] = s.get("alert_email") or ""
+    return bundle
 
 
 @router.get("/dlp-patterns")

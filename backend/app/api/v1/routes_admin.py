@@ -67,7 +67,7 @@ async def health_detailed(_: User = Depends(require_admin)):
             "optional": redis_optional,
             "note": "Optional — app fail-opens if Redis is down",
         },
-        "version": "0.1.0",
+        "version": "1.3.0",
         "environment": settings.ENVIRONMENT,
         "ok": all_ok,
     }
@@ -129,4 +129,11 @@ async def digest_send_now(admin: User = Depends(require_admin)):
     sent = False
     if to:
         sent = await send_email(to, f"CyberSentinel digest — {org.name}", digest_text(preview))
-    return {"preview": preview, "to": to or None, "sent": sent, "email_backend": settings.EMAIL_BACKEND}
+    backend = (settings.EMAIL_BACKEND or "console").strip().lower()
+    return {
+        "preview": preview,
+        "to": to or None,
+        "sent": sent,
+        "logged": bool(to) and not sent and backend != "smtp",
+        "email_backend": backend,
+    }

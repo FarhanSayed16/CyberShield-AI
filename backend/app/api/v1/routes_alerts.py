@@ -59,6 +59,8 @@ async def update_alert(
         raise HTTPException(status_code=404, detail={"error": {"code": "NOT_FOUND", "message": "Alert not found"}})
     if not a or a.org_id != current.org_id:
         raise HTTPException(status_code=404, detail={"error": {"code": "NOT_FOUND", "message": "Alert not found"}})
+    if body.status not in {"open", "acknowledged", "closed"}:
+        raise HTTPException(status_code=400, detail={"error": {"code": "VALIDATION_ERROR", "message": "Invalid alert status"}})
     a.status = body.status
     if body.status == "acknowledged":
         a.acknowledged_by = current.id

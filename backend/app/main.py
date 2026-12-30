@@ -84,10 +84,9 @@ async def lifespan(app: FastAPI):
             logger.info(f"Demo seed ready (new AI events: {n})")
     except Exception as exc:
         logger.warning(f"Demo seed skipped: {exc}")
-    if settings.DIGEST_ENABLED:
-        from app.services.notifier import digest_loop
+    from app.services.notifier import digest_loop
 
-        digest_task = asyncio.create_task(digest_loop())
+    digest_task = asyncio.create_task(digest_loop())
     yield
     if digest_task:
         digest_task.cancel()
@@ -103,7 +102,7 @@ if (settings.ENVIRONMENT or "development").strip().lower() not in ("production",
 app = FastAPI(
     title="CyberSentinel AI API",
     description="AI-powered cyber defense platform — threat detection, analysis, and explainability",
-    version="1.0.0",
+    version="1.3.0",
     lifespan=lifespan,
     docs_url=_docs,
     redoc_url=_redoc,
@@ -174,7 +173,7 @@ async def health_alias():
 async def root():
     payload = {
         "app": "CyberSentinel AI",
-        "version": "1.1.0",
+        "version": "1.3.0",
         "modules": ["threat_explainer", "ai_workplace_guard"],
         "health": "/api/health",
     }

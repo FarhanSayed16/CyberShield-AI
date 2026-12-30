@@ -129,9 +129,16 @@ async def top_users(
 
     rows = []
     for uid, s in sorted(stats.items(), key=lambda x: -x[1]["prompts"])[:limit]:
-        u = await User.get(PydanticObjectId(uid))
+        try:
+            u = await User.get(PydanticObjectId(uid))
+        except Exception:
+            u = None
         rows.append({
-            "user": {"id": uid, "name": u.name, "email": u.email},
+            "user": {
+                "id": uid,
+                "name": u.name if u else "Removed user",
+                "email": u.email if u else "",
+            },
             "prompts": s["prompts"],
             "flagged": s["flagged"],
             "critical": s["critical"],
