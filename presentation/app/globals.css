@@ -15,7 +15,7 @@
   --shadow: 0 12px 32px rgba(24, 24, 27, 0.06);
   --font-display: var(--font-sans), "Manrope", "Segoe UI", sans-serif;
   --font-body: var(--font-sans), "Manrope", "Segoe UI", sans-serif;
-  --frame-w: min(80vw, 1440px, calc((100dvh - 104px) * 16 / 9));
+  --frame-w: min(90vw, 1560px);
 }
 
 * {
@@ -59,12 +59,13 @@ a {
 
 .slide-frame {
   width: var(--frame-w);
-  aspect-ratio: 16 / 9;
-  max-height: calc(100dvh - 104px);
+  height: calc(100dvh - 116px);
+  max-height: 820px;
+  min-height: 360px;
 }
 
 .scene-enter {
-  animation: sceneIn 280ms ease both;
+  animation: sceneIn 260ms ease both;
 }
 
 .lift {
@@ -87,7 +88,7 @@ a {
   }
 }
 
-@media (max-width: 980px) {
+@media (max-width: 1024px) {
   :root {
     --frame-w: calc(100vw - 24px);
   }
@@ -95,8 +96,8 @@ a {
     display: none !important;
   }
   .slide-frame {
-    aspect-ratio: auto;
-    height: calc(100dvh - 96px);
+    height: calc(100dvh - 108px);
+    max-height: none;
   }
 }
 

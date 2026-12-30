@@ -27,15 +27,15 @@ function splitLead(text: string): { lead: string; rest?: string } {
 
 function Headline({ scene }: { scene: Scene }) {
   return (
-    <div className="mb-4 shrink-0">
+    <div className="mb-3 shrink-0">
       {scene.content.kicker ? (
         <p className="mb-1 text-[10.5px] font-bold uppercase tracking-[0.18em] text-[var(--muted)]">{scene.content.kicker}</p>
       ) : null}
-      <h1 className="text-[clamp(1.45rem,2.3vw,2.1rem)] font-bold leading-[1.12] tracking-[-0.025em] text-[var(--ink)]">
+      <h1 className="text-[clamp(1.4rem,2.2vw,2.05rem)] font-bold leading-[1.12] tracking-[-0.025em] text-[var(--ink)]">
         {scene.content.headline}
       </h1>
       {scene.content.body ? (
-        <p className="mt-1.5 max-w-2xl text-[13.5px] leading-snug text-[var(--muted)] md:text-[14.5px]">{scene.content.body}</p>
+        <p className="mt-1 max-w-3xl text-[13.5px] leading-snug text-[var(--muted)] md:text-[14.5px]">{scene.content.body}</p>
       ) : null}
     </div>
   );
@@ -224,7 +224,7 @@ export function ChecklistLayout({ scene }: { scene: Scene }) {
                   key={card.id}
                   type="button"
                   onClick={() => setActive(index)}
-                  className={`lift flex w-full cursor-pointer items-center gap-3 rounded-xl border px-3.5 py-2.5 text-left ${
+                  className={`lift flex w-full cursor-pointer items-center gap-3 rounded-xl border px-3.5 py-2 text-left ${
                     selected ? "border-[var(--ink)] bg-[var(--ink)] text-white" : "border-[var(--line)] bg-white text-[var(--ink)]"
                   }`}
                 >
@@ -291,7 +291,7 @@ export function FeatureWallLayout({
                 key={card.id}
                 type="button"
                 onClick={() => onSelect(card.id)}
-                className={`lift flex cursor-pointer flex-col rounded-xl border p-4 text-left ${
+                className={`lift flex cursor-pointer flex-col rounded-xl border p-3.5 text-left md:p-4 ${
                   active ? "border-[var(--ink)] bg-[var(--ink)] text-white" : "border-[var(--line)] bg-white text-[var(--ink)]"
                 }`}
               >
@@ -333,7 +333,13 @@ export function ScreenshotLayout({ scene }: { scene: Scene }) {
   return (
     <div className="flex h-full min-h-0 flex-col">
       <Headline scene={scene} />
-      <ProofBoard kind={scene.id} cards={scene.content.cards || []} caption={scene.content.caption} />
+      <ProofBoard
+        kind={scene.id}
+        cards={scene.content.cards || []}
+        caption={scene.content.caption}
+        image={scene.content.image}
+        imageAlt={scene.content.imageAlt}
+      />
     </div>
   );
 }
@@ -374,27 +380,34 @@ export function QuoteLayout({ scene }: { scene: Scene }) {
         {scene.content.quote || scene.content.body}
       </p>
 
-      <div className="relative mt-8 w-full max-w-3xl">
-        <svg viewBox="0 0 760 44" className="pointer-events-none mx-auto mb-1 hidden h-8 w-full max-w-2xl md:block" aria-hidden="true">
-          <path d="M24 38 C 190 -4, 570 -4, 736 38" fill="none" stroke="var(--ink)" strokeOpacity="0.18" strokeWidth="1.2" strokeDasharray="4 4" />
-        </svg>
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-          {cards.map((card) => (
-            <div key={card.id} className="flex flex-col items-center">
-              <div className="flex h-16 w-16 items-center justify-center rounded-full border border-[var(--ink)] bg-white p-1">
-                <div className="flex h-full w-full items-center justify-center rounded-full bg-[var(--ink)] text-[14px] font-bold tracking-[0.04em] text-white">
-                  {card.title
-                    .split(" ")
-                    .map((part) => part[0])
-                    .join("")}
+      {cards.length ? (
+        <div className="relative mt-8 w-full max-w-3xl">
+          <svg viewBox="0 0 760 44" className="pointer-events-none mx-auto mb-1 hidden h-8 w-full max-w-2xl md:block" aria-hidden="true">
+            <path d="M24 38 C 190 -4, 570 -4, 736 38" fill="none" stroke="var(--ink)" strokeOpacity="0.18" strokeWidth="1.2" strokeDasharray="4 4" />
+          </svg>
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+            {cards.map((card) => (
+              <div key={card.id} className="flex flex-col items-center">
+                <div className="flex h-16 w-16 items-center justify-center rounded-full border border-[var(--ink)] bg-white p-1">
+                  <div className="flex h-full w-full items-center justify-center rounded-full bg-[var(--ink)] text-[14px] font-bold tracking-[0.04em] text-white">
+                    {card.title
+                      .split(" ")
+                      .map((part) => part[0])
+                      .join("")}
+                  </div>
                 </div>
+                <p className="mt-2.5 text-[14px] font-bold text-[var(--ink)]">{card.title}</p>
+                <p className="mt-0.5 text-[11.5px] text-[var(--muted)]">{card.body}</p>
               </div>
-              <p className="mt-2.5 text-[14px] font-bold text-[var(--ink)]">{card.title}</p>
-              <p className="mt-0.5 text-[11.5px] text-[var(--muted)]">{card.body}</p>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
-      </div>
+      ) : scene.content.caption ? (
+        <div className="mt-8 inline-flex items-center gap-2.5 rounded-full border border-[var(--line)] bg-white px-5 py-2">
+          <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
+          <p className="text-[13.5px] font-bold tracking-[-0.01em] text-[var(--ink)]">{scene.content.caption}</p>
+        </div>
+      ) : null}
     </div>
   );
 }

@@ -111,26 +111,29 @@ export function DeckApp({
   }
 
   return (
-    <div className="flex h-[100dvh] flex-col justify-center overflow-hidden bg-[var(--bg)] py-2">
-      <header className="deck-chrome flex shrink-0 items-center justify-between gap-4 py-1.5">
-        <div className="flex items-center gap-2.5">
+    <div className="flex h-[100dvh] flex-col justify-between gap-2 overflow-hidden bg-[var(--bg)] py-2.5">
+      <header className="deck-chrome relative z-20 flex h-10 shrink-0 items-center justify-between gap-4">
+        <div className="flex shrink-0 items-center gap-2.5">
           <BrandMark className="h-7 w-7 shrink-0" />
-          <div className="leading-tight">
-            <p className="text-[13px] font-bold tracking-[-0.01em] text-[var(--ink)]">CyberSentinel</p>
-            <p className="hide-compact text-[11px] text-[var(--muted)]">30-minute product briefing</p>
+          <div className="flex flex-col leading-tight">
+            <p className="whitespace-nowrap text-[13px] font-bold tracking-[-0.01em] text-[var(--ink)]">CyberSentinel</p>
+            <p className="hide-compact whitespace-nowrap text-[10.5px] text-[var(--muted)]">30-minute product briefing</p>
           </div>
         </div>
-        <nav className="hide-compact flex items-center gap-1.5" aria-label="Deck chapters">
+        <nav
+          className="hide-compact flex shrink-0 flex-nowrap items-center gap-0.5 rounded-full border border-[var(--line)] bg-white p-1"
+          aria-label="Deck chapters"
+        >
           {chapters.map((item) => {
             const active = chapter?.id === item.id;
             return (
               <button
                 key={item.id}
                 type="button"
-                className={`cursor-pointer rounded-full border px-3 py-1 text-[11px] font-semibold transition-colors ${
+                className={`shrink-0 cursor-pointer whitespace-nowrap rounded-full px-3 py-1 text-[11px] font-semibold leading-none transition-colors ${
                   active
-                    ? "border-[var(--ink)] bg-[var(--ink)] text-white"
-                    : "border-[var(--line)] bg-white text-[var(--muted)] hover:border-[var(--ink)] hover:text-[var(--ink)]"
+                    ? "bg-[var(--ink)] text-white"
+                    : "text-[var(--muted)] hover:bg-[var(--surface)] hover:text-[var(--ink)]"
                 }`}
                 onClick={() => {
                   const next = visible.findIndex((sceneItem) => item.sceneIds.includes(sceneItem.id));
@@ -144,16 +147,16 @@ export function DeckApp({
         </nav>
       </header>
 
-      <main className="flex min-h-0 flex-1 items-center justify-center py-1">
+      <main className="relative z-10 flex min-h-0 flex-1 items-center justify-center overflow-hidden">
         <section key={scene.id} className="scene-enter stage-shell slide-frame relative overflow-hidden rounded-[18px]">
           <SlideBackdrop layout={scene.layout} sceneId={scene.id} />
-          <div className="relative z-10 flex h-full min-h-0 flex-col px-6 py-5 md:px-9 md:py-7">
-            <div className="mb-2 flex shrink-0 items-center justify-between text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">
-              <span className="flex items-center gap-2">
+          <div className="relative z-10 flex h-full min-h-0 flex-col px-6 py-4 md:px-9 md:py-6">
+            <div className="mb-2.5 flex shrink-0 items-center justify-between text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">
+              <span className="flex items-center gap-2 whitespace-nowrap">
                 <span className="inline-block h-px w-4 bg-[var(--accent)]" />
                 {chapter?.title || "Briefing"}
               </span>
-              <span className="tabular-nums">
+              <span className="tabular-nums whitespace-nowrap">
                 {String(safeIndex + 1).padStart(2, "0")} / {String(visible.length).padStart(2, "0")}
               </span>
             </div>
@@ -164,37 +167,37 @@ export function DeckApp({
         </section>
       </main>
 
-      <footer className="deck-chrome flex shrink-0 items-center justify-between gap-3 py-1.5 text-xs text-[var(--muted)]">
+      <footer className="deck-chrome relative z-20 flex h-8 shrink-0 items-center justify-between gap-3 text-xs text-[var(--muted)]">
         <div className="flex min-w-0 items-center gap-2.5">
           <button
             type="button"
-            className="cursor-pointer rounded-full border border-[var(--line)] bg-white px-3 py-1 text-[11px] font-semibold text-[var(--ink)] hover:border-[var(--ink)]"
+            className="shrink-0 cursor-pointer whitespace-nowrap rounded-full border border-[var(--line)] bg-white px-3 py-1 text-[11px] font-semibold text-[var(--ink)] hover:border-[var(--ink)]"
             onClick={() => setOverview(true)}
           >
             Grid
           </button>
-          <span className="hide-compact text-[11px]">Act {scene.act}</span>
+          <span className="hide-compact whitespace-nowrap text-[11px]">Act {scene.act}</span>
           <span className="truncate text-[11px] font-medium text-[var(--ink)]">{scene.title}</span>
         </div>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden shrink-0 items-center gap-3 md:flex">
           <div className="h-1 w-36 overflow-hidden rounded-full bg-[#d8d8d3]">
             <div
               className="h-full rounded-full bg-[var(--ink)] transition-all duration-200"
               style={{ width: `${((safeIndex + 1) / visible.length) * 100}%` }}
             />
           </div>
-          <span className="text-[10px] tracking-[0.04em] text-[var(--muted)]">← → · G · N · F</span>
+          <span className="whitespace-nowrap text-[10px] tracking-[0.04em] text-[var(--muted)]">← → · G · N · F</span>
         </div>
 
-        <div className="flex items-center gap-2">
-          <span className="tabular-nums text-[11px]">
+        <div className="flex shrink-0 items-center gap-2">
+          <span className="tabular-nums whitespace-nowrap text-[11px]">
             {safeIndex + 1} / {visible.length}
           </span>
           <button
             type="button"
             disabled={atStart}
-            className={`rounded-full border px-3 py-1 text-[11px] font-semibold transition-colors ${
+            className={`whitespace-nowrap rounded-full border px-3 py-1 text-[11px] font-semibold transition-colors ${
               atStart
                 ? "cursor-not-allowed border-[var(--line)] bg-[#f4f4f2] text-[#a1a1a6]"
                 : "cursor-pointer border-[var(--line)] bg-white text-[var(--ink)] hover:border-[var(--ink)]"
@@ -206,7 +209,7 @@ export function DeckApp({
           <button
             type="button"
             disabled={atEnd}
-            className={`rounded-full border px-3 py-1 text-[11px] font-semibold transition-colors ${
+            className={`whitespace-nowrap rounded-full border px-3 py-1 text-[11px] font-semibold transition-colors ${
               atEnd
                 ? "cursor-not-allowed border-[var(--line)] bg-[#d8d8d3] text-white"
                 : "cursor-pointer border-[var(--ink)] bg-[var(--ink)] text-white hover:bg-[#2a2a2e]"

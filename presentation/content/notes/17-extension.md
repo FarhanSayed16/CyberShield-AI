@@ -1,1 +1,1 @@
-Action Center stays on the page. Existing preview image is enough if a fresh capture is missing. Click Scan, tier, and Ask only if the extension is loaded on the demo laptop.
+Shows the real Chrome extension Action Center result panel and Page Scanned Safe toast (cropped below the legacy upload box). Demo the live extension on the laptop if loaded.

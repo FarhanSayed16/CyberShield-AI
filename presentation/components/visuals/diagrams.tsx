@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import {
   iconForLabel,
   IconArrowRight,
@@ -261,19 +262,19 @@ export function ExplainCard({ active = 0, cards }: { active?: number; cards: Car
   const rows = schemaRows.slice(0, Math.max(cards.length, 5));
 
   return (
-    <div className="my-auto w-full rounded-xl bg-[var(--ink)] p-4 text-white">
-      <div className="flex items-center justify-between border-b border-white/15 pb-2.5">
+    <div className="my-auto w-full rounded-xl bg-[var(--ink)] p-3.5 text-white md:p-4">
+      <div className="flex items-center justify-between border-b border-white/15 pb-2">
         <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-white/60">Shared response contract</span>
         <span className="text-[10px] font-mono text-white/50">schema only</span>
       </div>
-      <div className="mt-3 space-y-1.5 font-mono text-[11.5px]">
+      <div className="mt-2.5 space-y-1 font-mono text-[11px]">
         <p className="text-white/40">{"{"}</p>
         {rows.map((row, index) => {
           const isSelected = active === index;
           return (
             <div
               key={row.key}
-              className={`rounded-md px-2.5 py-2 transition-colors ${
+              className={`rounded-md px-2.5 py-1.5 transition-colors ${
                 isSelected ? "bg-white text-[var(--ink)]" : "bg-white/5 text-white/80"
               }`}
             >
@@ -532,21 +533,76 @@ export function RetentionBoard({ cards, bullets, caption }: { cards: Card[]; bul
   );
 }
 
-export function ProofBoard({ kind, cards, caption }: { kind: string; cards: Card[]; caption?: string }) {
-  const sceneType = kind === "15-ai-overview" ? "console" : kind === "17-extension" ? "page" : "scan";
+export function ProofBoard({
+  kind,
+  cards,
+  caption,
+  image,
+  imageAlt,
+}: {
+  kind: string;
+  cards: Card[];
+  caption?: string;
+  image?: string;
+  imageAlt?: string;
+}) {
+  const [view, setView] = useState<"history" | "analytics">("history");
+  const isOverview = kind === "15-ai-overview";
+  const isExtension = kind === "17-extension";
+  const src = isOverview
+    ? view === "history"
+      ? "/screenshots/deck/scan-history.png"
+      : "/screenshots/deck/console-analytics.png"
+    : image || "";
+  const alt = isOverview
+    ? view === "history"
+      ? "CyberSentinel Threat History showing captured Extension and Dashboard scans"
+      : "CyberSentinel Security Intelligence analytics dashboard capture"
+    : imageAlt || "CyberSentinel product capture";
+  const label = isOverview
+    ? view === "history"
+      ? "Threat History · live /ai in demo"
+      : "Security Analytics · live /ai in demo"
+    : caption || "Live capture";
+
   return (
-    <div className="my-auto grid w-full grid-cols-1 items-center gap-5 lg:grid-cols-[1.1fr_0.9fr]">
-      <div className="rounded-xl border border-[var(--line)] bg-white p-3">
-        <div className="mb-2 flex items-center justify-between px-1">
-          <span className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">
-            <span className="h-2 w-2 rounded-full border border-[var(--line)]" />
-            <span className="h-2 w-2 rounded-full border border-[var(--line)]" />
-            <span className="ml-1">Schematic view</span>
+    <div className={`my-auto grid w-full grid-cols-1 items-center gap-5 ${isExtension ? "lg:grid-cols-[0.78fr_1.22fr]" : "lg:grid-cols-[1.28fr_0.72fr]"}`}>
+      <div className="rounded-xl border border-[var(--line)] bg-white p-2.5">
+        <div className="mb-2 flex items-center justify-between gap-2 px-1">
+          <span className="flex min-w-0 items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">
+            <span className="h-2 w-2 shrink-0 rounded-full border border-[var(--line)]" />
+            <span className="h-2 w-2 shrink-0 rounded-full border border-[var(--line)]" />
+            <span className="ml-1 truncate normal-case tracking-normal font-mono text-[10px]">{label}</span>
           </span>
-          {caption ? <span className="text-[10px] font-mono text-[var(--muted)]">{caption}</span> : null}
+          {isOverview ? (
+            <div className="flex shrink-0 items-center gap-0.5 rounded-full border border-[var(--line)] bg-[var(--surface)] p-0.5">
+              {(["history", "analytics"] as const).map((tab) => (
+                <button
+                  key={tab}
+                  type="button"
+                  onClick={() => setView(tab)}
+                  className={`cursor-pointer rounded-full px-2 py-0.5 text-[10px] font-semibold capitalize transition-colors ${
+                    view === tab ? "bg-[var(--ink)] text-white" : "text-[var(--muted)] hover:text-[var(--ink)]"
+                  }`}
+                >
+                  {tab}
+                </button>
+              ))}
+            </div>
+          ) : (
+            <span className="flex shrink-0 items-center gap-1 text-[10px] font-semibold text-[var(--accent)]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
+              Capture
+            </span>
+          )}
         </div>
-        <div className="overflow-hidden rounded-lg border border-[var(--line)] bg-[var(--surface)]">
-          {sceneType === "console" ? <ConsoleScene /> : sceneType === "scan" ? <ScanScene /> : <PageScene />}
+        <div className="flex items-center justify-center overflow-hidden rounded-lg border border-[var(--line)] bg-[#0b1120] p-1">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={src}
+            alt={alt}
+            className={isExtension ? "max-h-[290px] w-auto rounded-md object-contain" : "max-h-[300px] w-full rounded-md object-contain"}
+          />
         </div>
       </div>
 
@@ -606,11 +662,11 @@ export function IndexGrid({ cards, bullets, caption }: { cards?: Card[]; bullets
     ? cards!
     : (bullets || []).map((text, index) => ({ id: String(index), title: text, body: "", points: undefined as string[] | undefined, detail: undefined as string | undefined }));
 
-  const cols = items.length === 3 ? "grid-cols-1 md:grid-cols-1 max-w-2xl" : "grid-cols-1 md:grid-cols-2";
+  const cols = items.length === 3 ? "grid-cols-1 md:grid-cols-3" : "grid-cols-1 md:grid-cols-2";
 
   return (
     <div className="my-auto flex w-full flex-col gap-4">
-      <div className={`grid gap-x-8 gap-y-4 ${cols}`}>
+      <div className={`grid gap-x-7 gap-y-4 ${cols}`}>
         {items.map((item, index) => {
           const Icon = iconForLabel(`${item.title} ${item.body}`);
           return (
@@ -646,7 +702,7 @@ export function IndexGrid({ cards, bullets, caption }: { cards?: Card[]; bullets
 
 function WorkScene() {
   return (
-    <svg viewBox="0 0 460 156" className="w-full" role="img" aria-label="Employee, prompt, and team review">
+    <svg viewBox="0 0 460 156" className="max-h-[140px] w-full" role="img" aria-label="Employee, prompt, and team review">
       <rect x="8" y="24" width="122" height="108" rx="12" fill="#ffffff" stroke="#18181b" strokeWidth="1.5" />
       <circle cx="69" cy="60" r="14" fill="#f2f2ef" stroke="#18181b" strokeWidth="1.5" />
       <path d="M45 104c5-15 14-22 24-22s19 7 24 22" fill="none" stroke="#18181b" strokeWidth="1.5" strokeLinecap="round" />
@@ -669,110 +725,6 @@ function WorkScene() {
       <circle cx="391" cy="68" r="20" fill="#eef5f4" stroke="#0f766e" strokeWidth="1.5" />
       <path d="M382 68.5l6.5 6.5 12-13" fill="none" stroke="#0f766e" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
       <text x="391" y="114" textAnchor="middle" fontSize="9.5" fill="#5a5a60" fontFamily="sans-serif">Reviewed reason</text>
-    </svg>
-  );
-}
-
-function ConsoleScene() {
-  return (
-    <svg viewBox="0 0 420 248" className="block w-full" role="img" aria-label="AI Overview console schematic">
-      <rect x="12" y="12" width="396" height="224" rx="10" fill="#ffffff" stroke="#e0e0db" strokeWidth="1.2" />
-      <rect x="12" y="12" width="94" height="224" rx="10" fill="#f7f7f5" stroke="#e0e0db" strokeWidth="1" />
-      <rect x="26" y="30" width="52" height="8" rx="4" fill="#18181b" />
-      <rect x="26" y="54" width="66" height="18" rx="4" fill="#18181b" />
-      <rect x="26" y="80" width="58" height="12" rx="4" fill="#e0e0db" />
-      <rect x="26" y="102" width="52" height="12" rx="4" fill="#e0e0db" />
-      <rect x="26" y="124" width="60" height="12" rx="4" fill="#e0e0db" />
-
-      <text x="124" y="37" fontSize="10" fontWeight="700" fill="#18181b" fontFamily="sans-serif">AI Workplace Overview</text>
-      <rect x="124" y="50" width="84" height="44" rx="6" fill="#f7f7f5" stroke="#e0e0db" />
-      <rect x="218" y="50" width="84" height="44" rx="6" fill="#f7f7f5" stroke="#e0e0db" />
-      <rect x="312" y="50" width="80" height="44" rx="6" fill="#f7f7f5" stroke="#e0e0db" />
-      <text x="134" y="67" fontSize="8" fill="#5a5a60" fontFamily="sans-serif">Prompts</text>
-      <rect x="134" y="74" width="32" height="8" rx="4" fill="#d4d4d8" />
-      <text x="228" y="67" fontSize="8" fill="#5a5a60" fontFamily="sans-serif">Platforms</text>
-      <rect x="228" y="74" width="42" height="8" rx="4" fill="#d4d4d8" />
-      <text x="322" y="67" fontSize="8" fill="#5a5a60" fontFamily="sans-serif">Flagged</text>
-      <rect x="322" y="74" width="28" height="8" rx="4" fill="#0f766e" fillOpacity="0.5" />
-
-      <rect x="124" y="108" width="268" height="58" rx="6" fill="#ffffff" stroke="#e0e0db" />
-      <text x="134" y="124" fontSize="8" fontWeight="600" fill="#5a5a60" fontFamily="sans-serif">Platform split (ChatGPT · Claude · Gemini · Search)</text>
-      <rect x="134" y="135" width="76" height="8" rx="4" fill="#18181b" />
-      <rect x="216" y="135" width="48" height="8" rx="4" fill="#a1a1aa" />
-      <rect x="270" y="135" width="34" height="8" rx="4" fill="#0f766e" />
-      <rect x="310" y="135" width="24" height="8" rx="4" fill="#d4d4d8" />
-      <rect x="134" y="150" width="180" height="6" rx="3" fill="#f2f2ef" />
-
-      <rect x="124" y="176" width="268" height="46" rx="6" fill="#ffffff" stroke="#e0e0db" />
-      <text x="134" y="192" fontSize="8" fontWeight="600" fill="#5a5a60" fontFamily="sans-serif">Recent prompts queue</text>
-      <rect x="134" y="200" width="210" height="5" rx="2.5" fill="#e0e0db" />
-      <rect x="134" y="210" width="160" height="5" rx="2.5" fill="#e0e0db" />
-    </svg>
-  );
-}
-
-function ScanScene() {
-  return (
-    <svg viewBox="0 0 420 248" className="block w-full" role="img" aria-label="Live Scan schematic">
-      <rect x="12" y="12" width="396" height="224" rx="10" fill="#ffffff" stroke="#e0e0db" strokeWidth="1.2" />
-      <text x="28" y="34" fontSize="10" fontWeight="700" fill="#18181b" fontFamily="sans-serif">Live Scan (/dashboard)</text>
-      <rect x="28" y="44" width="364" height="30" rx="6" fill="#f7f7f5" stroke="#e0e0db" />
-      <text x="40" y="63" fontSize="9" fill="#5a5a60" fontFamily="monospace">Paste URL, email, prompt, or image</text>
-      <rect x="318" y="50" width="66" height="18" rx="5" fill="#18181b" />
-      <text x="351" y="62" textAnchor="middle" fontSize="8.5" fontWeight="600" fill="#ffffff" fontFamily="sans-serif">Scan</text>
-
-      <rect x="28" y="88" width="114" height="132" rx="8" fill="#f7f7f5" stroke="#e0e0db" />
-      <circle cx="85" cy="136" r="28" fill="none" stroke="#e0e0db" strokeWidth="6" />
-      <path d="M85 108 A28 28 0 0 1 113 136" fill="none" stroke="#18181b" strokeWidth="6" strokeLinecap="round" />
-      <text x="85" y="139" textAnchor="middle" fontSize="9" fontWeight="700" fill="#18181b" fontFamily="monospace">0–100</text>
-      <text x="85" y="182" textAnchor="middle" fontSize="8.5" fontWeight="600" fill="#5a5a60" fontFamily="sans-serif">Threat level</text>
-      <rect x="53" y="191" width="64" height="15" rx="7.5" fill="#18181b" />
-      <text x="85" y="201" textAnchor="middle" fontSize="7.5" fill="#ffffff" fontFamily="sans-serif">level badge</text>
-
-      <rect x="154" y="88" width="238" height="60" rx="8" fill="#ffffff" stroke="#e0e0db" />
-      <text x="166" y="106" fontSize="8.5" fontWeight="700" fill="#18181b" fontFamily="sans-serif">Indicators</text>
-      <rect x="166" y="114" width="70" height="18" rx="9" fill="#f2f2ef" stroke="#e0e0db" />
-      <rect x="242" y="114" width="84" height="18" rx="9" fill="#f2f2ef" stroke="#e0e0db" />
-      <rect x="332" y="114" width="48" height="18" rx="9" fill="#eef5f4" stroke="#0f766e" strokeOpacity="0.4" />
-
-      <rect x="154" y="158" width="238" height="62" rx="8" fill="#18181b" />
-      <text x="166" y="176" fontSize="8.5" fontWeight="700" fill="#ffffff" fontFamily="sans-serif">Recommended actions</text>
-      <circle cx="171" cy="191" r="2.5" fill="#0f766e" />
-      <rect x="180" y="188" width="160" height="5" rx="2.5" fill="#a1a1aa" />
-      <circle cx="171" cy="205" r="2.5" fill="#0f766e" />
-      <rect x="180" y="202" width="128" height="5" rx="2.5" fill="#a1a1aa" />
-    </svg>
-  );
-}
-
-function PageScene() {
-  return (
-    <svg viewBox="0 0 420 248" className="block w-full" role="img" aria-label="Browser extension Action Center schematic">
-      <rect x="12" y="12" width="396" height="224" rx="10" fill="#ffffff" stroke="#e0e0db" strokeWidth="1.2" />
-      <rect x="12" y="12" width="396" height="28" rx="10" fill="#f7f7f5" stroke="#e0e0db" strokeWidth="1" />
-      <circle cx="28" cy="26" r="3.5" fill="#d4d4d8" />
-      <circle cx="40" cy="26" r="3.5" fill="#d4d4d8" />
-      <rect x="60" y="19" width="210" height="14" rx="7" fill="#ffffff" stroke="#e0e0db" />
-      <text x="72" y="29" fontSize="7.5" fill="#5a5a60" fontFamily="monospace">chatgpt.com / claude.ai / gemini</text>
-
-      <rect x="28" y="62" width="194" height="10" rx="5" fill="#e0e0db" />
-      <rect x="28" y="82" width="152" height="8" rx="4" fill="#f2f2ef" />
-      <rect x="28" y="98" width="174" height="8" rx="4" fill="#f2f2ef" />
-      <rect x="28" y="138" width="196" height="68" rx="8" fill="#f7f7f5" stroke="#e0e0db" strokeDasharray="3 3" />
-      <text x="40" y="160" fontSize="8.5" fill="#5a5a60" fontFamily="sans-serif">Prompt composer monitored on send</text>
-      <rect x="40" y="172" width="90" height="6" rx="3" fill="#d4d4d8" />
-
-      <rect x="242" y="48" width="154" height="174" rx="10" fill="#18181b" />
-      <text x="256" y="69" fontSize="8.5" fontWeight="700" fill="#ffffff" fontFamily="sans-serif">Action Center</text>
-      <circle cx="380" cy="66" r="4" fill="#0f766e" />
-      <rect x="256" y="82" width="126" height="24" rx="6" fill="#27272a" />
-      <text x="266" y="97" fontSize="8" fill="#d4d4d8" fontFamily="sans-serif">Tier 3 · Gemini</text>
-      <rect x="256" y="114" width="126" height="24" rx="6" fill="#27272a" />
-      <text x="266" y="129" fontSize="8" fill="#d4d4d8" fontFamily="sans-serif">Scan current page</text>
-      <rect x="256" y="146" width="126" height="24" rx="6" fill="#27272a" />
-      <text x="266" y="161" fontSize="8" fill="#d4d4d8" fontFamily="sans-serif">Ask CyberSentinel</text>
-      <rect x="256" y="182" width="126" height="26" rx="6" fill="#ffffff" />
-      <text x="319" y="198" textAnchor="middle" fontSize="8" fontWeight="700" fill="#18181b" fontFamily="sans-serif">Observe · Warn · Block</text>
     </svg>
   );
 }
