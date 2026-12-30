@@ -5,11 +5,20 @@
   "flags": ["core"],
   "layout": "compare",
   "content": {
+    "kicker": "Why explainability matters",
     "headline": "A yes or no verdict is not enough",
-    "body": "Teams need the reason and the next action.",
+    "body": "Teams need the score, the reason behind it, and a clear next step they can brief.",
     "leftTitle": "Typical tools",
-    "leftItems": ["Safe or unsafe", "Little context", "Hard to brief a manager"],
+    "leftItems": [
+      "Safe or unsafe only — No severity scale to prioritize review",
+      "Little or no context — Unclear which signal triggered the flag",
+      "Hard to brief a manager — No plain-language explanation or action"
+    ],
     "rightTitle": "CyberSentinel",
-    "rightItems": ["Risk score and level", "Named indicators", "Recommended actions"]
+    "rightItems": [
+      "Risk score and level — Consistent risk_score and threat_level fields",
+      "Named indicators — Lists the exact signals found in the input",
+      "Recommended actions — Plain explanation plus concrete next steps"
+    ]
   }
 }

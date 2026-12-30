@@ -7,7 +7,27 @@
   "content": {
     "kicker": "The problem",
     "headline": "Company data already leaves in prompts",
-    "body": "The employee pastes. Public AI receives it. The company often has no record.",
-    "caption": "Shadow AI is already in daily work"
+    "body": "Employees use public AI inside normal work. Without browser visibility, teams have no record.",
+    "cards": [
+      {
+        "id": "paste",
+        "title": "Employee pastes",
+        "body": "Everyday work context moves straight into a chat box.",
+        "points": ["API keys and credentials", "Customer notes and internal text"]
+      },
+      {
+        "id": "receive",
+        "title": "Public AI receives it",
+        "body": "Prompts go out across the four sites teams open daily.",
+        "points": ["ChatGPT, Claude, and Gemini", "Google Search queries"]
+      },
+      {
+        "id": "blindspot",
+        "title": "No company record",
+        "body": "Security and engineering leads are left blind after the send.",
+        "points": ["No prompt audit trail", "Nothing for managers to review"]
+      }
+    ],
+    "caption": "Shadow AI is already in daily work — no invented leak stats shown."
   }
 }

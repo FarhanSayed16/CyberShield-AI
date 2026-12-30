@@ -7,7 +7,12 @@
   "content": {
     "kicker": "Product briefing",
     "headline": "Explainable defense for AI work",
-    "body": "One extension and one console for teams that already use public AI tools.",
-    "bullets": ["See the prompt", "Score the risk", "Explain the next step"]
+    "body": "One Chrome extension and one admin console for teams that already use public AI tools.",
+    "bullets": ["See the prompt", "Score the risk", "Explain the next step"],
+    "steps": [
+      { "title": "Employee uses AI", "body": "ChatGPT, Claude, Gemini, Google Search" },
+      { "title": "Prompt is recorded", "body": "The extension captures the send on-page" },
+      { "title": "Team gets the reason", "body": "Score, indicators, and next action" }
+    ]
   }
 }
