@@ -5,9 +5,14 @@
   "flags": ["optional"],
   "layout": "concept",
   "content": {
+    "kicker": "Optional detail · /rules",
     "headline": "Orgs can add their own rules",
-    "body": "Custom Rules sit beside the default engine.",
-    "bullets": ["Create and toggle rules", "Org scoped", "Used with Guard and scans"],
-    "caption": "Policy stays in Org Settings"
+    "body": "Custom Rules run right alongside the default DLP and heuristic checks.",
+    "cards": [
+      { "id": "toggle", "title": "Create and toggle rules", "body": "Add org-specific patterns and enable or pause anytime." },
+      { "id": "scoped", "title": "Strictly org scoped", "body": "Rules apply only within the organization that owns them." },
+      { "id": "shared", "title": "Shared with Guard and scans", "body": "Evaluated across both workplace prompts and Live Scan." }
+    ],
+    "caption": "Organization policy mode remains configured in Org Settings."
   }
 }

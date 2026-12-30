@@ -5,7 +5,8 @@
   "flags": ["core"],
   "layout": "resources",
   "content": {
+    "kicker": "Links",
     "headline": "Scan, open, or copy the links",
-    "body": "The product and this deck are separate sites."
+    "body": "The live product and this presentation deck are hosted separately."
   }
 }

@@ -5,8 +5,31 @@
   "flags": ["core", "wow"],
   "layout": "video",
   "content": {
-    "kicker": "Demo",
+    "kicker": "Demo walkthrough",
     "headline": "Full system walkthrough",
-    "body": "Console, scan, then the extension."
+    "body": "Teammate demo video plugs into workshop.meta.json — fallback sequence below.",
+    "cards": [
+      {
+        "id": "step-console",
+        "title": "Open the console",
+        "body": "Start inside the signed-in admin view.",
+        "detail": "/ai",
+        "points": ["Review AI Overview & platform split", "Inspect captured prompt activity"]
+      },
+      {
+        "id": "step-scan",
+        "title": "Run a Live Scan",
+        "body": "Submit a URL, email, prompt, or image.",
+        "detail": "/dashboard",
+        "points": ["Point out score, level, and indicators", "Walk through recommended actions"]
+      },
+      {
+        "id": "step-ext",
+        "title": "Show the extension",
+        "body": "Keep the check right on the active tab.",
+        "detail": "Quickball",
+        "points": ["Open Action Center drawer", "Demonstrate Observe / Warn / Block"]
+      }
+    ]
   }
 }

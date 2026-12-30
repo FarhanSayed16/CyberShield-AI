@@ -5,9 +5,14 @@
   "flags": ["optional"],
   "layout": "concept",
   "content": {
+    "kicker": "Optional detail · /ai/verify",
     "headline": "Admins can prove the pipes",
-    "body": "Admin Verify checks health, ingest, and DLP fixtures.",
-    "bullets": ["API and database health", "Test event ingest", "Known DLP samples"],
-    "caption": "A setup check, not a customer report"
+    "body": "Built-in setup verification confirms the backend, ingest, and DLP checks work.",
+    "cards": [
+      { "id": "health", "title": "API and database health", "body": "Confirms FastAPI connectivity and MongoDB status." },
+      { "id": "ingest", "title": "Test event ingest", "body": "Sends a controlled event through the capture path." },
+      { "id": "fixtures", "title": "Known DLP samples", "body": "Checks secret detection against safe test fixtures." }
+    ],
+    "caption": "A setup diagnostic screen, not a customer compliance report."
   }
 }

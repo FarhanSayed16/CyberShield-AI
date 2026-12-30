@@ -5,8 +5,17 @@
   "flags": ["core"],
   "layout": "checklist",
   "content": {
+    "kicker": "Transparency",
     "headline": "What this release does not do",
-    "body": "These limits belong in the room.",
-    "bullets": ["No video analysis", "Chrome Web Store not live", "Invites are copied, not emailed", "No SSO or SIEM yet"]
+    "body": "Every limit below belongs in the room before any pilot or commitment.",
+    "cards": [
+      { "id": "video", "title": "No video analysis", "body": "Video files are refused; image authenticity only." },
+      { "id": "cws", "title": "Chrome Web Store not live", "body": "Current extension rollout uses unpacked Chrome install." },
+      { "id": "invites", "title": "Invites are copied, not emailed", "body": "Admins share the accept link manually in v1." },
+      { "id": "observe", "title": "Observe mode does not block", "body": "Default mode logs prompts without stopping sends." },
+      { "id": "sim", "title": "Some signals are simulated", "body": "Geo analytics and select domain reputation values." },
+      { "id": "ent", "title": "No SSO, SIEM, or on-device ML", "body": "Not included in this release; no tokenization vault." }
+    ],
+    "caption": "Alert email logs to console unless SMTP is configured · Free Render tier can sleep."
   }
 }

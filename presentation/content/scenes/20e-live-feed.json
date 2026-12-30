@@ -5,9 +5,14 @@
   "flags": ["optional"],
   "layout": "concept",
   "content": {
+    "kicker": "Optional detail · WebSocket",
     "headline": "The console can update live",
-    "body": "A signed-in dashboard listens for new threats and AI events.",
-    "bullets": ["WebSocket after login", "Org scoped rooms", "Prompt text is not dumped on the socket"],
-    "caption": "Live feed needs a working API"
+    "body": "Signed-in dashboards subscribe to new threats and AI events in real time.",
+    "cards": [
+      { "id": "ws", "title": "WebSocket after login", "body": "Streams live event notifications without manual refresh." },
+      { "id": "rooms", "title": "Org scoped rooms", "body": "Each organization receives only its own updates." },
+      { "id": "safe", "title": "No prompt dump on socket", "body": "Raw prompt text is not broadcast over the WebSocket." }
+    ],
+    "caption": "Requires an active API connection; free Render instances sleep when idle."
   }
 }

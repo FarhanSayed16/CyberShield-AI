@@ -20,6 +20,7 @@ export const cardSchema = z.object({
   title: z.string(),
   body: z.string(),
   detail: z.string().optional(),
+  points: z.array(z.string()).optional(),
 });
 
 export const sceneSchema = z.object({

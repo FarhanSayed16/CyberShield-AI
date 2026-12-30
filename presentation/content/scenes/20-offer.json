@@ -5,9 +5,25 @@
   "flags": ["core"],
   "layout": "concept",
   "content": {
+    "kicker": "Pricing & trial",
     "headline": "Trial first, then Starter",
-    "body": "A new org starts on a 14-day trial.",
-    "bullets": ["Trial: up to 5 people", "Starter: up to 10 people", "Rs 4,999 or $149 per month", "Same Guard and Explainer jobs"],
-    "caption": "Price is the published Starter plan"
+    "body": "A new organization starts on a 14-day trial before moving to Starter.",
+    "cards": [
+      {
+        "id": "trial",
+        "title": "Trial",
+        "body": "14 days",
+        "detail": "Up to 5 seats",
+        "points": ["Observe mode by default", "500 events / day · 100 scans / day", "Full Guard and Explainer jobs"]
+      },
+      {
+        "id": "starter",
+        "title": "Starter",
+        "body": "Rs 4,999 / mo",
+        "detail": "Up to 10 seats",
+        "points": ["Or $149 per month billed globally", "2,000 events / day · 500 scans / day", "Same Guard and Explainer jobs"]
+      }
+    ],
+    "caption": "Published plan caps only — no customer counts or discounts invented."
   }
 }
