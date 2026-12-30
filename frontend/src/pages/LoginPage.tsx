@@ -2,6 +2,7 @@ import { FormEvent, useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import CyberSentinelLogo from '../components/brand/CyberSentinelLogo'
 import { useAuth } from '../context/AuthContext'
+import { apiLooksUnconfiguredForThisHost } from '../api/baseUrl'
 
 function authErrorMessage(err: unknown): string {
   const detail = (err as { response?: { data?: { detail?: unknown } } })?.response?.data?.detail
@@ -23,11 +24,7 @@ export default function LoginPage() {
   const [password, setPassword] = useState(import.meta.env.DEV ? 'password' : '')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
-  const configuredApi = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '')
-  const pageHost = typeof window !== 'undefined' ? window.location.hostname : ''
-  const pageIsLocal = pageHost === 'localhost' || pageHost === '127.0.0.1'
-  const apiLooksLocal = !configuredApi || /localhost|127\.0\.0\.1/.test(configuredApi)
-  const showApiConfigWarning = !pageIsLocal && apiLooksLocal
+  const showApiConfigWarning = apiLooksUnconfiguredForThisHost()
 
   if (!loading && user) return <Navigate to="/ai" replace />
 
@@ -56,7 +53,7 @@ export default function LoginPage() {
         </div>
         {showApiConfigWarning && (
           <p className="text-sm mb-4 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-amber-800">
-            This deployed site is still pointed at a local API. Set VITE_API_URL and VITE_WS_URL on Vercel, then rebuild.
+            This site is still pointed at a local API. Open the hosted CyberSentinel URL, or set VITE_API_URL before rebuilding.
           </p>
         )}
         {error && <p className="text-high-risk text-sm mb-4">{error}</p>}

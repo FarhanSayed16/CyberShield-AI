@@ -3,8 +3,9 @@ import { useThreatsStore } from '../stores/useThreatsStore'
 import { useUIStore } from '../stores/useUIStore'
 import { useLiveStore } from '../stores/useLiveStore'
 import toast from 'react-hot-toast'
+import { getWsBaseUrl } from '../api/baseUrl'
 
-const WS_BASE = (import.meta.env.VITE_WS_URL || 'ws://localhost:8000/api/ws/threats').replace(/\/$/, '')
+const WS_BASE = getWsBaseUrl()
 
 function buildWsUrl(): string {
   const sep = WS_BASE.includes('?') ? '&' : '?'

@@ -1,6 +1,6 @@
 # CyberSentinel — Free-Tier Deployment Guide
 
-Deploy the platform at zero recurring cost by splitting the stack across free hosts.
+Deploy the platform as **one Render service** that serves the dashboard and the API together. Vercel collaborators are not required.
 
 **Default release mode:** Gemini-only (`HF_API_URL` empty). Optional hybrid ML is documented but not required.
 
@@ -10,8 +10,7 @@ Deploy the platform at zero recurring cost by splitting the stack across free ho
 
 | Component | Technology | Recommended Free Host |
 | :--- | :--- | :--- |
-| **Frontend Dashboard** | React + Vite + TS | **Vercel** / Netlify |
-| **Backend API** | FastAPI + Python | **Render** (Web Service) |
+| **Dashboard + API** | React build served by FastAPI | **Render** Blueprint (`render.yaml` + root `Dockerfile`) |
 | **Database** | MongoDB | **MongoDB Atlas** (M0) |
 | **Generative AI** | Gemini | **Google AI Studio** |
 | **Heavy ML Models** (optional) | PyTorch / sklearn | Self-host / HF Space (`HF_API_URL`) |
@@ -61,64 +60,51 @@ Leave `HF_API_URL` empty for v1. If you later host your own inference service, p
 
 ---
 
-## Step 3: Backend (Render)
+## Step 3: One-host deploy (Render Blueprint)
 
-1. Push this repo to GitHub.
-2. Render → **New Web Service** → select the repo.
-3. Settings:
-   - **Root Directory:** `backend`
-   - **Environment:** Python
-   - **Build Command:** `pip install -r requirements.txt`
-   - **Start Command:** `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
-4. Environment variables (names must match code):
+This is the production path. The root `Dockerfile` builds the dashboard with empty `VITE_API_URL` / `VITE_WS_URL`, then FastAPI serves that UI and `/api` on the same HTTPS origin.
 
-| Variable | Example / notes |
+1. Push this repo to GitHub (`main`).
+2. Open [Render Dashboard](https://dashboard.render.com) → **New** → **Blueprint**.
+3. Connect GitHub and select `FarhanSayed16/CyberShield-AI`.
+4. Render reads `render.yaml` and creates web service `cybersentinel`.
+5. When prompted for secrets, paste:
+
+| Variable | Value |
 | :--- | :--- |
-| `ENVIRONMENT` | `production` (refuses weak `API_KEY`) |
 | `MONGODB_URI` | Atlas connection string |
-| `DB_NAME` | `cybersentinel` |
-| `GEMINI_API_KEYS` | Your Google AI Studio key (comma-separated if multiple). **Not** `GEMINI_API_KEY`. |
-| `HF_API_URL` | Leave empty for Gemini-only, or set remote ML base URL |
-| `API_KEY` | Long random secret (do **not** leave `dev-key` in production) |
-| `CORS_ORIGINS` | `https://your-frontend.vercel.app` (add `http://localhost:5173` if you still develop locally) |
-| `USE_MOCK_AGENTS` | `false` |
-| `NVIDIA_API_KEY` | Optional; leave empty if unused |
-| `SAFE_BROWSING_API_KEY` / `VIRUSTOTAL_API_KEY` / etc. | Optional Tier-2 enrichers |
+| `GEMINI_API_KEYS` | Google AI Studio key(s), comma-separated |
+| `CORS_ORIGINS` | Leave blank. Render’s public URL is added automatically |
+| `FRONTEND_URL` | Leave blank. Invite links use the Render URL |
 
-5. Deploy. Note Render free instances sleep after ~15 minutes idle.
+`JWT_SECRET` and `API_KEY` are generated. After deploy, copy `API_KEY` from the service **Environment** tab for the extension.
 
-**Local Docker alternative:** from `backend/`, run `docker compose up --build` (starts Mongo + API). Health: `GET /api/health`.
+6. Atlas → **Network Access** → add `0.0.0.0/0`.
+7. Wait until the service is Live. Open `https://<service>.onrender.com`.
+8. `GET /api/health` should show `db: connected`.
+9. Sign in on that same URL. Demo data already in Atlas still works if `DB_NAME=cybersentinel_db`.
 
----
+Render free instances sleep after idle time. The first request after sleep can take about a minute.
 
-## Step 4: Frontend (Vercel)
+**Local image check** (Docker Desktop running):
 
-1. Vercel → Import repo → **Root Directory:** `frontend`
-2. Framework: Vite. Build: `npm run build`. Output: `dist`
-3. Environment variables (set **before** build — Vite bakes `VITE_*` at build time):
+```bash
+docker build -t cybersentinel .
+docker run --rm -p 8000:8000 --env-file backend/.env -e ENVIRONMENT=production -e STORAGE_BACKEND=mongodb -e API_KEY=replace-with-a-long-random-secret cybersentinel
+```
 
-| Variable | Example |
-| :--- | :--- |
-| `VITE_API_URL` | `https://your-backend.onrender.com` (no trailing slash). **Not** `VITE_API_BASE_URL`. |
-| `VITE_API_KEY` | Same value as backend `API_KEY` |
-| `VITE_WS_URL` | `wss://your-backend.onrender.com/api/ws/threats` (API key appended by client) |
-| `VITE_USE_MOCKS` | `false` |
-
-4. Deploy. Copy the Vercel URL.
-5. Go back to Render and set `CORS_ORIGINS` to that Vercel URL (comma-separated if multiple).
-
-Local production-style build reference: see `frontend/.env.production.example`.
+Production refuses a weak `API_KEY` / `JWT_SECRET`. Local `backend/.env` often still has `API_KEY=dev-key`, so pass a long random `API_KEY` for the container. Keep `JWT_SECRET` at least 32 characters.
 
 ---
 
-## Step 5: Browser Extension
+## Step 4: Browser Extension
 
 1. Chrome → `chrome://extensions` → Developer Mode → **Load unpacked** → select `extension/`.
 2. Open the extension popup → **Save Settings** with:
-   - API URL: `https://your-backend.onrender.com/api`
-   - API key: same as backend `API_KEY`
-   - Dashboard URL: `https://your-frontend.vercel.app` (no trailing slash)
-3. Confirm “Open Full Dashboard” opens the Vercel origin (not localhost).
+   - API URL: `https://<service>.onrender.com` (origin only, no `/api` suffix)
+   - API key: the generated Render `API_KEY`
+   - Dashboard URL: `https://<service>.onrender.com`
+3. Confirm “Open Full Dashboard” opens the Render origin.
 
 Store packaging: see `extension/CHROME_WEB_STORE_CHECKLIST.md`.
 
@@ -129,11 +115,11 @@ Store packaging: see `extension/CHROME_WEB_STORE_CHECKLIST.md`.
 Run once against a staging/prod pair before demos:
 
 - [ ] Atlas cluster reachable; `GET /api/health` → `db: connected`, `pipeline_mode: gemini_only` (or `hybrid` if ML set)
-- [ ] Render env: strong `API_KEY`, `ENVIRONMENT=production`, `CORS_ORIGINS` includes Vercel
-- [ ] Vercel build has `VITE_API_URL`, `VITE_API_KEY`, `VITE_WS_URL` set **before** build
+- [ ] Render env: strong generated `API_KEY` and `JWT_SECRET`, `ENVIRONMENT=production`, Atlas URI set
+- [ ] Dashboard and API share the Render origin; login is not calling localhost
 - [ ] Dashboard login/scan works (URL + text)
-- [ ] WebSocket live feed connects (key required)
-- [ ] Extension dashboard URL + API URL point at staging hosts
+- [ ] WebSocket live feed connects
+- [ ] Extension dashboard URL + API URL point at the Render origin
 - [ ] Optional: cron-job.org ping `GET /api/health` every ~14 minutes to reduce Render cold starts
 - [ ] `/api/agent/*` not available in production
 - [ ] Intel sharing (`/api/intel`) treated as **experimental API-only** — no console UI claimed
@@ -144,8 +130,7 @@ Record date, URLs, and who ran the checklist here when you validate:
 
 ```
 Date:
-Backend URL:
-Frontend URL:
+App URL:
 Pipeline mode:
 Operator:
 Result: pass / fail (notes)

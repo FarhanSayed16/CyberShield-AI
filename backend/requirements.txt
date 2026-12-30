@@ -33,7 +33,7 @@ typing_extensions==4.15.0
 uvicorn==0.42.0
 watchfiles==1.1.1
 websockets==16.0
-win32_setctime==1.2.0
+win32_setctime==1.2.0; sys_platform == "win32"
 # AI Workplace Guard (Phase 2)
 python-jose[cryptography]>=3.3.0
 bcrypt>=4.0.0

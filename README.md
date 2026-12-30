@@ -312,7 +312,7 @@ npm run dev
 | `VITE_WS_URL` | — | WebSocket threats URL, e.g. `ws://localhost:8000/api/ws/threats` |
 | `VITE_USE_MOCKS` | — | Set `false` for real API calls |
 
-> ⚠️ **Production:** `VITE_*` vars are baked in at **build time**. Set them on your host before running `npm run build`. See `frontend/.env.production.example`.
+> ⚠️ **Production:** leave `VITE_API_URL` and `VITE_WS_URL` empty so the built dashboard calls the same host. See `frontend/.env.production`.
 
 </details>
 
@@ -353,18 +353,23 @@ The Chrome extension provides real-time protection on every page you visit:
 
 ## ☁️ Deployment
 
-### Recommended Free-Tier Stack
+One Render service hosts the dashboard and the API together. Vercel is not required.
 
 | Component | Service | Notes |
 | :--- | :--- | :--- |
-| 🗄️ Database | **MongoDB Atlas** (M0 free tier) | 512 MB storage |
-| ⚙️ Backend | **Render** (free web service) | Root directory: `backend` |
-| 🎨 Frontend | **Vercel** (free hobby plan) | Root directory: `frontend` |
-| 🧩 Extension | Load unpacked / Chrome Web Store | Publish when ready |
+| 🗄️ Database | **MongoDB Atlas** (M0 free tier) | Existing `cybersentinel_db` is fine |
+| ⚙️ App (UI + API) | **Render** Blueprint | Repo root `Dockerfile` + `render.yaml` |
+| 🧩 Extension | Load unpacked | Point API URL at the Render origin |
 
-> 💡 Leave `HF_API_URL` empty to operate in **Gemini-only** mode. Attach your own ML inference URL later when needed.
+1. Push this repo to GitHub.
+2. [Render](https://dashboard.render.com) → **New** → **Blueprint** → select `CyberShield-AI`.
+3. When prompted, paste `MONGODB_URI` and `GEMINI_API_KEYS`. Leave `CORS_ORIGINS` and `FRONTEND_URL` blank.
+4. In Atlas → **Network Access**, allow `0.0.0.0/0` (Render free IPs change).
+5. Open the Render URL, sign in, then set the extension API URL to that same origin (no `/api` suffix).
 
-### Deployment Guides
+Render generates `JWT_SECRET` and `API_KEY`. Copy `API_KEY` from the service Environment tab into the extension.
+
+> Leave `HF_API_URL` empty for **Gemini-only** mode.
 
 - 📘 [Free-Tier Deployment Guide](doc/free_tier_deployment_guide.md)
 - 📘 [Staging runbook](doc/ops/Staging_Runbook.md)

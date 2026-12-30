@@ -4,11 +4,15 @@ Main entry point with CORS, router registration, and DB lifecycle.
 """
 
 import asyncio
+import os
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 import uuid
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from loguru import logger
 
 from app.core.config import settings
@@ -127,10 +131,17 @@ async def request_id_middleware(request: Request, call_next):
         request_id_var.reset(token)
 
 # --- CORS Middleware ---
-origins = [o.strip() for o in settings.CORS_ORIGINS.split(",")]
+origins = [o.strip() for o in settings.CORS_ORIGINS.split(",") if o.strip()]
+_render_url = (os.environ.get("RENDER_EXTERNAL_URL") or "").rstrip("/")
+if _render_url:
+    if _render_url not in origins:
+        origins.append(_render_url)
+    if (settings.FRONTEND_URL or "").startswith("http://localhost"):
+        settings.FRONTEND_URL = _render_url
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
+    allow_origin_regex=r"chrome-extension://.*",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -174,8 +185,32 @@ async def health_alias():
     return {"status": "ok" if ok else "degraded", "db": "connected" if ok else "disconnected"}
 
 
+def _frontend_dist() -> Path | None:
+    raw = (os.environ.get("FRONTEND_DIST") or "").strip()
+    here = Path(__file__).resolve()
+    candidates = []
+    if raw:
+        candidates.append(Path(raw))
+    candidates.extend(
+        [
+            here.parents[1] / "frontend_dist",
+            here.parents[2] / "frontend" / "dist",
+        ]
+    )
+    for path in candidates:
+        if path.is_dir() and (path / "index.html").is_file():
+            return path
+    return None
+
+
+FRONTEND_DIST = _frontend_dist()
+_SPA_SKIP_PREFIXES = ("api/", "proxy/", "docs", "redoc", "openapi.json", "health")
+
+
 @app.get("/", tags=["Root"])
 async def root():
+    if FRONTEND_DIST is not None:
+        return FileResponse(FRONTEND_DIST / "index.html")
     payload = {
         "app": "CyberSentinel AI",
         "version": "1.3.0",
@@ -185,3 +220,18 @@ async def root():
     if (settings.ENVIRONMENT or "development").strip().lower() not in ("production", "staging"):
         payload["docs"] = "/docs"
     return payload
+
+
+if FRONTEND_DIST is not None:
+    assets_dir = FRONTEND_DIST / "assets"
+    if assets_dir.is_dir():
+        app.mount("/assets", StaticFiles(directory=assets_dir), name="frontend-assets")
+
+    @app.get("/{full_path:path}")
+    async def spa_fallback(full_path: str):
+        if full_path.startswith(_SPA_SKIP_PREFIXES):
+            raise HTTPException(status_code=404, detail="Not found")
+        candidate = FRONTEND_DIST / full_path
+        if full_path and candidate.is_file():
+            return FileResponse(candidate)
+        return FileResponse(FRONTEND_DIST / "index.html")
