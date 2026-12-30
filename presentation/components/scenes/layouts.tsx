@@ -4,6 +4,7 @@ import { useState } from "react";
 import { QrMark } from "@/components/visuals/QrMark";
 import {
   ArchitectureMap,
+  AudienceBoard,
   BulletList,
   ExplainCard,
   FlowBoard,
@@ -245,6 +246,15 @@ export function ChecklistLayout({ scene }: { scene: Scene }) {
           </div>
         </div>
         <ExplainCard active={active} cards={cards} />
+      </div>
+    );
+  }
+
+  if (scene.id === "04-who-it-is-for") {
+    return (
+      <div className="flex h-full min-h-0 flex-col">
+        <Headline scene={scene} />
+        <AudienceBoard cards={cards} />
       </div>
     );
   }

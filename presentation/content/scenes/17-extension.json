@@ -7,12 +7,14 @@
   "content": {
     "kicker": "In-browser proof",
     "headline": "Checks stay on the page",
-    "body": "Employees run scans and trigger policy gates without leaving the active tab.",
+    "body": "Employees run scans and see clear verdicts without leaving the active tab.",
+    "image": "/screenshots/deck/extension-result.png",
+    "imageAlt": "CyberSentinel Chrome extension Action Center analysis results and Page Scanned Safe toast",
     "cards": [
-      { "id": "tab", "title": "Scan in the tab", "body": "Open Quickball and check links, text, or images in context." },
-      { "id": "drawer", "title": "Tier and Ask together", "body": "Pick engine tier or query CyberSentinel inside one drawer." },
-      { "id": "work", "title": "Keep working", "body": "Observe stays invisible; Warn and Block explain why right away." }
+      { "id": "tab", "title": "Verdict in the tab", "body": "Score, threat level, and Tier 3 Gemini summary appear inline." },
+      { "id": "toast", "title": "Instant page toast", "body": "Lightweight Page Scanned banner keeps employees moving." },
+      { "id": "report", "title": "One-click full report", "body": "Jump to the full console breakdown when deeper review is needed." }
     ],
-    "caption": "Action Center"
+    "caption": "Extension Action Center · Tier 3 Gemini"
   }
 }

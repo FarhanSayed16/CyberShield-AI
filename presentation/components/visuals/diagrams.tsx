@@ -89,21 +89,28 @@ export function BulletList({ items, dark = false, compact = false }: { items: st
 export function TitleStory({ steps }: { steps: Step[] }) {
   const icons = [IconPrompt, IconEye, IconExplain];
   return (
-    <div className="my-auto flex w-full flex-col gap-3.5">
-      <WorkScene />
-      <div className="space-y-2">
+    <div className="my-auto flex w-full flex-col gap-3">
+      <div className="flex items-center justify-center">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/illustrations/hero-monitor.jpg"
+          alt="Minimal desktop monitor with browser security and checklist motifs"
+          className="max-h-[250px] w-auto object-contain mix-blend-multiply"
+        />
+      </div>
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
         {steps.map((step, index) => {
           const Icon = icons[index % icons.length];
           return (
-            <div key={step.title} className="flex items-center gap-3 rounded-xl border border-[var(--line)] bg-white px-3.5 py-2.5">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--ink)] text-[10px] font-bold tabular-nums text-white">
-                0{index + 1}
-              </span>
-              <Icon className="h-4 w-4 shrink-0 text-[var(--ink)]" />
-              <div className="min-w-0">
-                <p className="text-[13px] font-bold leading-tight text-[var(--ink)]">{step.title}</p>
-                <p className="text-[11.5px] text-[var(--muted)]">{step.body}</p>
+            <div key={step.title} className="flex flex-col gap-1 rounded-xl border border-[var(--line)] bg-white px-3 py-2">
+              <div className="flex items-center gap-2">
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--ink)] text-[9.5px] font-bold tabular-nums text-white">
+                  0{index + 1}
+                </span>
+                <Icon className="h-3.5 w-3.5 shrink-0 text-[var(--muted)]" />
               </div>
+              <p className="text-[12px] font-bold leading-tight text-[var(--ink)]">{step.title}</p>
+              <p className="text-[10.5px] leading-snug text-[var(--muted)]">{step.body}</p>
             </div>
           );
         })}
@@ -115,7 +122,15 @@ export function TitleStory({ steps }: { steps: Step[] }) {
 export function LeakFlow({ cards, caption }: { cards: Card[]; caption?: string }) {
   const icons = [IconUsers, IconPrompt, IconLock];
   return (
-    <div className="my-auto flex w-full flex-col gap-4">
+    <div className="my-auto flex w-full flex-col gap-3">
+      <div className="flex items-center justify-center">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/illustrations/leak-concept.jpg"
+          alt="Laptop sending document, key, and code icons into an unmonitored cloud chat bubble"
+          className="max-h-[155px] w-auto object-contain mix-blend-multiply"
+        />
+      </div>
       <div className="grid grid-cols-1 items-stretch gap-2.5 md:grid-cols-[1fr_auto_1fr_auto_1fr]">
         {cards.map((card, index) => {
           const Icon = icons[index % icons.length];
@@ -123,13 +138,13 @@ export function LeakFlow({ cards, caption }: { cards: Card[]; caption?: string }
           return (
             <div key={card.id} className="contents">
               <div
-                className={`flex flex-col rounded-xl border p-4 ${
+                className={`flex flex-col rounded-xl border px-4 py-3 ${
                   isLast ? "border-[var(--ink)] bg-[var(--ink)] text-white" : "border-[var(--line)] bg-white"
                 }`}
               >
                 <div className="flex items-center justify-between">
                   <span
-                    className={`flex h-7 w-7 items-center justify-center rounded-full text-[10px] font-bold tabular-nums ${
+                    className={`flex h-6 w-6 items-center justify-center rounded-full text-[9.5px] font-bold tabular-nums ${
                       isLast ? "bg-white text-[var(--ink)]" : "border border-[var(--ink)] text-[var(--ink)]"
                     }`}
                   >
@@ -137,13 +152,14 @@ export function LeakFlow({ cards, caption }: { cards: Card[]; caption?: string }
                   </span>
                   <Icon className={`h-4 w-4 ${isLast ? "text-white/80" : "text-[var(--muted)]"}`} />
                 </div>
-                <p className="mt-3 text-[15px] font-bold leading-snug">{card.title}</p>
-                <p className={`mt-1 text-[12px] leading-snug ${isLast ? "text-white/75" : "text-[var(--muted)]"}`}>{card.body}</p>
+                <p className="mt-2 text-[14px] font-bold leading-snug">{card.title}</p>
                 {card.points?.length ? (
-                  <div className={`mt-3 border-t pt-2.5 ${isLast ? "border-white/15" : "border-[var(--line)]"}`}>
+                  <div className={`mt-2 border-t pt-2 ${isLast ? "border-white/15" : "border-[var(--line)]"}`}>
                     <BulletList items={card.points} dark={isLast} compact />
                   </div>
-                ) : null}
+                ) : (
+                  <p className={`mt-1 text-[11.5px] leading-snug ${isLast ? "text-white/75" : "text-[var(--muted)]"}`}>{card.body}</p>
+                )}
               </div>
               {index < cards.length - 1 ? (
                 <div className="hidden items-center justify-center md:flex">
@@ -155,7 +171,7 @@ export function LeakFlow({ cards, caption }: { cards: Card[]; caption?: string }
         })}
       </div>
       {caption ? (
-        <p className="flex items-center gap-2 text-[12px] font-medium text-[var(--muted)]">
+        <p className="flex items-center gap-2 text-[11.5px] font-medium text-[var(--muted)]">
           <span className="h-1.5 w-1.5 rounded-full bg-[var(--warn)]" />
           {caption}
         </p>
@@ -533,6 +549,39 @@ export function RetentionBoard({ cards, bullets, caption }: { cards: Card[]; bul
   );
 }
 
+export function AudienceBoard({ cards }: { cards: Card[] }) {
+  return (
+    <div className="my-auto grid w-full grid-cols-1 items-center gap-6 lg:grid-cols-[1.05fr_0.95fr]">
+      <div className="space-y-3">
+        {cards.map((item, index) => (
+          <div key={item.id} className="flex items-start gap-3.5 border-b border-[var(--line)] pb-3 last:border-b-0 last:pb-0">
+            <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--ink)] bg-white text-[11px] font-bold tabular-nums text-[var(--ink)]">
+              0{index + 1}
+            </span>
+            <div className="min-w-0">
+              <p className="text-[15px] font-bold leading-snug text-[var(--ink)]">{item.title}</p>
+              <p className="mt-0.5 text-[12.5px] leading-snug text-[var(--muted)]">{item.body}</p>
+              {item.points?.length ? (
+                <div className="mt-1.5">
+                  <BulletList items={item.points} compact />
+                </div>
+              ) : null}
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="flex items-center justify-center">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/illustrations/team-audience.jpg"
+          alt="Small startup engineering team collaborating with laptops under a shield motif"
+          className="max-h-[310px] w-auto object-contain mix-blend-multiply"
+        />
+      </div>
+    </div>
+  );
+}
+
 export function ProofBoard({
   kind,
   cards,
@@ -549,39 +598,31 @@ export function ProofBoard({
   const [view, setView] = useState<"history" | "analytics">("history");
   const isOverview = kind === "15-ai-overview";
   const isExtension = kind === "17-extension";
-  const src = isOverview
-    ? view === "history"
-      ? "/screenshots/deck/scan-history.png"
-      : "/screenshots/deck/console-analytics.png"
-    : image || "";
-  const alt = isOverview
-    ? view === "history"
-      ? "CyberSentinel Threat History showing captured Extension and Dashboard scans"
-      : "CyberSentinel Security Intelligence analytics dashboard capture"
-    : imageAlt || "CyberSentinel product capture";
-  const label = isOverview
-    ? view === "history"
-      ? "Threat History · live /ai in demo"
-      : "Security Analytics · live /ai in demo"
-    : caption || "Live capture";
 
-  return (
-    <div className={`my-auto grid w-full grid-cols-1 items-center gap-5 ${isExtension ? "lg:grid-cols-[0.78fr_1.22fr]" : "lg:grid-cols-[1.28fr_0.72fr]"}`}>
-      <div className="rounded-xl border border-[var(--line)] bg-white p-2.5">
-        <div className="mb-2 flex items-center justify-between gap-2 px-1">
-          <span className="flex min-w-0 items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">
-            <span className="h-2 w-2 shrink-0 rounded-full border border-[var(--line)]" />
-            <span className="h-2 w-2 shrink-0 rounded-full border border-[var(--line)]" />
-            <span className="ml-1 truncate normal-case tracking-normal font-mono text-[10px]">{label}</span>
-          </span>
-          {isOverview ? (
+  if (isOverview) {
+    const src = view === "history" ? "/screenshots/deck/scan-history.png" : "/screenshots/deck/console-analytics.png";
+    const alt =
+      view === "history"
+        ? "CyberSentinel Threat History showing captured Extension and Dashboard scans"
+        : "CyberSentinel Security Intelligence analytics dashboard capture";
+    const label = view === "history" ? "Threat History · live /ai in demo" : "Security Analytics · live /ai in demo";
+
+    return (
+      <div className="my-auto flex w-full flex-col gap-3">
+        <div className="rounded-xl border border-[var(--line)] bg-white p-2">
+          <div className="mb-1.5 flex items-center justify-between gap-2 px-1">
+            <span className="flex min-w-0 items-center gap-1.5">
+              <span className="h-2 w-2 shrink-0 rounded-full border border-[var(--line)]" />
+              <span className="h-2 w-2 shrink-0 rounded-full border border-[var(--line)]" />
+              <span className="ml-1 truncate font-mono text-[10px] text-[var(--muted)]">{label}</span>
+            </span>
             <div className="flex shrink-0 items-center gap-0.5 rounded-full border border-[var(--line)] bg-[var(--surface)] p-0.5">
               {(["history", "analytics"] as const).map((tab) => (
                 <button
                   key={tab}
                   type="button"
                   onClick={() => setView(tab)}
-                  className={`cursor-pointer rounded-full px-2 py-0.5 text-[10px] font-semibold capitalize transition-colors ${
+                  className={`cursor-pointer rounded-full px-2.5 py-0.5 text-[10px] font-semibold capitalize transition-colors ${
                     view === tab ? "bg-[var(--ink)] text-white" : "text-[var(--muted)] hover:text-[var(--ink)]"
                   }`}
                 >
@@ -589,19 +630,114 @@ export function ProofBoard({
                 </button>
               ))}
             </div>
-          ) : (
+          </div>
+          <div className="flex items-center justify-center overflow-hidden rounded-lg border border-[var(--line)] bg-[#0b1120] p-1">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={src} alt={alt} className="max-h-[268px] w-full rounded-md object-contain lg:max-h-[305px]" />
+          </div>
+        </div>
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+          {cards.map((card, index) => (
+            <div key={card.id} className="flex items-start gap-2.5 rounded-lg border border-[var(--line)] bg-white px-3 py-2">
+              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--ink)] text-[9.5px] font-bold tabular-nums text-white">
+                0{index + 1}
+              </span>
+              <div className="min-w-0">
+                <p className="text-[12.5px] font-bold leading-tight text-[var(--ink)]">{card.title}</p>
+                <p className="mt-0.5 text-[11px] leading-snug text-[var(--muted)]">{card.body}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (isExtension) {
+    return (
+      <div className="my-auto grid w-full grid-cols-1 items-center gap-5 lg:grid-cols-[1.32fr_0.68fr]">
+        <div className="rounded-xl border border-[var(--line)] bg-white p-2.5">
+          <div className="mb-2 flex items-center justify-between gap-2 px-1">
+            <span className="flex min-w-0 items-center gap-1.5">
+              <span className="h-2 w-2 shrink-0 rounded-full border border-[var(--line)]" />
+              <span className="h-2 w-2 shrink-0 rounded-full border border-[var(--line)]" />
+              <span className="ml-1 truncate rounded-full border border-[var(--line)] bg-[var(--surface)] px-2.5 py-0.5 font-mono text-[10px] text-[var(--muted)]">
+                chatgpt.com / claude.ai / gemini.google.com
+              </span>
+            </span>
             <span className="flex shrink-0 items-center gap-1 text-[10px] font-semibold text-[var(--accent)]">
               <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
-              Capture
+              Extension overlay
             </span>
-          )}
+          </div>
+          <div className="grid grid-cols-1 items-stretch overflow-hidden rounded-lg border border-[var(--line)] bg-[var(--surface)] sm:grid-cols-[1fr_270px]">
+            <div className="hidden flex-col justify-between p-5 sm:flex">
+              <div className="space-y-2.5">
+                <div className="h-3 w-3/4 rounded-full bg-[#e2e2dd]" />
+                <div className="h-2.5 w-5/6 rounded-full bg-[#e9e9e5]" />
+                <div className="h-2.5 w-2/3 rounded-full bg-[#e9e9e5]" />
+                <div className="pt-3" />
+                <div className="h-2.5 w-4/5 rounded-full bg-[#e9e9e5]" />
+                <div className="h-2.5 w-1/2 rounded-full bg-[#e9e9e5]" />
+              </div>
+              <div className="rounded-lg border border-dashed border-[#cfcfc9] bg-white px-3.5 py-3">
+                <p className="text-[10.5px] font-medium text-[var(--muted)]">Employee AI prompt composer</p>
+                <div className="mt-2 flex items-center justify-between">
+                  <div className="h-2 w-1/2 rounded-full bg-[#e2e2dd]" />
+                  <span className="rounded-full bg-[var(--accent-soft)] px-2 py-0.5 text-[9px] font-semibold text-[var(--accent)]">
+                    Monitored
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div className="flex items-center justify-center bg-[#0b1120] p-2">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={image || ""}
+                alt={imageAlt || "CyberSentinel Chrome extension Action Center"}
+                className="max-h-[268px] w-auto rounded-md object-contain"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div className="space-y-3">
+          {cards.map((card, index) => (
+            <div key={card.id} className="flex items-start gap-3 border-b border-[var(--line)] pb-3 last:border-b-0 last:pb-0">
+              <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--ink)] text-[10px] font-bold tabular-nums text-white">
+                0{index + 1}
+              </span>
+              <div>
+                <p className="text-[14px] font-bold text-[var(--ink)]">{card.title}</p>
+                <p className="mt-0.5 text-[12.5px] leading-snug text-[var(--muted)]">{card.body}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="my-auto grid w-full grid-cols-1 items-center gap-5 lg:grid-cols-[1.2fr_0.8fr]">
+      <div className="rounded-xl border border-[var(--line)] bg-white p-2.5">
+        <div className="mb-2 flex items-center justify-between gap-2 px-1">
+          <span className="flex min-w-0 items-center gap-1.5">
+            <span className="h-2 w-2 shrink-0 rounded-full border border-[var(--line)]" />
+            <span className="h-2 w-2 shrink-0 rounded-full border border-[var(--line)]" />
+            <span className="ml-1 truncate font-mono text-[10px] text-[var(--muted)]">{caption || "Live capture"}</span>
+          </span>
+          <span className="flex shrink-0 items-center gap-1 text-[10px] font-semibold text-[var(--accent)]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
+            Capture
+          </span>
         </div>
         <div className="flex items-center justify-center overflow-hidden rounded-lg border border-[var(--line)] bg-[#0b1120] p-1">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={src}
-            alt={alt}
-            className={isExtension ? "max-h-[290px] w-auto rounded-md object-contain" : "max-h-[300px] w-full rounded-md object-contain"}
+            src={image || ""}
+            alt={imageAlt || "CyberSentinel product capture"}
+            className="max-h-[310px] w-full rounded-md object-contain"
           />
         </div>
       </div>
@@ -697,34 +833,5 @@ export function IndexGrid({ cards, bullets, caption }: { cards?: Card[]; bullets
         </p>
       ) : null}
     </div>
-  );
-}
-
-function WorkScene() {
-  return (
-    <svg viewBox="0 0 460 156" className="max-h-[140px] w-full" role="img" aria-label="Employee, prompt, and team review">
-      <rect x="8" y="24" width="122" height="108" rx="12" fill="#ffffff" stroke="#18181b" strokeWidth="1.5" />
-      <circle cx="69" cy="60" r="14" fill="#f2f2ef" stroke="#18181b" strokeWidth="1.5" />
-      <path d="M45 104c5-15 14-22 24-22s19 7 24 22" fill="none" stroke="#18181b" strokeWidth="1.5" strokeLinecap="round" />
-      <text x="69" y="122" textAnchor="middle" fontSize="9.5" fill="#5a5a60" fontFamily="sans-serif">Employee</text>
-
-      <path d="M130 78h34" stroke="#18181b" strokeWidth="1.3" strokeDasharray="3 3" />
-      <path d="M159 73l6 5-6 5" fill="none" stroke="#18181b" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
-
-      <rect x="168" y="34" width="124" height="88" rx="12" fill="#18181b" />
-      <circle cx="186" cy="52" r="3" fill="#0f766e" />
-      <rect x="196" y="49" width="76" height="6" rx="3" fill="#ffffff" />
-      <rect x="184" y="69" width="90" height="6" rx="3" fill="#71717a" />
-      <rect x="184" y="83" width="66" height="6" rx="3" fill="#71717a" />
-      <text x="230" y="109" textAnchor="middle" fontSize="9.5" fill="#d4d4d8" fontFamily="sans-serif">Prompt send</text>
-
-      <path d="M292 78h34" stroke="#18181b" strokeWidth="1.3" strokeDasharray="3 3" />
-      <path d="M321 73l6 5-6 5" fill="none" stroke="#18181b" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
-
-      <rect x="330" y="24" width="122" height="108" rx="12" fill="#ffffff" stroke="#18181b" strokeWidth="1.5" />
-      <circle cx="391" cy="68" r="20" fill="#eef5f4" stroke="#0f766e" strokeWidth="1.5" />
-      <path d="M382 68.5l6.5 6.5 12-13" fill="none" stroke="#0f766e" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-      <text x="391" y="114" textAnchor="middle" fontSize="9.5" fill="#5a5a60" fontFamily="sans-serif">Reviewed reason</text>
-    </svg>
   );
 }
