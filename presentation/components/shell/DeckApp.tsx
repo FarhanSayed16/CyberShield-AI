@@ -111,8 +111,8 @@ export function DeckApp({
   }
 
   return (
-    <div className="flex h-[100dvh] flex-col justify-between gap-2 overflow-hidden bg-[var(--bg)] py-2.5">
-      <header className="deck-chrome relative z-20 flex h-10 shrink-0 items-center justify-between gap-4">
+    <div className="flex h-[100dvh] flex-col justify-between gap-1.5 overflow-hidden bg-[var(--bg)] py-1.5">
+      <header className="deck-chrome relative z-20 flex h-9 shrink-0 items-center justify-between gap-4">
         <div className="flex shrink-0 items-center gap-2.5">
           <BrandMark className="h-7 w-7 shrink-0" />
           <div className="flex flex-col leading-tight">
@@ -150,8 +150,8 @@ export function DeckApp({
       <main className="relative z-10 flex min-h-0 flex-1 items-center justify-center overflow-hidden">
         <section key={scene.id} className="scene-enter stage-shell slide-frame relative overflow-hidden rounded-[18px]">
           <SlideBackdrop layout={scene.layout} sceneId={scene.id} />
-          <div className="relative z-10 flex h-full min-h-0 flex-col px-6 py-4 md:px-9 md:py-6">
-            <div className="mb-2.5 flex shrink-0 items-center justify-between text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">
+          <div className="relative z-10 flex h-full min-h-0 flex-col px-6 py-3 md:px-8 md:py-4">
+            <div className="mb-1.5 flex shrink-0 items-center justify-between text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">
               <span className="flex items-center gap-2 whitespace-nowrap">
                 <span className="inline-block h-px w-4 bg-[var(--accent)]" />
                 {chapter?.title || "Briefing"}
@@ -160,14 +160,14 @@ export function DeckApp({
                 {String(safeIndex + 1).padStart(2, "0")} / {String(visible.length).padStart(2, "0")}
               </span>
             </div>
-            <div className="min-h-0 flex-1 overflow-hidden">
+            <div className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden">
               <SceneRenderer scene={scene} meta={meta} selectedId={selectedId} onSelect={setSelectedId} />
             </div>
           </div>
         </section>
       </main>
 
-      <footer className="deck-chrome relative z-20 flex h-8 shrink-0 items-center justify-between gap-3 text-xs text-[var(--muted)]">
+      <footer className="deck-chrome relative z-20 flex h-7 shrink-0 items-center justify-between gap-3 text-xs text-[var(--muted)]">
         <div className="flex min-w-0 items-center gap-2.5">
           <button
             type="button"

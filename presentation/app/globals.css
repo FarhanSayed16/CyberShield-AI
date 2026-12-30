@@ -59,7 +59,7 @@ a {
 
 .slide-frame {
   width: var(--frame-w);
-  height: calc(100dvh - 116px);
+  height: calc(100dvh - 96px);
   max-height: 820px;
   min-height: 360px;
 }

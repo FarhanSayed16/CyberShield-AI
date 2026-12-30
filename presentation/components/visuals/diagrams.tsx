@@ -66,11 +66,11 @@ export function SlideBackdrop({ layout, sceneId }: { layout: Scene["layout"]; sc
 
 export function BulletList({ items, dark = false, compact = false }: { items: string[]; dark?: boolean; compact?: boolean }) {
   return (
-    <ul className={compact ? "space-y-1.5" : "space-y-2"}>
+    <ul className={compact ? "space-y-0.5" : "space-y-1.5"}>
       {items.map((item) => (
         <li
           key={item}
-          className={`flex items-start gap-2 ${compact ? "text-[12px] leading-[1.4]" : "text-[12.5px] leading-[1.45]"} ${
+          className={`flex items-start gap-2 ${compact ? "text-[11.5px] leading-[1.35]" : "text-[12.5px] leading-[1.4]"} ${
             dark ? "text-white/80" : "text-[var(--muted)]"
           }`}
         >
@@ -95,7 +95,7 @@ export function TitleStory({ steps }: { steps: Step[] }) {
         <img
           src="/illustrations/hero-monitor.jpg"
           alt="Minimal desktop monitor with browser security and checklist motifs"
-          className="max-h-[250px] w-auto object-contain mix-blend-multiply"
+          className="max-h-[min(250px,34dvh)] w-auto object-contain mix-blend-multiply"
         />
       </div>
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
@@ -122,39 +122,39 @@ export function TitleStory({ steps }: { steps: Step[] }) {
 export function LeakFlow({ cards, caption }: { cards: Card[]; caption?: string }) {
   const icons = [IconUsers, IconPrompt, IconLock];
   return (
-    <div className="my-auto flex w-full flex-col gap-3">
+    <div className="my-auto flex w-full flex-col gap-2">
       <div className="flex items-center justify-center">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/illustrations/leak-concept.jpg"
           alt="Laptop sending document, key, and code icons into an unmonitored cloud chat bubble"
-          className="max-h-[155px] w-auto object-contain mix-blend-multiply"
+          className="max-h-[min(155px,24dvh)] w-auto object-contain mix-blend-multiply"
         />
       </div>
-      <div className="grid grid-cols-1 items-stretch gap-2.5 md:grid-cols-[1fr_auto_1fr_auto_1fr]">
+      <div className="grid grid-cols-1 items-stretch gap-2 md:grid-cols-[1fr_auto_1fr_auto_1fr]">
         {cards.map((card, index) => {
           const Icon = icons[index % icons.length];
           const isLast = index === cards.length - 1;
           return (
             <div key={card.id} className="contents">
               <div
-                className={`flex flex-col rounded-xl border px-4 py-3 ${
+                className={`flex flex-col rounded-xl border px-3.5 py-2.5 ${
                   isLast ? "border-[var(--ink)] bg-[var(--ink)] text-white" : "border-[var(--line)] bg-white"
                 }`}
               >
                 <div className="flex items-center justify-between">
                   <span
-                    className={`flex h-6 w-6 items-center justify-center rounded-full text-[9.5px] font-bold tabular-nums ${
+                    className={`flex h-5 w-5 items-center justify-center rounded-full text-[9px] font-bold tabular-nums ${
                       isLast ? "bg-white text-[var(--ink)]" : "border border-[var(--ink)] text-[var(--ink)]"
                     }`}
                   >
                     0{index + 1}
                   </span>
-                  <Icon className={`h-4 w-4 ${isLast ? "text-white/80" : "text-[var(--muted)]"}`} />
+                  <Icon className={`h-3.5 w-3.5 ${isLast ? "text-white/80" : "text-[var(--muted)]"}`} />
                 </div>
-                <p className="mt-2 text-[14px] font-bold leading-snug">{card.title}</p>
+                <p className="mt-1.5 text-[13.5px] font-bold leading-snug">{card.title}</p>
                 {card.points?.length ? (
-                  <div className={`mt-2 border-t pt-2 ${isLast ? "border-white/15" : "border-[var(--line)]"}`}>
+                  <div className={`mt-1.5 border-t pt-1.5 ${isLast ? "border-white/15" : "border-[var(--line)]"}`}>
                     <BulletList items={card.points} dark={isLast} compact />
                   </div>
                 ) : (
@@ -575,7 +575,7 @@ export function AudienceBoard({ cards }: { cards: Card[] }) {
         <img
           src="/illustrations/team-audience.jpg"
           alt="Small startup engineering team collaborating with laptops under a shield motif"
-          className="max-h-[310px] w-auto object-contain mix-blend-multiply"
+          className="max-h-[min(310px,46dvh)] w-auto object-contain mix-blend-multiply"
         />
       </div>
     </div>
@@ -633,7 +633,7 @@ export function ProofBoard({
           </div>
           <div className="flex items-center justify-center overflow-hidden rounded-lg border border-[var(--line)] bg-[#0b1120] p-1">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={src} alt={alt} className="max-h-[268px] w-full rounded-md object-contain lg:max-h-[305px]" />
+            <img src={src} alt={alt} className="max-h-[min(305px,40dvh)] w-full rounded-md object-contain" />
           </div>
         </div>
         <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
@@ -695,7 +695,7 @@ export function ProofBoard({
               <img
                 src={image || ""}
                 alt={imageAlt || "CyberSentinel Chrome extension Action Center"}
-                className="max-h-[268px] w-auto rounded-md object-contain"
+                className="max-h-[min(268px,43dvh)] w-auto rounded-md object-contain"
               />
             </div>
           </div>
@@ -737,7 +737,7 @@ export function ProofBoard({
           <img
             src={image || ""}
             alt={imageAlt || "CyberSentinel product capture"}
-            className="max-h-[310px] w-full rounded-md object-contain"
+            className="max-h-[min(310px,46dvh)] w-full rounded-md object-contain"
           />
         </div>
       </div>
@@ -801,12 +801,12 @@ export function IndexGrid({ cards, bullets, caption }: { cards?: Card[]; bullets
   const cols = items.length === 3 ? "grid-cols-1 md:grid-cols-3" : "grid-cols-1 md:grid-cols-2";
 
   return (
-    <div className="my-auto flex w-full flex-col gap-4">
-      <div className={`grid gap-x-7 gap-y-4 ${cols}`}>
+    <div className="my-auto flex w-full flex-col gap-3">
+      <div className={`grid gap-x-7 gap-y-2.5 ${cols}`}>
         {items.map((item, index) => {
           const Icon = iconForLabel(`${item.title} ${item.body}`);
           return (
-            <div key={item.id} className="flex items-start gap-3.5 border-b border-[var(--line)] pb-3.5">
+            <div key={item.id} className="flex items-start gap-3 border-b border-[var(--line)] pb-2.5">
               <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--ink)] bg-white text-[11px] font-bold tabular-nums text-[var(--ink)]">
                 0{index + 1}
               </span>

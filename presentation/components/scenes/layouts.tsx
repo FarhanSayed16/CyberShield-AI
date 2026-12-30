@@ -28,15 +28,15 @@ function splitLead(text: string): { lead: string; rest?: string } {
 
 function Headline({ scene }: { scene: Scene }) {
   return (
-    <div className="mb-3 shrink-0">
+    <div className="mb-2.5 shrink-0">
       {scene.content.kicker ? (
-        <p className="mb-1 text-[10.5px] font-bold uppercase tracking-[0.18em] text-[var(--muted)]">{scene.content.kicker}</p>
+        <p className="mb-0.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--muted)]">{scene.content.kicker}</p>
       ) : null}
-      <h1 className="text-[clamp(1.4rem,2.2vw,2.05rem)] font-bold leading-[1.12] tracking-[-0.025em] text-[var(--ink)]">
+      <h1 className="text-[clamp(1.3rem,2vw,1.9rem)] font-bold leading-[1.1] tracking-[-0.025em] text-[var(--ink)]">
         {scene.content.headline}
       </h1>
       {scene.content.body ? (
-        <p className="mt-1 max-w-3xl text-[13.5px] leading-snug text-[var(--muted)] md:text-[14.5px]">{scene.content.body}</p>
+        <p className="mt-0.5 max-w-3xl text-[12.5px] leading-snug text-[var(--muted)] md:text-[13.5px]">{scene.content.body}</p>
       ) : null}
     </div>
   );
@@ -225,7 +225,7 @@ export function ChecklistLayout({ scene }: { scene: Scene }) {
                   key={card.id}
                   type="button"
                   onClick={() => setActive(index)}
-                  className={`lift flex w-full cursor-pointer items-center gap-3 rounded-xl border px-3.5 py-2 text-left ${
+                  className={`lift flex w-full cursor-pointer items-center gap-3 rounded-xl border px-3 py-1.5 text-left ${
                     selected ? "border-[var(--ink)] bg-[var(--ink)] text-white" : "border-[var(--line)] bg-white text-[var(--ink)]"
                   }`}
                 >
@@ -291,8 +291,8 @@ export function FeatureWallLayout({
   return (
     <div className="flex h-full min-h-0 flex-col">
       <Headline scene={scene} />
-      <div className="my-auto flex flex-col gap-3">
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+      <div className="my-auto flex flex-col gap-2">
+        <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
           {cards.map((card, index) => {
             const active = selected?.id === card.id;
             const Icon = iconForLabel(`${card.title} ${card.body}`);
@@ -301,31 +301,31 @@ export function FeatureWallLayout({
                 key={card.id}
                 type="button"
                 onClick={() => onSelect(card.id)}
-                className={`lift flex cursor-pointer flex-col rounded-xl border p-3.5 text-left md:p-4 ${
+                className={`lift flex cursor-pointer flex-col rounded-xl border px-3.5 py-2.5 text-left ${
                   active ? "border-[var(--ink)] bg-[var(--ink)] text-white" : "border-[var(--line)] bg-white text-[var(--ink)]"
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <span
-                      className={`flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-bold tabular-nums ${
+                      className={`flex h-5 w-5 items-center justify-center rounded-full text-[9.5px] font-bold tabular-nums ${
                         active ? "bg-white text-[var(--ink)]" : "border border-[var(--ink)] text-[var(--ink)]"
                       }`}
                     >
                       0{index + 1}
                     </span>
-                    <Icon className={`h-4 w-4 ${active ? "text-white/75" : "text-[var(--muted)]"}`} />
+                    <Icon className={`h-3.5 w-3.5 ${active ? "text-white/75" : "text-[var(--muted)]"}`} />
                   </div>
                   {card.detail ? (
-                    <span className={`rounded-md px-2 py-0.5 font-mono text-[10px] ${active ? "bg-white/15 text-white" : "bg-[var(--surface)] text-[var(--muted)]"}`}>
+                    <span className={`rounded-md px-2 py-0.5 font-mono text-[9.5px] ${active ? "bg-white/15 text-white" : "bg-[var(--surface)] text-[var(--muted)]"}`}>
                       {card.detail}
                     </span>
                   ) : null}
                 </div>
-                <p className="mt-2.5 text-[15px] font-bold">{card.title}</p>
-                <p className={`mt-0.5 text-[12px] ${active ? "text-white/75" : "text-[var(--muted)]"}`}>{card.body}</p>
+                <p className="mt-1.5 text-[14px] font-bold leading-snug">{card.title}</p>
+                <p className={`mt-0.5 text-[11.5px] leading-snug ${active ? "text-white/75" : "text-[var(--muted)]"}`}>{card.body}</p>
                 {card.points?.length ? (
-                  <div className={`mt-2.5 border-t pt-2 ${active ? "border-white/15" : "border-[var(--line)]"}`}>
+                  <div className={`mt-1.5 border-t pt-1.5 ${active ? "border-white/15" : "border-[var(--line)]"}`}>
                     <BulletList items={card.points} dark={active} compact />
                   </div>
                 ) : null}
@@ -333,7 +333,7 @@ export function FeatureWallLayout({
             );
           })}
         </div>
-        {scene.content.caption ? <p className="text-[11.5px] font-medium text-[var(--muted)]">{scene.content.caption}</p> : null}
+        {scene.content.caption ? <p className="text-[11px] font-medium text-[var(--muted)]">{scene.content.caption}</p> : null}
       </div>
     </div>
   );
