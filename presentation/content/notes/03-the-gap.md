@@ -1,0 +1,1 @@
+Antivirus and simple blockers return a yes or no. A manager still cannot brief the room. CyberSentinel returns a score, named indicators, and the next action. README: risk_score, threat_level, indicators, explanation, recommended_actions.

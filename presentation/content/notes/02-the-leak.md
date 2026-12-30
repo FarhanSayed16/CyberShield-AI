@@ -1,0 +1,1 @@
+Employees already paste keys, customer notes, and internal text into ChatGPT, Claude, Gemini, and Google Search. The company often cannot see it. Do not invent a leak statistic. Source: doc/sales/ONE_PAGER.md. About 90 seconds.

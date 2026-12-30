@@ -1,0 +1,7 @@
+[
+  { "id": "act-1", "title": "Why this exists", "sceneIds": ["01-title", "02-the-leak", "03-the-gap", "04-who-it-is-for"] },
+  { "id": "act-2", "title": "What the product is", "sceneIds": ["05-two-jobs", "06-user-journey", "07-console-map", "08-extension-map"] },
+  { "id": "act-3", "title": "How it works", "sceneIds": ["09-architecture", "10-guard-flow", "11-policy", "12-threat-pipeline", "13-explainability", "14-what-we-detect"] },
+  { "id": "act-4", "title": "Proof and trust", "sceneIds": ["15-ai-overview", "16-live-scan", "17-extension", "18-roles-privacy", "19-limits", "20-offer", "20b-billing", "20c-admin-verify", "20d-custom-rules", "20e-live-feed"] },
+  { "id": "act-5", "title": "Close", "sceneIds": ["21-video", "22-live-qr", "23-team"] }
+]
