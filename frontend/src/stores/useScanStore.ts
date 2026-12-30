@@ -50,7 +50,7 @@ export const useScanStore = create<ScanState>((set, get) => ({
     // Smart Input Detection: Auto-switch to 'text' if the user pasted a paragraph/sentence into the 'url' field
     if (scanType === 'url') {
       const isLikelyUrl = /^(https?:\/\/)?([\da-z.-]+)\.([a-z.]{2,6})([/\w .-]*)*\/?$/.test(content.trim()) && !content.includes(' ');
-      if (!isLikelyUrl && content.length > 50 || content.includes(' ')) {
+      if ((!isLikelyUrl && content.length > 50) || content.includes(' ')) {
         scanType = 'text';
         set({ scanType: 'text' });
         toast('Auto-detected text input. Switched analysis type.', { icon: '🤖' });

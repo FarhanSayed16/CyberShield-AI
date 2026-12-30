@@ -50,9 +50,8 @@ export default function PrivacyPage() {
         </ul>
         <h2>Data retention</h2>
         <p>
-          Default retention for organization events and related records is <strong>90 days</strong>, configurable by
-          admins in Org Settings when available. Customers are responsible for their own retention and employee
-          notices (see our Employee Monitoring Disclosure template).
+          Default retention for organization events and related records is <strong>90 days</strong>. Customers are
+          responsible for their own retention and employee notices (see our Employee Monitoring Disclosure template).
         </p>
         <h2>Sharing</h2>
         <p>

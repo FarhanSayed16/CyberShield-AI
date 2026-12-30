@@ -54,12 +54,23 @@ async def test_ws_rejects_missing_credentials(app_ready):
 
 
 @pytest.mark.asyncio
-async def test_ws_accepts_jwt_query(client: AsyncClient, org_admin, app_ready):
+async def test_ws_accepts_jwt_query(app_ready):
     from app.main import app
     from starlette.testclient import TestClient
 
-    token = org_admin["access_token"]
+    # TestClient lifespan opens a fresh in-memory DB, so sign up on that same client.
     with TestClient(app) as tc:
+        signup = tc.post(
+            "/api/auth/signup",
+            json={
+                "name": "WS Admin",
+                "email": "ws-admin@phase6.example.com",
+                "password": "password123",
+                "org_name": "WS Org",
+            },
+        )
+        assert signup.status_code == 201, signup.text
+        token = signup.json()["access_token"]
         with tc.websocket_connect(f"/api/ws/threats?token={token}") as ws:
             ws.send_text("ping")
             msg = ws.receive_text()

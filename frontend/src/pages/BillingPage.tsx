@@ -183,8 +183,8 @@ export default function BillingPage() {
         Quotas return HTTP 429 with an upgrade hint. See{' '}
         <Link to="/privacy" className="text-primary hover:underline">
           Privacy
-        </Link>{' '}
-        and retention (default 90 days in Org Settings).
+        </Link>
+        . Default retention is 90 days.
       </p>
     </div>
   );

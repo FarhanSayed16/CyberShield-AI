@@ -27,5 +27,5 @@ async def health_check():
         "email_backend": (settings.EMAIL_BACKEND or "console").strip().lower(),
         "ml_remote": ml_remote,
         "pipeline_mode": "hybrid" if ml_remote else "gemini_only",
-        "version": "1.0.0",
+        "version": "1.3.0",
     }

@@ -10,6 +10,9 @@ function authErrorMessage(err: unknown): string {
     const e = (detail as { error?: { message?: string } }).error
     if (e?.message) return e.message
   }
+  if (!(err as { response?: unknown })?.response) {
+    return 'Cannot reach the API. Check that the backend is running and this site is pointed at the correct API URL.'
+  }
   return 'Signup failed'
 }
 
@@ -24,6 +27,11 @@ export default function SignupPage() {
   })
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  const configuredApi = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '')
+  const pageHost = typeof window !== 'undefined' ? window.location.hostname : ''
+  const pageIsLocal = pageHost === 'localhost' || pageHost === '127.0.0.1'
+  const apiLooksLocal = !configuredApi || /localhost|127\.0\.0\.1/.test(configuredApi)
+  const showApiConfigWarning = !pageIsLocal && apiLooksLocal
 
   if (!loading && user) return <Navigate to="/ai" replace />
 
@@ -57,6 +65,11 @@ export default function SignupPage() {
         <div className="mb-6">
           <CyberSentinelLogo withWordmark size="md" variant="primary" tagline="Create org" />
         </div>
+        {showApiConfigWarning && (
+          <p className="text-sm mb-4 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-amber-800">
+            This deployed site is still pointed at a local API. Set VITE_API_URL and VITE_WS_URL on Vercel, then rebuild.
+          </p>
+        )}
         {error && <p className="text-high-risk text-sm mb-4">{error}</p>}
         {fields.map((f) => (
           <div key={f.key} className="mb-4">

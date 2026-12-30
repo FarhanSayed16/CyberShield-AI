@@ -99,6 +99,15 @@ export default function Events() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParams]);
 
+  useEffect(() => {
+    if (!selected) return undefined;
+    const onKey = (event) => {
+      if (event.key === 'Escape') setSelected(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [selected]);
+
   const filtered =
     filter === 'all'
       ? events
@@ -185,12 +194,28 @@ export default function Events() {
       </div>
 
       {selected && (
-        <div className="fixed inset-0 bg-black/40 flex items-center justify-center p-4 z-50" onClick={() => setSelected(null)}>
+        <div
+          className="fixed inset-0 bg-black/40 flex items-center justify-center p-4 z-50"
+          onClick={() => setSelected(null)}
+          role="presentation"
+        >
           <div
             className="bg-theme-card rounded-lg p-6 max-w-3xl w-full max-h-[90vh] overflow-auto"
             onClick={(ev) => ev.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="event-detail-title"
           >
-            <h2 className="font-bold text-lg mb-1">{selected.monitoring_label}</h2>
+            <div className="flex items-start justify-between gap-4 mb-1">
+              <h2 id="event-detail-title" className="font-bold text-lg">{selected.monitoring_label}</h2>
+              <button
+                type="button"
+                className="text-sm text-theme-text-secondary hover:text-theme-text"
+                onClick={() => setSelected(null)}
+              >
+                Close
+              </button>
+            </div>
             <p className="text-sm text-theme-text-secondary mb-4">
               {selected.user?.name} · {new Date(selected.captured_at).toLocaleString()}
               {selected.page_url && (
