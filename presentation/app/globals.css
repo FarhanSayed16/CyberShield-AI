@@ -166,6 +166,16 @@ button, a { font: inherit; }
   pointer-events: none;
 }
 
+.soft-panel {
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.92), rgba(247,251,250,0.96)),
+    var(--stage);
+}
+
+.orbit {
+  animation: orbitSpin 18s linear infinite;
+}
+
 @keyframes sceneIn {
   from { opacity: 0; transform: translateY(12px) scale(0.99); }
   to { opacity: 1; transform: none; }
@@ -200,13 +210,20 @@ button, a { font: inherit; }
   50% { transform: translateY(-8px); }
 }
 
+@keyframes orbitSpin {
+  to { transform: rotate(360deg); }
+}
+
 @media (max-width: 980px) {
   .hide-compact { display: none !important; }
+  .stage-shell { padding: 1rem 1.1rem !important; }
+  h1 { font-size: clamp(1.45rem, 4.4vw, 2.1rem) !important; }
 }
 
 @media (max-height: 820px) {
   h1 { font-size: clamp(1.55rem, 2.6vw, 2.4rem) !important; }
   .stage-shell { padding: 1rem 1.25rem !important; }
+  .hide-short { display: none !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {
