@@ -9,4 +9,6 @@ router = APIRouter()
 
 @router.get("/cache")
 async def policy_cache(org: Organization = Depends(get_org_from_header)):
-    return _policy_bundle(org)
+    bundle = _policy_bundle(org)
+    bundle.pop("alert_email", None)
+    return bundle

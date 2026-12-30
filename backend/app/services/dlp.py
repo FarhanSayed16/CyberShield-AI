@@ -116,7 +116,11 @@ def _email_is_real(email: str) -> bool:
     return True
 
 
-def scan_prompt(text: str, custom_patterns: Optional[list[tuple[str, str, str]]] = None) -> ScanResult:
+def scan_prompt(
+    text: str,
+    custom_patterns: Optional[list[tuple[str, str, str]]] = None,
+    sensitivity: str = "medium",
+) -> ScanResult:
     findings: list[Finding] = []
     categories: set[str] = set()
     benign = _is_benign_prompt(text)
@@ -187,6 +191,17 @@ def scan_prompt(text: str, custom_patterns: Optional[list[tuple[str, str, str]]]
                     add_match(m, name, severity, "CUSTOM", f"Organization rule: {name}")
             except re.error:
                 pass
+
+    sens = (sensitivity or "medium").strip().lower()
+    if sens == "low":
+        findings = [
+            f for f in findings
+            if f.severity in ("HIGH", "CRITICAL") or f.type == "INSIDER_THREAT"
+        ]
+    elif sens == "high":
+        for finding in findings:
+            if finding.severity == "MEDIUM":
+                finding.severity = "HIGH"
 
     if not findings:
         return ScanResult(

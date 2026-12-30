@@ -24,15 +24,15 @@ def allow_send(org_id: str, alert_type: str, window_s: float = 60) -> bool:
     return True
 
 
-def _send_sync(to: str, subject: str, text: str) -> None:
+def _send_sync(to: str, subject: str, text: str) -> bool:
     backend = (settings.EMAIL_BACKEND or "console").strip().lower()
     if backend != "smtp":
         logger.info(f"[email:console] to={to} subject={subject}\n{text}")
-        return
+        return False
     host = (settings.SMTP_HOST or "").strip()
     if not host:
         logger.warning("[email:smtp] SMTP_HOST empty — message not sent")
-        return
+        return False
     msg = EmailMessage()
     msg["Subject"] = subject
     msg["From"] = (settings.SMTP_FROM or settings.SMTP_USER or "cybersentinel@localhost").strip()
@@ -44,14 +44,14 @@ def _send_sync(to: str, subject: str, text: str) -> None:
         if settings.SMTP_USER:
             smtp.login(settings.SMTP_USER, settings.SMTP_PASSWORD or "")
         smtp.send_message(msg)
+    return True
 
 
 async def send_email(to: str, subject: str, text: str) -> bool:
     if not to:
         return False
     try:
-        await asyncio.to_thread(_send_sync, to, subject, text)
-        return True
+        return bool(await asyncio.to_thread(_send_sync, to, subject, text))
     except Exception as exc:
         logger.warning(f"email send failed: {exc}")
         return False
@@ -74,11 +74,12 @@ async def build_digest(org) -> dict:
     top = sorted(by_user.items(), key=lambda x: -x[1])[:5]
     names = []
     for uid, count in top:
+        user = None
         try:
             user = await User.get(PydanticObjectId(uid))
         except Exception:
             user = None
-        names.append({"name": user.name if user else uid, "events": count})
+        names.append({"name": user.name if user else "Removed user", "events": count})
     return {
         "org": org.name,
         "window_hours": 24,
@@ -103,18 +104,17 @@ def digest_text(preview: dict) -> str:
     return "\n".join(lines)
 
 
-async def digest_loop() -> None:
+async def _run_digest_tick() -> None:
     from app.db.documents_org import Organization
 
-    while True:
-        await asyncio.sleep(3600)
-        if not settings.DIGEST_ENABLED:
-            continue
-        if datetime.now(timezone.utc).hour != int(settings.DIGEST_HOUR_UTC):
-            continue
-        today = datetime.now(timezone.utc).date().isoformat()
-        orgs = await Organization.find_all().to_list()
-        for org in orgs:
+    if not settings.DIGEST_ENABLED:
+        return
+    if datetime.now(timezone.utc).hour != int(settings.DIGEST_HOUR_UTC):
+        return
+    today = datetime.now(timezone.utc).date().isoformat()
+    orgs = await Organization.find_all().to_list()
+    for org in orgs:
+        try:
             s = org.settings or {}
             if not s.get("daily_digest") or not s.get("alert_email"):
                 continue
@@ -125,3 +125,16 @@ async def digest_loop() -> None:
             if ok:
                 org.settings = {**s, "last_digest_at": today}
                 await org.save()
+        except Exception as exc:
+            logger.warning(f"digest skipped for org={getattr(org, 'id', '?')}: {exc}")
+
+
+async def digest_loop() -> None:
+    # Check soon after boot so a restart during the digest hour is not skipped.
+    await asyncio.sleep(15)
+    while True:
+        try:
+            await _run_digest_tick()
+        except Exception as exc:
+            logger.warning(f"digest loop tick failed: {exc}")
+        await asyncio.sleep(900)

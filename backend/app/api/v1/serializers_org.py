@@ -21,17 +21,23 @@ def user_public(u: User) -> dict:
     }
 
 
-def org_public(o) -> dict:
-    return {
+def org_public(o, *, include_secrets: bool = True) -> dict:
+    settings = dict(o.settings or {})
+    payload = {
         "id": str(o.id),
         "name": o.name,
         "slug": o.slug,
-        "org_api_key": o.org_api_key,
         "plan": o.plan,
         "trial_ends_at": o.trial_ends_at.isoformat() if getattr(o, "trial_ends_at", None) else None,
-        "stripe_customer_id": getattr(o, "stripe_customer_id", None),
-        "settings": o.settings,
+        "settings": settings,
     }
+    if include_secrets:
+        payload["org_api_key"] = o.org_api_key
+        payload["stripe_customer_id"] = getattr(o, "stripe_customer_id", None)
+    else:
+        settings.pop("alert_email", None)
+        payload["settings"] = settings
+    return payload
 
 
 def _monitoring_label(e: Event) -> str:
