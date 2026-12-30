@@ -1,0 +1,15 @@
+{
+  "id": "03-the-gap",
+  "title": "The gap",
+  "act": "I",
+  "flags": ["core"],
+  "layout": "compare",
+  "content": {
+    "headline": "A yes or no verdict is not enough",
+    "body": "Teams need the reason and the next action.",
+    "leftTitle": "Typical tools",
+    "leftItems": ["Safe or unsafe", "Little context", "Hard to brief a manager"],
+    "rightTitle": "CyberSentinel",
+    "rightItems": ["Risk score and level", "Named indicators", "Recommended actions"]
+  }
+}

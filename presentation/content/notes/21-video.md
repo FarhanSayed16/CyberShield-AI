@@ -1,0 +1,1 @@
+Play the teammate full-system video. If demoVideoUrl is empty, leave the fallback stills on screen and offer to open the live product. Paste the YouTube, Vimeo, or Drive link into content/workshop.meta.json and redeploy.
