@@ -6,7 +6,7 @@
   "layout": "checklist",
   "content": {
     "headline": "Built for growing product teams",
-    "body": "The buyer is the engineering lead, not a full SOC.",
-    "bullets": ["10 to 100 person startups", "India first, then wider", "Fast setup, one extension", "Admin sees people and tools", "Employees keep working", "Trial before paid seats"]
+    "body": "The buyer is the engineering lead.",
+    "bullets": ["10 to 100 person startups", "India first", "Trial before paid seats"]
   }
 }

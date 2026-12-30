@@ -6,7 +6,7 @@
   "layout": "checklist",
   "content": {
     "headline": "Every scan returns the same contract",
-    "body": "The operator can brief someone without reading model internals.",
-    "bullets": ["Risk score", "Threat level", "Indicators", "Plain explanation", "Recommended actions", "Same shape in console and extension"]
+    "body": "The operator can brief the result out loud.",
+    "bullets": ["Risk score", "Threat level", "Indicators", "Recommended actions"]
   }
 }

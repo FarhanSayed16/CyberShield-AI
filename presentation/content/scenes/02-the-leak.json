@@ -7,8 +7,7 @@
   "content": {
     "kicker": "The problem",
     "headline": "Company data already leaves in prompts",
-    "body": "People paste keys, customer notes, and internal text into public AI tools.",
-    "bullets": ["ChatGPT, Claude, Gemini", "Google Search as well", "The company often cannot see it"],
+    "body": "The employee pastes. Public AI receives it. The company often has no record.",
     "caption": "Shadow AI is already in daily work"
   }
 }

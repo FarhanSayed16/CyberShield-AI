@@ -5,18 +5,13 @@
   "flags": ["core", "lab"],
   "layout": "feature-wall",
   "content": {
-    "headline": "Click a console module",
+    "headline": "Four console jobs",
     "body": "The admin room lives in one signed-in console.",
     "cards": [
-      { "id": "overview", "title": "AI Overview", "body": "Org usage, platforms, and recent prompts.", "detail": "Route /ai" },
-      { "id": "activity", "title": "AI Activity", "body": "Every captured prompt, with a detail drawer.", "detail": "Route /ai/events" },
-      { "id": "alerts", "title": "Risk Alerts", "body": "Managers acknowledge and can close AI tabs.", "detail": "Route /ai/alerts" },
-      { "id": "team", "title": "Team", "body": "Invite staff and copy extension tokens.", "detail": "Admin only" },
-      { "id": "settings", "title": "Org Settings", "body": "Policies, DLP patterns, and submit mode.", "detail": "Admin only" },
-      { "id": "scan", "title": "Live Scan", "body": "Check a URL, email, prompt, or image.", "detail": "Route /dashboard" },
-      { "id": "history", "title": "Threat History", "body": "Filter past scans and compare two results.", "detail": "Route /threats" },
-      { "id": "email", "title": "Email Scanner", "body": "Upload an .eml file and read the flags.", "detail": "Route /email" },
-      { "id": "rules", "title": "Custom Rules", "body": "Add org rules on top of the default engine.", "detail": "Route /rules" }
+      { "id": "overview", "title": "AI Overview", "body": "See org AI use in one view." },
+      { "id": "activity", "title": "AI Activity", "body": "Review captured prompts." },
+      { "id": "alerts", "title": "Risk Alerts", "body": "Managers acknowledge alerts." },
+      { "id": "scan", "title": "Live Scan", "body": "Check a URL, email, prompt, or image." }
     ]
   }
 }

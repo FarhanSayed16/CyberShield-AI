@@ -1,1 +1,1 @@
-Click each card. Routes: /ai, /ai/events, /ai/alerts, /ai/users, /ai/settings, /dashboard, /threats, /email, /rules. If time is short, show Overview, Activity, and Live Scan only.
+The slide shows four console jobs: Overview, Activity, Alerts, and Live Scan. Other modules stay in the live demo if time allows.

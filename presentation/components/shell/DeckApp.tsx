@@ -95,7 +95,7 @@ export function DeckApp({
 
   return (
     <div className="atmosphere flex h-[100dvh] flex-col overflow-hidden">
-      <header className="flex shrink-0 items-center justify-between px-4 py-2 md:px-6">
+      <header className="flex shrink-0 items-center justify-between px-3 py-1.5 md:px-4">
         <div className="flex items-center gap-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/logo.png" alt="" className="h-8 w-8 rounded-lg" />
@@ -123,10 +123,7 @@ export function DeckApp({
 
       <main className="flex min-h-0 flex-1 items-center justify-center px-2">
         <section key={scene.id} className="scene-enter stage-shell slide-frame relative overflow-hidden rounded-[22px] border border-white">
-          <span className="geo right-8 top-10 h-16 w-16 rounded-full" />
-          <span className="geo bottom-16 left-10 h-3 w-3 rotate-45" />
-          <span className="geo bottom-20 left-16 h-2 w-2 rotate-45" />
-          <div className="slide-pad relative z-10 flex h-full min-h-0 flex-col p-5 md:p-7">
+          <div className="slide-pad relative z-10 flex h-full min-h-0 flex-col p-5 md:px-8 md:py-6">
             <div className="mb-3 flex shrink-0 items-center justify-between text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">
               <span>{chapter?.title || "Briefing"}</span>
               <span>{String(index + 1).padStart(2, "0")}</span>
@@ -138,7 +135,7 @@ export function DeckApp({
         </section>
       </main>
 
-      <footer className="flex shrink-0 items-center justify-between gap-3 px-4 py-2 text-sm text-[var(--muted)] md:px-6">
+      <footer className="flex shrink-0 items-center justify-between gap-3 px-3 py-1.5 text-sm text-[var(--muted)] md:px-4">
         <div className="flex min-w-0 items-center gap-3">
           <button type="button" className="rounded-full bg-white px-3 py-1.5" onClick={() => setOverview(true)}>
             Grid

@@ -6,9 +6,6 @@
   "layout": "screenshot",
   "content": {
     "headline": "Admins see AI use in one view",
-    "body": "Live console on the Render product.",
-    "bullets": ["Usage over time", "Split by platform", "Getting started checklist"],
-    "image": "/screenshots/ai-overview.png",
-    "imageAlt": "CyberSentinel AI overview"
+    "body": "Who used AI, which platform, and what needs review."
   }
 }

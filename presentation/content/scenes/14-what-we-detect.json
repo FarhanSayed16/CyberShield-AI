@@ -6,7 +6,7 @@
   "layout": "checklist",
   "content": {
     "headline": "Four checks, one console",
-    "body": "Image checks are in. Video analysis is not.",
-    "bullets": ["Phishing and malicious URLs", "Email and message lures", "Prompt injection patterns", "Image authenticity signals", "Workplace secrets in AI prompts", "Video files are refused"]
+    "body": "Video analysis is not in this release.",
+    "bullets": ["Phishing and malicious URLs", "Email and message lures", "Prompt injection", "Image authenticity"]
   }
 }
