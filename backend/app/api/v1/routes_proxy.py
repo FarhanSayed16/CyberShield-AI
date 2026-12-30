@@ -32,7 +32,7 @@ async def openai_chat_completions(
             detail="X-User-Token required — attribute proxy traffic to an employee",
         )
     user = await User.find_one(User.user_token == x_user_token, User.org_id == org.id)
-    if not user or user.status == "suspended":
+    if not user or user.status != "active":
         raise HTTPException(status_code=401, detail="Invalid user token")
 
     body_bytes = await request.body()

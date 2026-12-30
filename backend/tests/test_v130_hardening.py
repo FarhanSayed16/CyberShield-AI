@@ -28,7 +28,13 @@ async def test_employee_cannot_read_org_api_key(client: AsyncClient, org_admin):
     emp_auth = {"Authorization": f"Bearer {accepted.json()['access_token']}"}
     org = await client.get("/api/org", headers=emp_auth)
     assert org.status_code == 200
-    assert "org_api_key" not in org.json()
+    body = org.json()
+    assert "org_api_key" not in body
+    assert "stripe_customer_id" not in body
+    settings = body.get("settings") or {}
+    assert "alert_email" not in settings
+    assert "stripe_event_ids" not in settings
+    assert "last_digest_at" not in settings
     policies = await client.get("/api/org/policies", headers=emp_auth)
     assert policies.status_code == 200
     assert "alert_email" not in policies.json()
@@ -128,3 +134,85 @@ async def test_low_sensitivity_ignores_email_only(client: AsyncClient, org_admin
     r = await client.post("/api/events", json=body, headers={"X-Org-Token": org_admin["org_api_key"]})
     assert r.status_code == 201, r.text
     assert r.json()["risk_level"] in ("none", "low")
+
+
+@pytest.mark.asyncio
+async def test_pending_user_jwt_is_rejected(client: AsyncClient, org_admin):
+    from app.db.documents_org import User
+
+    user = await User.get(org_admin["user_id"])
+    user.status = "pending"
+    await user.save()
+    try:
+        me = await client.get("/api/auth/me", headers=org_admin["auth"])
+        assert me.status_code == 403, me.text
+        login = await client.post(
+            "/api/auth/login",
+            json={"email": org_admin["email"], "password": org_admin["password"]},
+        )
+        assert login.status_code == 403, login.text
+    finally:
+        user.status = "active"
+        await user.save()
+
+
+@pytest.mark.asyncio
+async def test_retention_purges_expired_events(client: AsyncClient, org_admin):
+    from datetime import timedelta
+
+    from beanie import PydanticObjectId
+
+    from app.db.documents_org import Event
+    from app.services.retention import purge_expired_records
+
+    body = {
+        "user_token": org_admin["user_token"],
+        "platform": "chatgpt",
+        "prompt_text": "retention fixture prompt",
+        "prompt_length": 24,
+        "captured_at": datetime.now(timezone.utc).isoformat(),
+        "client_submit_id": "retention-old-1",
+    }
+    ingested = await client.post("/api/events", json=body, headers={"X-Org-Token": org_admin["org_api_key"]})
+    assert ingested.status_code == 201, ingested.text
+    event = await Event.get(PydanticObjectId(ingested.json()["event_id"]))
+    event.captured_at = datetime.utcnow() - timedelta(days=120)
+    await event.save()
+    deleted = await purge_expired_records()
+    assert deleted["events"] >= 1
+    gone = await Event.get(PydanticObjectId(ingested.json()["event_id"]))
+    assert gone is None
+
+
+@pytest.mark.asyncio
+async def test_policy_values_are_validated(client: AsyncClient, org_admin):
+    bad_dlp = await client.put(
+        "/api/org/policies",
+        json={"dlp_sensitivity": "extreme"},
+        headers=org_admin["auth"],
+    )
+    assert bad_dlp.status_code == 400, bad_dlp.text
+    bad_retention = await client.patch(
+        "/api/org",
+        json={"settings": {"retention_days": 1}},
+        headers=org_admin["auth"],
+    )
+    assert bad_retention.status_code == 400, bad_retention.text
+    ok_retention = await client.patch(
+        "/api/org",
+        json={"settings": {"retention_days": 120}},
+        headers=org_admin["auth"],
+    )
+    assert ok_retention.status_code == 200, ok_retention.text
+    assert ok_retention.json()["settings"]["retention_days"] == 120
+
+
+@pytest.mark.asyncio
+async def test_checkout_dev_mode_only_in_development(client: AsyncClient, org_admin):
+    checkout = await client.post(
+        "/api/billing/checkout",
+        json={"plan": "starter"},
+        headers=org_admin["auth"],
+    )
+    assert checkout.status_code == 200, checkout.text
+    assert checkout.json()["mode"] == "dev"

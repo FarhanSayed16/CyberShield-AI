@@ -86,12 +86,17 @@ async def login(body: LoginRequest):
             status_code=401,
             detail={"error": {"code": "INVALID_CREDENTIALS", "message": "Email or password is incorrect."}},
         )
-    if user.status == "suspended":
+    if user.status != "active":
         raise HTTPException(
             status_code=403,
-            detail={"error": {"code": "FORBIDDEN", "message": "Account suspended"}},
+            detail={"error": {"code": "FORBIDDEN", "message": "Account is not active"}},
         )
     org = await Organization.get(user.org_id)
+    if not org:
+        raise HTTPException(
+            status_code=404,
+            detail={"error": {"code": "NOT_FOUND", "message": "Organization not found"}},
+        )
     user.last_active_at = datetime.utcnow()
     await user.save()
     return _login_response(user, org)
@@ -142,4 +147,9 @@ async def accept_invite(body: AcceptInviteRequest):
     await invite.save()
 
     org = await Organization.get(invite.org_id)
+    if not org:
+        raise HTTPException(
+            status_code=404,
+            detail={"error": {"code": "NOT_FOUND", "message": "Organization not found"}},
+        )
     return _login_response(user, org)

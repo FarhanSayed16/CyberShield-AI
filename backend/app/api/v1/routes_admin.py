@@ -79,6 +79,8 @@ async def health_detailed(_: User = Depends(require_admin)):
 @router.post("/verify/ingest-test", status_code=201)
 async def verify_ingest_test(admin: User = Depends(require_admin)):
     org = await Organization.get(admin.org_id)
+    if not org:
+        raise HTTPException(status_code=404, detail="Organization not found")
     test_prompt = "Test ingest with key sk-test1234567890abcdef0123456789 for verification"
     body = EventIngestRequest(
         user_token=admin.user_token,

@@ -35,7 +35,8 @@ def org_public(o, *, include_secrets: bool = True) -> dict:
         payload["org_api_key"] = o.org_api_key
         payload["stripe_customer_id"] = getattr(o, "stripe_customer_id", None)
     else:
-        settings.pop("alert_email", None)
+        for key in ("alert_email", "stripe_event_ids", "last_digest_at"):
+            settings.pop(key, None)
         payload["settings"] = settings
     return payload
 

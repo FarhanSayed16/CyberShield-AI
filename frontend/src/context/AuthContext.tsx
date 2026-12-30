@@ -59,8 +59,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return
     }
     refreshMe()
-      .catch(() => {
-        localStorage.removeItem('access_token')
+      .catch((err: { response?: { status?: number } }) => {
+        const status = err?.response?.status
+        if (status === 401 || status === 403) {
+          localStorage.removeItem('access_token')
+        }
         setUser(null)
       })
       .finally(() => setLoading(false))

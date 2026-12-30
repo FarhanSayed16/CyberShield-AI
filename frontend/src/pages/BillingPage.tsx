@@ -94,6 +94,11 @@ export default function BillingPage() {
           Dev mode: Stripe is not configured. Activate Starter here only updates this local organization.
         </div>
       )}
+      {status.billing_mode === 'unconfigured' && (
+        <div className="mb-4 rounded-lg border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm text-amber-900">
+          Billing is not connected on this deployment. Plan changes stay unavailable until Stripe keys are set on the API.
+        </div>
+      )}
       <p className="text-theme-text-secondary text-sm mb-6">
         Starter is ₹4,999 / $149 per month (up to 10 users). Trial is 14 days.
       </p>
@@ -129,14 +134,16 @@ export default function BillingPage() {
       </div>
 
       <div className="flex flex-wrap gap-3 mb-8">
-        <button
-          type="button"
-          disabled={busy}
-          onClick={checkout}
-          className="bg-primary text-white px-4 py-2 rounded-lg text-sm font-medium disabled:opacity-50"
-        >
-          Upgrade to Starter
-        </button>
+        {status.billing_mode !== 'unconfigured' && (
+          <button
+            type="button"
+            disabled={busy}
+            onClick={checkout}
+            className="bg-primary text-white px-4 py-2 rounded-lg text-sm font-medium disabled:opacity-50"
+          >
+            Upgrade to Starter
+          </button>
+        )}
         {status.stripe_configured && (
           <button
             type="button"

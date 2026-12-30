@@ -36,8 +36,14 @@ async def get_billing_status(user: User = Depends(get_current_user)):
     if not org:
         raise HTTPException(status_code=404, detail="Organization not found")
     status = await billing_status(org)
+    env = (settings.ENVIRONMENT or "development").strip().lower()
     status["stripe_configured"] = _stripe_enabled()
-    status["billing_mode"] = "stripe" if _stripe_enabled() else "dev"
+    if _stripe_enabled():
+        status["billing_mode"] = "stripe"
+    elif env == "development" and settings.ALLOW_DEV_BILLING:
+        status["billing_mode"] = "dev"
+    else:
+        status["billing_mode"] = "unconfigured"
     return status
 
 
@@ -70,15 +76,26 @@ async def create_checkout(body: CheckoutRequest, admin: User = Depends(require_a
         raise HTTPException(status_code=404, detail="Organization not found")
 
     if not _stripe_enabled():
-        return {
-            "mode": "dev",
-            "checkout_url": None,
-            "message": (
-                "Stripe keys not set. For local/staging without Stripe, call "
-                "POST /api/billing/dev-activate as admin, or set STRIPE_SECRET_KEY + STRIPE_PRICE_STARTER."
-            ),
-            "dev_activate": "/api/billing/dev-activate",
-        }
+        env = (settings.ENVIRONMENT or "development").strip().lower()
+        if env == "development" and settings.ALLOW_DEV_BILLING:
+            return {
+                "mode": "dev",
+                "checkout_url": None,
+                "message": (
+                    "Stripe keys not set. For local development without Stripe, call "
+                    "POST /api/billing/dev-activate as admin, or set STRIPE_SECRET_KEY + STRIPE_PRICE_STARTER."
+                ),
+                "dev_activate": "/api/billing/dev-activate",
+            }
+        raise HTTPException(
+            status_code=400,
+            detail={
+                "error": {
+                    "code": "CONFIG",
+                    "message": "Stripe is not configured. Set STRIPE_SECRET_KEY and STRIPE_PRICE_STARTER.",
+                }
+            },
+        )
 
     try:
         import stripe
@@ -127,12 +144,14 @@ async def customer_portal(admin: User = Depends(require_admin)):
             detail={
                 "error": {
                     "code": "CONFIG",
-                    "message": "Stripe not configured — manage plan via /api/billing/dev-activate in non-prod",
+                    "message": "Stripe is not configured on this API.",
                 }
             },
         )
     org = await Organization.get(admin.org_id)
-    if not org or not org.stripe_customer_id:
+    if not org:
+        raise HTTPException(status_code=404, detail="Organization not found")
+    if not org.stripe_customer_id:
         raise HTTPException(status_code=400, detail="No Stripe customer on this org yet — checkout first")
 
     import stripe

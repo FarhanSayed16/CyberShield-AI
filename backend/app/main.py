@@ -73,6 +73,7 @@ async def lifespan(app: FastAPI):
     await init_db()
     await ai_manager.initialize()
     digest_task = None
+    retention_task = None
     try:
         storage = (settings.STORAGE_BACKEND or "").strip().lower()
         if settings.SEED_DEMO and storage == "memory" and env == "development":
@@ -85,11 +86,15 @@ async def lifespan(app: FastAPI):
     except Exception as exc:
         logger.warning(f"Demo seed skipped: {exc}")
     from app.services.notifier import digest_loop
+    from app.services.retention import retention_loop
 
     digest_task = asyncio.create_task(digest_loop())
+    retention_task = asyncio.create_task(retention_loop())
     yield
     if digest_task:
         digest_task.cancel()
+    if retention_task:
+        retention_task.cancel()
     await close_db()
 
 

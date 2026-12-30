@@ -53,14 +53,24 @@ export default function AdminVerify() {
   }, []);
 
   const runIngest = async () => {
-    const { data } = await client.post('/api/admin/verify/ingest-test');
-    setIngest(data);
-    refresh();
+    try {
+      const { data } = await client.post('/api/admin/verify/ingest-test');
+      setIngest(data);
+      setLoadError('');
+      refresh();
+    } catch (e) {
+      setLoadError(e.response?.data?.detail?.error?.message || e.message || 'Ingest test failed');
+    }
   };
 
   const runDlp = async () => {
-    const { data } = await client.post('/api/admin/verify/dlp-run');
-    setDlpResults(data.results);
+    try {
+      const { data } = await client.post('/api/admin/verify/dlp-run');
+      setDlpResults(data.results || []);
+      setLoadError('');
+    } catch (e) {
+      setLoadError(e.response?.data?.detail?.error?.message || e.message || 'DLP smoke test failed');
+    }
   };
 
   const card = (label, ok, ms, hint) => (
@@ -104,7 +114,7 @@ export default function AdminVerify() {
           </>
         )}
         {health?.error && (
-          <p className="text-red-500 col-span-3 text-sm">Health check failed — is the API running on :8000?</p>
+          <p className="text-red-500 col-span-3 text-sm">Health check failed — confirm the API is reachable from this dashboard.</p>
         )}
         {!health && <p className="text-theme-text-secondary col-span-3 text-sm">Checking…</p>}
       </div>

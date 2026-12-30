@@ -45,10 +45,10 @@ async def get_current_user(
             status_code=401,
             detail={"error": {"code": "TOKEN_EXPIRED", "message": "Invalid token"}},
         ) from exc
-    if not user or user.status == "suspended":
+    if not user or user.status != "active":
         raise HTTPException(
             status_code=403,
-            detail={"error": {"code": "FORBIDDEN", "message": "Account suspended"}},
+            detail={"error": {"code": "FORBIDDEN", "message": "Account is not active"}},
         )
     return user
 
@@ -106,7 +106,7 @@ async def require_jwt_or_api_key(
                 user = await User.get(PydanticObjectId(payload["sub"]))
             except Exception:
                 user = None
-            if user and user.status != "suspended":
+            if user and user.status == "active":
                 return user
     if x_org_token:
         org = await Organization.find_one(Organization.org_api_key == x_org_token)
@@ -117,7 +117,7 @@ async def require_jwt_or_api_key(
             )
         if x_user_token:
             user = await User.find_one(User.user_token == x_user_token, User.org_id == org.id)
-            if user and user.status != "suspended":
+            if user and user.status == "active":
                 return user
         return org
     if api_key:

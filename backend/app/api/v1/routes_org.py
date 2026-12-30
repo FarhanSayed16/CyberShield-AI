@@ -23,6 +23,17 @@ DEFAULT_FEATURES = {
 
 _SUBMIT_MODES = {"observe", "warn", "block"}
 _BLOCK_THRESHOLDS = {"high", "critical"}
+_DLP_SENSITIVITY = {"low", "medium", "high"}
+_JIT_MODES = {"off", "log_only", "attest"}
+_ANONYMIZE_MODES = {"off", "suggest"}
+_MIN_RETENTION_DAYS = 7
+_MAX_RETENTION_DAYS = 3650
+
+
+def _require_org(org: Organization | None) -> Organization:
+    if not org:
+        raise HTTPException(status_code=404, detail={"error": {"code": "NOT_FOUND", "message": "Organization not found"}})
+    return org
 
 
 def _policy_bundle(org: Organization) -> dict:
@@ -51,7 +62,7 @@ def _policy_bundle(org: Organization) -> dict:
 
 @router.get("")
 async def get_org(current: User = Depends(get_current_user)):
-    org = await Organization.get(current.org_id)
+    org = _require_org(await Organization.get(current.org_id))
     prompts_today_start = datetime.utcnow().replace(hour=0, minute=0, second=0, microsecond=0)
     prompts_today = await Event.find(
         Event.org_id == org.id,
@@ -71,7 +82,7 @@ async def get_org(current: User = Depends(get_current_user)):
 
 @router.patch("")
 async def update_org(body: OrgSettingsUpdate, admin: User = Depends(require_admin)):
-    org = await Organization.get(admin.org_id)
+    org = _require_org(await Organization.get(admin.org_id))
     if body.name:
         org.name = body.name
     if body.settings:
@@ -87,6 +98,25 @@ async def update_org(body: OrgSettingsUpdate, admin: User = Depends(require_admi
             "dlp_sensitivity",
         }
         safe = {k: v for k, v in body.settings.items() if k not in protected}
+        if "retention_days" in safe:
+            try:
+                days = int(safe["retention_days"])
+            except (TypeError, ValueError) as exc:
+                raise HTTPException(
+                    status_code=400,
+                    detail={"error": {"code": "VALIDATION_ERROR", "message": "retention_days must be an integer"}},
+                ) from exc
+            if days < _MIN_RETENTION_DAYS or days > _MAX_RETENTION_DAYS:
+                raise HTTPException(
+                    status_code=400,
+                    detail={
+                        "error": {
+                            "code": "VALIDATION_ERROR",
+                            "message": f"retention_days must be between {_MIN_RETENTION_DAYS} and {_MAX_RETENTION_DAYS}",
+                        }
+                    },
+                )
+            safe["retention_days"] = days
         org.settings = {**(org.settings or {}), **safe}
     org.updated_at = datetime.utcnow()
     await org.save()
@@ -95,7 +125,7 @@ async def update_org(body: OrgSettingsUpdate, admin: User = Depends(require_admi
 
 @router.get("/policies")
 async def get_policies(current: User = Depends(get_current_user)):
-    org = await Organization.get(current.org_id)
+    org = _require_org(await Organization.get(current.org_id))
     bundle = _policy_bundle(org)
     if current.role == "admin":
         bundle["alert_email"] = (org.settings or {}).get("alert_email") or ""
@@ -104,13 +134,28 @@ async def get_policies(current: User = Depends(get_current_user)):
 
 @router.put("/policies")
 async def update_policies(body: OrgPoliciesUpdate, admin: User = Depends(require_admin)):
-    org = await Organization.get(admin.org_id)
+    org = _require_org(await Organization.get(admin.org_id))
     settings = dict(org.settings or {})
     if body.dlp_sensitivity is not None:
+        if body.dlp_sensitivity not in _DLP_SENSITIVITY:
+            raise HTTPException(
+                status_code=400,
+                detail={"error": {"code": "VALIDATION_ERROR", "message": "dlp_sensitivity must be low, medium, or high"}},
+            )
         settings["dlp_sensitivity"] = body.dlp_sensitivity
     if body.jit_mode is not None:
+        if body.jit_mode not in _JIT_MODES:
+            raise HTTPException(
+                status_code=400,
+                detail={"error": {"code": "VALIDATION_ERROR", "message": "jit_mode must be off, log_only, or attest"}},
+            )
         settings["jit_mode"] = body.jit_mode
     if body.anonymize_mode is not None:
+        if body.anonymize_mode not in _ANONYMIZE_MODES:
+            raise HTTPException(
+                status_code=400,
+                detail={"error": {"code": "VALIDATION_ERROR", "message": "anonymize_mode must be off or suggest"}},
+            )
         settings["anonymize_mode"] = body.anonymize_mode
     if body.features is not None:
         settings["features"] = {**DEFAULT_FEATURES, **(settings.get("features") or {}), **body.features}
@@ -203,7 +248,7 @@ async def delete_dlp_pattern(pattern_id: str, admin: User = Depends(require_admi
 
 @router.put("/sensitive-domains")
 async def update_sensitive_domains(body: dict, admin: User = Depends(require_admin)):
-    org = await Organization.get(admin.org_id)
+    org = _require_org(await Organization.get(admin.org_id))
     settings = dict(org.settings or {})
     settings["sensitive_domains"] = body.get("domains", [])
     org.settings = settings
@@ -214,7 +259,7 @@ async def update_sensitive_domains(body: dict, admin: User = Depends(require_adm
 
 @router.post("/regenerate-key")
 async def regenerate_key(admin: User = Depends(require_admin)):
-    org = await Organization.get(admin.org_id)
+    org = _require_org(await Organization.get(admin.org_id))
     org.org_api_key = generate_org_api_key()
     org.updated_at = datetime.utcnow()
     await org.save()

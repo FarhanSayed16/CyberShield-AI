@@ -12,6 +12,7 @@ async def test_billing_status_and_dev_activate(client: AsyncClient, org_admin):
     assert st.status_code == 200, st.text
     body = st.json()
     assert body["plan"] in ("trial", "starter", "expired", "free")
+    assert body["billing_mode"] == "dev"
     assert "limits" in body
     assert body["limits"]["seats"] >= 1
 
