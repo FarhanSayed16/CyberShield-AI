@@ -42,26 +42,43 @@ export default function Settings() {
 
   const copy = (text) => navigator.clipboard.writeText(text);
 
+  const apiError = (e, fallback) =>
+    e.response?.data?.detail?.error?.message ||
+    (typeof e.response?.data?.detail === 'string' ? e.response.data.detail : '') ||
+    fallback;
+
   const regenerate = async () => {
-    const { data } = await client.post('/api/org/regenerate-key');
-    setOrg((o) => ({ ...o, org_api_key: data.org_api_key }));
-    setMsg('Org key regenerated');
+    try {
+      const { data } = await client.post('/api/org/regenerate-key');
+      setOrg((o) => ({ ...o, org_api_key: data.org_api_key }));
+      setErr('');
+      setMsg('Org key regenerated');
+    } catch (e) {
+      setMsg('');
+      setErr(apiError(e, 'Could not regenerate the org key'));
+    }
   };
 
   const savePolicies = async () => {
-    await client.put('/api/org/policies', {
-      dlp_sensitivity: policies.dlp_sensitivity,
-      jit_mode: policies.jit_mode,
-      anonymize_mode: policies.anonymize_mode,
-      features: policies.features,
-      submit_mode: policies.submit_mode || 'observe',
-      block_threshold: policies.block_threshold || 'critical',
-      alert_email: policies.alert_email || '',
-      notify_on_critical: policies.notify_on_critical !== false,
-      daily_digest: !!policies.daily_digest,
-    });
-    setMsg('Policies saved');
-    load();
+    try {
+      await client.put('/api/org/policies', {
+        dlp_sensitivity: policies.dlp_sensitivity,
+        jit_mode: policies.jit_mode,
+        anonymize_mode: policies.anonymize_mode,
+        features: policies.features,
+        submit_mode: policies.submit_mode || 'observe',
+        block_threshold: policies.block_threshold || 'critical',
+        alert_email: policies.alert_email || '',
+        notify_on_critical: policies.notify_on_critical !== false,
+        daily_digest: !!policies.daily_digest,
+      });
+      setErr('');
+      setMsg('Policies saved');
+      load();
+    } catch (e) {
+      setMsg('');
+      setErr(apiError(e, 'Could not save policies'));
+    }
   };
 
   const toggleFeature = (key) => {
@@ -73,16 +90,28 @@ export default function Settings() {
 
   const addPattern = async () => {
     if (!newPattern.name || !newPattern.pattern) return;
-    await client.post('/api/org/dlp-patterns', newPattern);
-    setNewPattern({ name: '', pattern: '', severity: 'MEDIUM' });
-    setMsg('Custom rule added');
-    load();
+    try {
+      await client.post('/api/org/dlp-patterns', newPattern);
+      setNewPattern({ name: '', pattern: '', severity: 'MEDIUM' });
+      setErr('');
+      setMsg('Custom rule added');
+      load();
+    } catch (e) {
+      setMsg('');
+      setErr(apiError(e, 'Could not add that rule'));
+    }
   };
 
   const deletePattern = async (id) => {
-    await client.delete(`/api/org/dlp-patterns/${id}`);
-    setMsg('Rule deleted');
-    load();
+    try {
+      await client.delete(`/api/org/dlp-patterns/${id}`);
+      setErr('');
+      setMsg('Rule deleted');
+      load();
+    } catch (e) {
+      setMsg('');
+      setErr(apiError(e, 'Could not delete that rule'));
+    }
   };
 
   const saveDomains = async () => {
@@ -91,9 +120,15 @@ export default function Settings() {
       .map((s) => s.trim())
       .filter(Boolean)
       .map((host_pattern) => ({ host_pattern, sensitivity_label: 'internal_restricted', enabled: true }));
-    await client.put('/api/org/policies', { sensitive_domains: domains });
-    setMsg('Sensitive domains saved');
-    load();
+    try {
+      await client.put('/api/org/policies', { sensitive_domains: domains });
+      setErr('');
+      setMsg('Sensitive domains saved');
+      load();
+    } catch (e) {
+      setMsg('');
+      setErr(apiError(e, 'Could not save sensitive domains'));
+    }
   };
 
   if (err && !org) return <div className="cs-alert-error">{err}</div>;
@@ -103,9 +138,10 @@ export default function Settings() {
     <div>
       <h1 className="text-2xl font-bold mb-2 text-theme-text">Organization Settings</h1>
       {msg && <div className="cs-alert-ok mb-4">{msg}</div>}
+      {err && org && <div className="cs-alert-error mb-4">{err}</div>}
       <div className="cs-alert-warn mb-6">
-        Extension tokens come from Org Settings + Team. If you use in-memory Mongo, restarting the API clears events —
-        re-seed or re-invite as needed.
+        Extension tokens come from Org Settings + Team. Daily digest email is sent only when the API has
+        DIGEST_ENABLED=true and SMTP configured. Test email on the default console backend is written to the API log.
       </div>
 
       <div className="grid gap-6 max-w-3xl">
@@ -203,9 +239,12 @@ export default function Settings() {
               onClick={async () => {
                 try {
                   const { data } = await client.post('/api/admin/digest/send-now');
-                  setMsg(data.sent ? `Test email sent to ${data.to}` : 'Digest preview ready. Set an alert email to send it.');
+                  if (data.sent) setMsg(`Test email sent to ${data.to}`);
+                  else if (data.logged) setMsg(`Digest written to the API log for ${data.to}. Configure SMTP to deliver mail.`);
+                  else setMsg('Digest preview ready. Set an alert email to send it.');
+                  setErr('');
                 } catch (e) {
-                  setErr(e.response?.data?.detail || 'Could not send test email');
+                  setErr(apiError(e, 'Could not send test email'));
                 }
               }}
             >

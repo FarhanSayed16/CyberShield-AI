@@ -13,6 +13,7 @@ $include = @(
   'manifest.json',
   'background.js',
   'content.js',
+  'quickball.js',
   'content.css',
   'ai-content.js',
   'popup.html',

@@ -113,6 +113,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 2000);
         setStatus(Boolean(apiBase && orgToken && userToken));
         fetchLiveStats({ apiBase, orgToken, userToken });
+        chrome.runtime.sendMessage({ type: 'GET_POLICY' });
         chrome.runtime.sendMessage({ type: 'POLL_ENFORCEMENT' });
       }
     );

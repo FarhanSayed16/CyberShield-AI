@@ -22,6 +22,7 @@
   let cachedPolicy = { submit_mode: 'observe', block_threshold: 'critical', features: {} };
   let pendingOutcome = null;
   let bypassOnce = false;
+  let gateInFlight = false;
   let stopResponseWatch = null;
   const SUBMIT_DEDUPE_MS = 8000;
   const activityLog = [];
@@ -313,14 +314,16 @@
     pendingOutcome = 'warned_sent';
     bypassOnce = true;
     const clicked = nativeSend();
-    if (!clicked) pendingOutcome = null;
-    setTimeout(() => {
-      bypassOnce = false;
-    }, 10000);
+    bypassOnce = false;
+    if (clicked) {
+      processAndSend(text, trigger || 'submit_warned_sent');
+    } else {
+      pendingOutcome = null;
+    }
   }
 
   function onSubmitCapture(e) {
-    if (bypassOnce) return;
+    if (bypassOnce || gateInFlight) return;
     const mode = cachedPolicy.submit_mode || 'observe';
     if (mode === 'observe') return;
     const isEnter = e.type === 'keydown' && e.key === 'Enter' && !e.shiftKey && !e.repeat && composerFocused(e.target);
@@ -335,7 +338,10 @@
     if (!riskMeetsThreshold(audit.client_risk_level)) return;
     e.preventDefault();
     e.stopImmediatePropagation();
-    runSubmitGate(text, isEnter ? 'enter_submit' : 'submit_click');
+    gateInFlight = true;
+    runSubmitGate(text, isEnter ? 'enter_submit' : 'submit_click').finally(() => {
+      gateInFlight = false;
+    });
   }
 
   function setupDocumentListenersOnce() {

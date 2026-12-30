@@ -758,6 +758,13 @@ button, input, select, summary { font: inherit; }
   $('file-input').addEventListener('change', (e) => {
     const file = e.target.files[0];
     if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      currentFileBase64 = null;
+      currentFileName = null;
+      $('upload-text').textContent = 'Video and non-image files are not supported';
+      $('upload-submit').style.display = 'none';
+      return;
+    }
     currentFileName = file.name;
     $('upload-text').textContent = file.name;
     const reader = new FileReader();

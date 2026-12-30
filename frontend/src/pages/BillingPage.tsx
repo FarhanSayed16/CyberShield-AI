@@ -147,7 +147,7 @@ export default function BillingPage() {
             Manage subscription
           </button>
         )}
-        {!status.stripe_configured && (
+        {status.billing_mode === 'dev' && !status.stripe_configured && (
           <button
             type="button"
             disabled={busy}

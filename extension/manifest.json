@@ -52,7 +52,7 @@
       "run_at": "document_idle"
     },
     {
-      "matches": ["https://claude.ai/*"],
+      "matches": ["https://claude.ai/*", "https://www.claude.ai/*"],
       "js": [
         "utils/helpers.js",
         "engine/audit-rules.js",
@@ -84,6 +84,8 @@
       "js": [
         "utils/helpers.js",
         "engine/audit-rules.js",
+        "engine/tokenizer.js",
+        "ui/jit-overlay.js",
         "ui/blackout.js",
         "ai-content.js"
       ],

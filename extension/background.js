@@ -6,6 +6,7 @@ const lastScanByTab = {};
 const lastScanByUrl = {};
 let rateLimitedUntil = 0;
 let cachedPolicy = null;
+let policyFetchedAt = 0;
 
 const AI_TAB_URL_PATTERNS = [
   'https://chat.openai.com/*',
@@ -125,7 +126,7 @@ chrome.runtime.onInstalled.addListener(() => {
     title: "Scan with CyberSentinel AI",
     contexts: ["selection", "link"]
   });
-  chrome.alarms.create('policyRefresh', { periodInMinutes: 15 });
+  chrome.alarms.create('policyRefresh', { periodInMinutes: 1 });
   chrome.alarms.create('ingestRetry', { periodInMinutes: 1 });
   chrome.alarms.create('enforcementPoll', { periodInMinutes: 0.5 });
   getApiConfig().then((cfg) => {
@@ -202,7 +203,8 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   // ── AI Workplace Guard message types ──
   if (request.type === 'GET_POLICY') {
     getApiConfig().then(async (data) => {
-      if (!cachedPolicy && data.orgToken && data.apiOrigin) {
+      const stale = !policyFetchedAt || Date.now() - policyFetchedAt > 20000;
+      if (data.orgToken && data.apiOrigin && (!cachedPolicy || stale)) {
         await fetchPolicy(data.apiOrigin, data.orgToken);
       }
       if (!cachedPolicy) {
@@ -210,7 +212,13 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
         cachedPolicy = stored.cs_policy;
       }
       sendResponse({
-        policy: cachedPolicy || { features: {}, jit_mode: 'off', anonymize_mode: 'off' },
+        policy: cachedPolicy || {
+          features: {},
+          jit_mode: 'off',
+          anonymize_mode: 'off',
+          submit_mode: 'observe',
+          block_threshold: 'critical',
+        },
       });
     });
     return true;
@@ -680,8 +688,12 @@ async function fetchPolicy(apiBase, orgToken) {
     });
     if (r.ok) {
       cachedPolicy = await r.json();
+      policyFetchedAt = Date.now();
       await chrome.storage.local.set({ cs_policy: cachedPolicy });
+      return cachedPolicy;
     }
+    const stored = await chrome.storage.local.get('cs_policy');
+    cachedPolicy = stored.cs_policy || cachedPolicy;
   } catch (_e) {
     const stored = await chrome.storage.local.get('cs_policy');
     cachedPolicy = stored.cs_policy || null;

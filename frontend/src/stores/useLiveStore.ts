@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 
-export type LiveEvent = { id: string; [key: string]: unknown }
-export type LiveAlert = { id: string; severity?: string; title?: string; [key: string]: unknown }
+export type LiveEvent = { id: string; user?: { id?: string }; [key: string]: unknown }
+export type LiveAlert = { id: string; severity?: string; title?: string; user?: { id?: string }; [key: string]: unknown }
 
 type LiveState = {
   wsOpen: boolean
@@ -11,6 +11,7 @@ type LiveState = {
   alerts: LiveAlert[]
   pushEvent: (event: LiveEvent) => void
   pushAlert: (alert: LiveAlert) => void
+  reset: () => void
 }
 
 export const useLiveStore = create<LiveState>((set) => ({
@@ -29,4 +30,5 @@ export const useLiveStore = create<LiveState>((set) => ({
       revision: s.revision + 1,
       alerts: [alert, ...s.alerts.filter((row) => row.id !== alert.id)].slice(0, 50),
     })),
+  reset: () => set({ wsOpen: false, revision: 0, events: [], alerts: [] }),
 }))
