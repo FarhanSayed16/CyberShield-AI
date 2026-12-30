@@ -117,7 +117,6 @@ export function DeckApp({
           <BrandMark className="h-7 w-7 shrink-0" />
           <div className="flex flex-col leading-tight">
             <p className="whitespace-nowrap text-[13px] font-bold tracking-[-0.01em] text-[var(--ink)]">CyberSentinel</p>
-            <p className="hide-compact whitespace-nowrap text-[10.5px] text-[var(--muted)]">30-minute product briefing</p>
           </div>
         </div>
         <nav
