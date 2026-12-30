@@ -5,7 +5,14 @@
   "flags": ["core", "wow"],
   "layout": "screenshot",
   "content": {
+    "kicker": "In-browser proof",
     "headline": "Checks stay on the page",
-    "body": "The first check does not need a second product."
+    "body": "Employees run scans and trigger policy gates without leaving the active tab.",
+    "cards": [
+      { "id": "tab", "title": "Scan in the tab", "body": "Open Quickball and check links, text, or images in context." },
+      { "id": "drawer", "title": "Tier and Ask together", "body": "Pick engine tier or query CyberSentinel inside one drawer." },
+      { "id": "work", "title": "Keep working", "body": "Observe stays invisible; Warn and Block explain why right away." }
+    ],
+    "caption": "Action Center"
   }
 }

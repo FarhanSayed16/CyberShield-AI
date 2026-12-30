@@ -5,8 +5,15 @@
   "flags": ["core"],
   "layout": "checklist",
   "content": {
+    "kicker": "The wedge",
     "headline": "Every scan returns the same contract",
-    "body": "The operator can brief the result out loud.",
-    "bullets": ["Risk score", "Threat level", "Indicators", "Recommended actions"]
+    "body": "Console and extension share five predictable fields on every check.",
+    "cards": [
+      { "id": "score", "title": "Risk score", "body": "Numeric severity from 0 to 100." },
+      { "id": "level", "title": "Threat level", "body": "Normalized tier label for quick triage." },
+      { "id": "indicators", "title": "Indicators", "body": "Named signals that triggered the result." },
+      { "id": "explanation", "title": "Explanation", "body": "Plain-language reason a lead can brief." },
+      { "id": "actions", "title": "Recommended actions", "body": "Concrete next steps for the operator." }
+    ]
   }
 }

@@ -5,8 +5,34 @@
   "flags": ["core"],
   "layout": "checklist",
   "content": {
+    "kicker": "Governance",
     "headline": "Access follows the role",
-    "body": "Full prompt text stays with admin and manager.",
-    "bullets": ["Admin runs team and policy", "Manager reviews alerts", "Employee sees own events", "Retention defaults to 90 days"]
+    "body": "Visibility is scoped per organization so sensitive prompts stay controlled.",
+    "cards": [
+      {
+        "id": "admin",
+        "title": "Admin",
+        "body": "Owns team invites, org policy, and retention.",
+        "points": ["Can inspect full captured prompt text"]
+      },
+      {
+        "id": "manager",
+        "title": "Manager",
+        "body": "Reviews AI activity and acknowledges alerts.",
+        "points": ["Can inspect full captured prompt text"]
+      },
+      {
+        "id": "employee",
+        "title": "Employee",
+        "body": "Uses the extension during normal daily work.",
+        "points": ["Sees only their own captured events"]
+      }
+    ],
+    "bullets": [
+      "List views show a short preview only",
+      "Alert emails omit raw prompt text",
+      "Retention defaults to 90 days"
+    ],
+    "caption": "90 days"
   }
 }

@@ -1,11 +1,18 @@
 {
   "id": "15-ai-overview",
-  "title": "AI overview",
+  "title": "AI Overview",
   "act": "IV",
   "flags": ["core", "wow"],
   "layout": "screenshot",
   "content": {
+    "kicker": "Console proof",
     "headline": "Admins see AI use in one view",
-    "body": "Who used AI, which platform, and what needs review."
+    "body": "Live demo opens /ai on the Render console if Wi-Fi allows; schematic shown below.",
+    "cards": [
+      { "id": "who", "title": "Who used AI", "body": "Usage attributed to each invited teammate and org role." },
+      { "id": "platform", "title": "Which platform", "body": "Breakdown across ChatGPT, Claude, Gemini, and Google Search." },
+      { "id": "review", "title": "What needs review", "body": "Flagged prompts and recent events ready for manager triage." }
+    ],
+    "caption": "/ai"
   }
 }

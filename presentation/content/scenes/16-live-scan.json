@@ -5,7 +5,14 @@
   "flags": ["core", "wow"],
   "layout": "screenshot",
   "content": {
+    "kicker": "Explainer proof",
     "headline": "A scan shows why it is risky",
-    "body": "Score, reason, and next action stay together."
+    "body": "Score, named indicators, explanation, and recommended actions stay on one screen.",
+    "cards": [
+      { "id": "score", "title": "Risk score & level", "body": "Instant severity badge paired with a 0–100 numeric score." },
+      { "id": "reason", "title": "Named indicators", "body": "Exact signals detected instead of an opaque red warning." },
+      { "id": "action", "title": "Recommended action", "body": "Practical steps an engineer or manager can take immediately." }
+    ],
+    "caption": "/dashboard"
   }
 }

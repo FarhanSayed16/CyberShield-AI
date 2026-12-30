@@ -5,13 +5,39 @@
   "flags": ["core", "lab"],
   "layout": "feature-wall",
   "content": {
+    "kicker": "Surface 2 — Chrome MV3",
     "headline": "The extension sits on the page",
-    "body": "Employees stay in the browser.",
+    "body": "Employees stay in the browser tab where the work already happens.",
     "cards": [
-      { "id": "action", "title": "Action Center", "body": "Run a check without leaving the tab." },
-      { "id": "guard", "title": "AI capture", "body": "Record the prompt on send." },
-      { "id": "policy", "title": "Submit gate", "body": "Observe, warn, or block." },
-      { "id": "live", "title": "Live checks", "body": "Watch risky pages as people browse." }
-    ]
+      {
+        "id": "action",
+        "title": "Action Center",
+        "body": "Floating Quickball opens an in-page security drawer.",
+        "detail": "Quickball",
+        "points": ["Run a scan without switching tabs", "Ask CyberSentinel in context"]
+      },
+      {
+        "id": "guard",
+        "title": "AI capture",
+        "body": "Reads the prompt composer when the user sends.",
+        "detail": "on-send",
+        "points": ["ChatGPT, Claude, Gemini, Search", "Tags org and user identity"]
+      },
+      {
+        "id": "policy",
+        "title": "Submit gate",
+        "body": "Enforces the organization policy mode right before send.",
+        "detail": "policy",
+        "points": ["Observe logs silently by default", "Warn lets user cancel; Block stops"]
+      },
+      {
+        "id": "live",
+        "title": "Live checks",
+        "body": "Monitors risky pages while employees browse.",
+        "detail": "live",
+        "points": ["Flags suspicious URLs early", "Keeps checks inside the workflow"]
+      }
+    ],
+    "caption": "Chrome Web Store listing is not live yet — current install is unpacked."
   }
 }

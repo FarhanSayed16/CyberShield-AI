@@ -5,11 +5,31 @@
   "flags": ["core"],
   "layout": "compare",
   "content": {
+    "kicker": "Rollout controls",
     "headline": "Start in observe, tighten later",
-    "body": "New organizations record first. They do not hard-lock AI on day one.",
-    "leftTitle": "Observe",
-    "leftItems": ["Default for new orgs", "Prompt is recorded", "AI site still sends"],
-    "rightTitle": "Warn or block",
-    "rightItems": ["Warn lets the person cancel", "Block stops the send", "Event is still stored"]
+    "body": "New organizations record first rather than hard-blocking AI on day one.",
+    "cards": [
+      {
+        "id": "observe",
+        "title": "Observe",
+        "body": "Low-friction baseline for new teams.",
+        "detail": "Default",
+        "points": ["AI site still sends as normal", "Prompt is logged for review", "Zero workflow disruption"]
+      },
+      {
+        "id": "warn",
+        "title": "Warn",
+        "body": "Pause before sending risky content.",
+        "detail": "Prompt user",
+        "points": ["Employee sees risk warning", "Can cancel before the send", "Event is still recorded"]
+      },
+      {
+        "id": "block",
+        "title": "Block",
+        "body": "Stop flagged sends under strict policy.",
+        "detail": "Enforce",
+        "points": ["Submission is prevented", "Reason is shown in-page", "Event is still stored for audit"]
+      }
+    ]
   }
 }

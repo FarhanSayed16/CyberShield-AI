@@ -5,13 +5,15 @@
   "flags": ["core"],
   "layout": "pipeline",
   "content": {
+    "kicker": "System design",
     "headline": "One API behind both surfaces",
-    "body": "The live product runs as one Render service.",
+    "body": "One FastAPI service on Render powers both the extension and console.",
     "steps": [
-      { "title": "Browser", "body": "Extension and admin console." },
-      { "title": "FastAPI", "body": "Auth, events, scans, alerts." },
-      { "title": "MongoDB", "body": "Atlas stores org history." },
-      { "title": "Gemini", "body": "Writes the explanation." }
-    ]
+      { "title": "Browser", "body": "MV3 extension and React console." },
+      { "title": "FastAPI", "body": "Auth, ingest, DLP, scans, alerts." },
+      { "title": "MongoDB Atlas", "body": "Stores org history (90d default)." },
+      { "title": "Gemini", "body": "Writes structured JSON explanation." }
+    ],
+    "caption": "Health (30 Dec 2026): db connected · gemini_only · HF_API_URL empty."
   }
 }

@@ -5,11 +5,20 @@
   "flags": ["core"],
   "layout": "compare",
   "content": {
+    "kicker": "Product overview",
     "headline": "One product, two jobs",
-    "body": "Guard watches AI use. Explainer checks links, mail, prompts, and images.",
+    "body": "One console and one extension cover both AI workplace visibility and ad-hoc threat checks.",
     "leftTitle": "AI Workplace Guard",
-    "leftItems": ["Who sent the prompt", "DLP for secrets and PII", "Warn or block if policy says so"],
+    "leftItems": [
+      "Track prompt sends — Who sent what across ChatGPT, Claude, Gemini, Search",
+      "DLP for secrets and PII — Detects keys and custom org patterns",
+      "Observe, warn, or block — New orgs start in observe mode first"
+    ],
     "rightTitle": "Threat Explainer",
-    "rightItems": ["URL, email, and prompt checks", "Image authenticity signals", "Same explanation contract"]
+    "rightItems": [
+      "Multi-type checks — URL, email text, prompt injection, and images",
+      "Image authenticity — Signals suspicious visuals (no video analysis)",
+      "Shared contract — Same score, indicators, and next actions"
+    ]
   }
 }

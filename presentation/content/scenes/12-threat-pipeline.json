@@ -5,12 +5,29 @@
   "flags": ["core"],
   "layout": "pipeline",
   "content": {
+    "kicker": "Threat Explainer",
     "headline": "Three tiers, Gemini explains",
-    "body": "Live production is Gemini-only. Extra intel is optional.",
-    "steps": [
-      { "title": "Tier 1", "body": "Heuristics score the input fast." },
-      { "title": "Tier 2", "body": "Safe Browsing or VirusTotal if keyed." },
-      { "title": "Tier 3", "body": "Gemini returns structured JSON." }
-    ]
+    "body": "Production today runs Gemini-only explainability without local Torch models.",
+    "cards": [
+      {
+        "id": "tier-1",
+        "title": "Tier 1 · Heuristics",
+        "body": "Fast deterministic checks score obvious signals first.",
+        "points": ["Runs locally in the API", "Catches pattern-based lures"]
+      },
+      {
+        "id": "tier-2",
+        "title": "Tier 2 · Enrichment",
+        "body": "Optional threat intel lookups when API keys are configured.",
+        "points": ["Safe Browsing or VirusTotal", "Skipped cleanly if unkeyed"]
+      },
+      {
+        "id": "tier-3",
+        "title": "Tier 3 · Gemini JSON",
+        "body": "Writes structured explanation and recommended next steps.",
+        "points": ["Active in live Render deploy", "HF_API_URL left empty"]
+      }
+    ],
+    "caption": "No local custom ML models claimed in the current live deployment."
   }
 }

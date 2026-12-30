@@ -5,13 +5,38 @@
   "flags": ["core", "lab"],
   "layout": "feature-wall",
   "content": {
+    "kicker": "Surface 1 — Web console",
     "headline": "Four console jobs",
-    "body": "The admin room lives in one signed-in console.",
+    "body": "Admins and managers review workplace AI and run scans from one signed-in app.",
     "cards": [
-      { "id": "overview", "title": "AI Overview", "body": "See org AI use in one view." },
-      { "id": "activity", "title": "AI Activity", "body": "Review captured prompts." },
-      { "id": "alerts", "title": "Risk Alerts", "body": "Managers acknowledge alerts." },
-      { "id": "scan", "title": "Live Scan", "body": "Check a URL, email, prompt, or image." }
+      {
+        "id": "overview",
+        "title": "AI Overview",
+        "body": "Org-wide AI usage summary in a single screen.",
+        "detail": "/ai",
+        "points": ["Platform split across AI sites", "Recent flagged prompt activity"]
+      },
+      {
+        "id": "activity",
+        "title": "AI Activity",
+        "body": "Review captured prompts with role-gated access.",
+        "detail": "/ai/events",
+        "points": ["Short previews in list views", "Full text for admin and manager"]
+      },
+      {
+        "id": "alerts",
+        "title": "Risk Alerts",
+        "body": "Surface medium and higher severity prompt sends.",
+        "detail": "alerts",
+        "points": ["Managers acknowledge alerts", "Alert mail omits raw prompt text"]
+      },
+      {
+        "id": "scan",
+        "title": "Live Scan",
+        "body": "Run Threat Explainer directly from the console.",
+        "detail": "/dashboard",
+        "points": ["URL, email, prompt, or image", "Same structured explanation output"]
+      }
     ]
   }
 }

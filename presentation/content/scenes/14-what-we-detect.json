@@ -5,8 +5,35 @@
   "flags": ["core"],
   "layout": "checklist",
   "content": {
+    "kicker": "Coverage",
     "headline": "Four checks, one console",
-    "body": "Video analysis is not in this release.",
-    "bullets": ["Phishing and malicious URLs", "Email and message lures", "Prompt injection", "Image authenticity"]
+    "body": "Built for the day-to-day risks product teams actually run into.",
+    "cards": [
+      {
+        "id": "url",
+        "title": "Phishing and malicious URLs",
+        "body": "Inspects suspicious domains, lures, and deceptive links.",
+        "points": ["Supports optional Safe Browsing / VirusTotal enrichment"]
+      },
+      {
+        "id": "email",
+        "title": "Email and message lures",
+        "body": "Checks pasted messages for urgency, spoofing, and social engineering.",
+        "points": ["Returns named red flags and clear actions"]
+      },
+      {
+        "id": "prompt",
+        "title": "Prompt injection",
+        "body": "Flags risky instruction patterns and unsafe prompt content.",
+        "points": ["Complements workplace DLP for secrets in AI tools"]
+      },
+      {
+        "id": "image",
+        "title": "Image authenticity",
+        "body": "Evaluates uploaded image files for manipulation signals.",
+        "points": ["Video files are explicitly refused in this release"]
+      }
+    ],
+    "caption": "Plus workplace secrets & PII inside AI prompts · No video deepfake analysis."
   }
 }
