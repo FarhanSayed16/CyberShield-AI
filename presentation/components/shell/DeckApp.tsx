@@ -95,10 +95,10 @@ export function DeckApp({
 
   return (
     <div className="atmosphere flex h-[100dvh] flex-col overflow-hidden">
-      <header className="flex items-center justify-between px-5 pt-4 md:px-8">
+      <header className="flex shrink-0 items-center justify-between px-4 py-2 md:px-6">
         <div className="flex items-center gap-3">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo.png" alt="" className="h-9 w-9 rounded-xl" />
+          <img src="/logo.png" alt="" className="h-8 w-8 rounded-lg" />
           <div>
             <p className="text-sm font-semibold">CyberSentinel</p>
             <p className="hide-compact text-xs text-[var(--muted)]">30-minute product briefing</p>
@@ -109,7 +109,7 @@ export function DeckApp({
             <button
               key={item.id}
               type="button"
-              className={`rounded-full px-3 py-1 text-xs font-medium ${chapter?.id === item.id ? "bg-[var(--accent)] text-white" : "bg-white/70 text-[var(--muted)]"}`}
+              className={`rounded-full px-3 py-1 text-xs font-medium ${chapter?.id === item.id ? "bg-[var(--ink)] text-white" : "bg-white text-[var(--muted)]"}`}
               onClick={() => {
                 const next = visible.findIndex((sceneItem) => item.sceneIds.includes(sceneItem.id));
                 if (next >= 0) go(next);
@@ -121,37 +121,42 @@ export function DeckApp({
         </div>
       </header>
 
-      <main className="relative mx-auto flex min-h-0 w-full max-w-[1480px] flex-1 px-4 pb-2 pt-3 md:px-8">
-        <section key={scene.id} className="scene-enter stage-shell stage-grid stage-rail h-full w-full overflow-hidden rounded-[28px] border border-white/70 p-5 md:p-8">
-          <div className="mb-3 flex items-center justify-between text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
-            <span>{chapter?.title || "Briefing"}</span>
-            <span>{String(index + 1).padStart(2, "0")}</span>
-          </div>
-          <div className="h-[calc(100%-1.75rem)] min-h-0">
-            <SceneRenderer scene={scene} meta={meta} selectedId={selectedId} onSelect={setSelectedId} />
+      <main className="flex min-h-0 flex-1 items-center justify-center px-2">
+        <section key={scene.id} className="scene-enter stage-shell slide-frame relative overflow-hidden rounded-[22px] border border-white">
+          <span className="geo right-8 top-10 h-16 w-16 rounded-full" />
+          <span className="geo bottom-16 left-10 h-3 w-3 rotate-45" />
+          <span className="geo bottom-20 left-16 h-2 w-2 rotate-45" />
+          <div className="slide-pad relative z-10 flex h-full min-h-0 flex-col p-5 md:p-7">
+            <div className="mb-3 flex shrink-0 items-center justify-between text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">
+              <span>{chapter?.title || "Briefing"}</span>
+              <span>{String(index + 1).padStart(2, "0")}</span>
+            </div>
+            <div className="min-h-0 flex-1 overflow-hidden">
+              <SceneRenderer scene={scene} meta={meta} selectedId={selectedId} onSelect={setSelectedId} />
+            </div>
           </div>
         </section>
       </main>
 
-      <footer className="flex items-center justify-between gap-3 px-4 pb-4 text-sm text-[var(--muted)] md:px-8">
+      <footer className="flex shrink-0 items-center justify-between gap-3 px-4 py-2 text-sm text-[var(--muted)] md:px-6">
         <div className="flex min-w-0 items-center gap-3">
-          <button type="button" className="rounded-full bg-white px-3 py-1.5 shadow-sm" onClick={() => setOverview(true)}>
+          <button type="button" className="rounded-full bg-white px-3 py-1.5" onClick={() => setOverview(true)}>
             Grid
           </button>
           <span className="hide-compact">Act {scene.act}</span>
           <span className="truncate">{scene.title}</span>
         </div>
-        <div className="hidden h-1.5 w-56 overflow-hidden rounded-full bg-white md:block">
-          <div className="h-full rounded-full bg-[var(--accent)] transition-all" style={{ width: `${((index + 1) / visible.length) * 100}%` }} />
+        <div className="hidden h-1.5 w-48 overflow-hidden rounded-full bg-white md:block">
+          <div className="h-full rounded-full bg-[var(--ink)] transition-all" style={{ width: `${((index + 1) / visible.length) * 100}%` }} />
         </div>
         <div className="flex items-center gap-2">
           <span>
             {index + 1} / {visible.length}
           </span>
-          <button type="button" className="rounded-full bg-white px-3 py-1.5 shadow-sm" onClick={() => go(index - 1)}>
+          <button type="button" className="rounded-full bg-white px-3 py-1.5" onClick={() => go(index - 1)}>
             Prev
           </button>
-          <button type="button" className="rounded-full bg-[var(--accent)] px-3 py-1.5 text-white" onClick={() => go(index + 1)}>
+          <button type="button" className="rounded-full bg-[var(--ink)] px-3 py-1.5 text-white" onClick={() => go(index + 1)}>
             Next
           </button>
         </div>
@@ -164,7 +169,7 @@ export function DeckApp({
               <button
                 key={item.id}
                 type="button"
-                className="rounded-2xl border border-[var(--line)] bg-white p-4 text-left shadow-sm"
+                className="rounded-2xl border border-[var(--line)] bg-white p-4 text-left"
                 onClick={() => {
                   go(itemIndex);
                   setOverview(false);
@@ -179,14 +184,14 @@ export function DeckApp({
       ) : null}
 
       {notesOpen ? (
-        <div className="absolute bottom-16 left-6 max-w-xl rounded-2xl border border-[var(--line)] bg-white p-4 text-sm shadow-lg">
+        <div className="absolute bottom-14 left-6 max-w-xl rounded-2xl border border-[var(--line)] bg-white p-4 text-sm shadow-lg">
           <p className="mb-2 font-semibold">Notes</p>
           <p className="whitespace-pre-wrap text-[var(--muted)]">{notes[scene.id] || "No notes for this slide."}</p>
         </div>
       ) : null}
 
       {presenter ? (
-        <aside className="absolute right-6 top-16 w-80 rounded-2xl border border-[var(--line)] bg-white p-4 shadow-lg">
+        <aside className="absolute right-6 top-14 w-80 rounded-2xl border border-[var(--line)] bg-white p-4 shadow-lg">
           <p className="font-semibold">Presenter</p>
           <p className="mt-2 text-sm text-[var(--muted)]">Timer {formatTime(seconds)}</p>
           <p className="mt-2 text-sm">Next: {nextScene?.title || "End"}</p>
@@ -195,7 +200,7 @@ export function DeckApp({
               <button
                 key={item}
                 type="button"
-                className={`rounded-full px-3 py-1 text-xs ${profile === item ? "bg-[var(--accent)] text-white" : "bg-[var(--accent-soft)]"}`}
+                className={`rounded-full px-3 py-1 text-xs ${profile === item ? "bg-[var(--ink)] text-white" : "bg-[var(--sand)]"}`}
                 onClick={() => {
                   setProfile(item);
                   setIndex(0);
@@ -212,7 +217,7 @@ export function DeckApp({
       {demoTray ? (
         <Overlay onClose={() => setDemoTray(false)} title="Demo tray">
           <div className="space-y-3">
-            <a className="block rounded-xl bg-[var(--accent)] px-4 py-3 text-white" href={meta.productUrl} target="_blank" rel="noreferrer">
+            <a className="block rounded-xl bg-[var(--ink)] px-4 py-3 text-white" href={meta.productUrl} target="_blank" rel="noreferrer">
               Open live product
             </a>
             <button type="button" className="rounded-xl border border-[var(--line)] px-4 py-3" onClick={() => navigator.clipboard.writeText(meta.productUrl)}>
@@ -230,7 +235,7 @@ export function DeckApp({
 
 function Overlay({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {
   return (
-    <div className="absolute inset-0 z-20 overflow-auto bg-[#16324f]/45 p-6 md:p-10">
+    <div className="absolute inset-0 z-20 overflow-auto bg-[#111111]/45 p-6 md:p-10">
       <div className="mx-auto max-w-5xl rounded-3xl bg-[var(--bg)] p-6">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-2xl font-semibold">{title}</h2>

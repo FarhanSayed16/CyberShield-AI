@@ -50,7 +50,7 @@ Employee browser runs the Chrome MV3 extension. Admin uses the React console. Bo
 ## 2.5 Demo moments
 
 Live: open the Render console, show `/ai`, `/ai/events`, and `/dashboard`.
-Fallback: screenshots in `presentation/public/screenshots/`.
+Fallback: illustrated boards on the proof slides. Do not put product screenshots on the public deck unless they are shared for that purpose.
 Close: friend's full-system video, URL filled later in `content/workshop.meta.json`.
 If Render is asleep, wait for the first request or use screenshots.
 
@@ -79,4 +79,4 @@ Chosen: Arc A. A 30-minute business room needs the problem before the UI. A live
 
 ## Visual system
 
-Light projector stage, navy text, teal accent. Product screenshots stay dark. Chosen over a full dark deck because a light stage is easier to read from the back of a room.
+Black-and-white projector slides with numbered cards and illustrated panels. A small teal accent is used only in the diagrams. Chosen so the deck reads like a proper presentation from the back of a room.
