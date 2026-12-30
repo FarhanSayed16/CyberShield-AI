@@ -7,6 +7,6 @@
   "content": {
     "headline": "What this release does not do",
     "body": "These limits belong in the room.",
-    "bullets": ["No video analysis", "Geo maps are simulated", "Chrome Web Store not live", "Invites are copied, not emailed", "No SSO or SIEM yet", "Observe does not block by default"]
+    "bullets": ["No video analysis", "Chrome Web Store not live", "Invites are copied, not emailed", "No SSO or SIEM yet"]
   }
 }

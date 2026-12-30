@@ -79,4 +79,4 @@ Chosen: Arc A. A 30-minute business room needs the problem before the UI. A live
 
 ## Visual system
 
-Black-and-white projector slides with numbered cards and illustrated panels. A small teal accent is used only in the diagrams. Chosen so the deck reads like a proper presentation from the back of a room.
+Wide black-and-white slides with a few major points per page. Diagrams and charts use real product facts only, such as trial seats, Starter seats, observe/warn/block, and 90-day retention. No dummy charts, no invented scores, and no product screenshots unless they are shared for the deck.

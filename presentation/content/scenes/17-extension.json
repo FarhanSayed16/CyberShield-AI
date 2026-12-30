@@ -6,9 +6,6 @@
   "layout": "screenshot",
   "content": {
     "headline": "Checks stay on the page",
-    "body": "Action Center is the in-browser control.",
-    "bullets": ["Scan without leaving the tab", "Tier picker", "Ask the assistant"],
-    "image": "/screenshots/extension-action-center.png",
-    "imageAlt": "CyberSentinel Action Center"
+    "body": "The first check does not need a second product."
   }
 }

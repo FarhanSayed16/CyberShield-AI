@@ -6,7 +6,7 @@
   "layout": "checklist",
   "content": {
     "headline": "Access follows the role",
-    "body": "Full prompt text is an admin and manager view.",
-    "bullets": ["Admin runs team and policy", "Manager reviews alerts", "Employee sees own events", "Lists show a short preview", "Default retention is 90 days", "Alert mail omits the prompt"]
+    "body": "Full prompt text stays with admin and manager.",
+    "bullets": ["Admin runs team and policy", "Manager reviews alerts", "Employee sees own events", "Retention defaults to 90 days"]
   }
 }
