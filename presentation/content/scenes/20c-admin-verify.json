@@ -1,0 +1,13 @@
+{
+  "id": "20c-admin-verify",
+  "title": "Admin Verify",
+  "act": "IV",
+  "flags": ["optional"],
+  "layout": "concept",
+  "content": {
+    "headline": "Admins can prove the pipes",
+    "body": "Admin Verify checks health, ingest, and DLP fixtures.",
+    "bullets": ["API and database health", "Test event ingest", "Known DLP samples"],
+    "caption": "A setup check, not a customer report"
+  }
+}

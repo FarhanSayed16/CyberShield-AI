@@ -1,0 +1,12 @@
+{
+  "id": "20b-billing",
+  "title": "Quotas",
+  "act": "IV",
+  "flags": ["optional"],
+  "layout": "checklist",
+  "content": {
+    "headline": "Plans also set daily quotas",
+    "body": "Useful if the room asks how usage is capped.",
+    "bullets": ["Trial: 500 events, 100 scans", "Starter: 2,000 events, 500 scans", "Growth is per seat later", "Billing page shows plan and usage"]
+  }
+}

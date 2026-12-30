@@ -1,0 +1,13 @@
+{
+  "id": "20e-live-feed",
+  "title": "Live feed",
+  "act": "IV",
+  "flags": ["optional"],
+  "layout": "concept",
+  "content": {
+    "headline": "The console can update live",
+    "body": "A signed-in dashboard listens for new threats and AI events.",
+    "bullets": ["WebSocket after login", "Org scoped rooms", "Prompt text is not dumped on the socket"],
+    "caption": "Live feed needs a working API"
+  }
+}

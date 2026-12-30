@@ -1,0 +1,13 @@
+{
+  "id": "20-offer",
+  "title": "Offer",
+  "act": "IV",
+  "flags": ["core"],
+  "layout": "concept",
+  "content": {
+    "headline": "Trial first, then Starter",
+    "body": "A new org starts on a 14-day trial.",
+    "bullets": ["Trial: up to 5 people", "Starter: up to 10 people", "Rs 4,999 or $149 per month", "Same Guard and Explainer jobs"],
+    "caption": "Price is the published Starter plan"
+  }
+}

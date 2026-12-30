@@ -1,0 +1,14 @@
+{
+  "id": "16-live-scan",
+  "title": "Live Scan",
+  "act": "IV",
+  "flags": ["core", "wow"],
+  "layout": "screenshot",
+  "content": {
+    "headline": "A scan shows why it is risky",
+    "body": "Score, indicators, explanation, and actions stay together.",
+    "bullets": ["URL, text, prompt, or image", "Auto or a single tier", "History stays in the org"],
+    "image": "/screenshots/live-scan.png",
+    "imageAlt": "CyberSentinel Live Scan result"
+  }
+}

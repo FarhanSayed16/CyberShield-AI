@@ -1,0 +1,13 @@
+{
+  "id": "20d-custom-rules",
+  "title": "Custom rules",
+  "act": "IV",
+  "flags": ["optional"],
+  "layout": "concept",
+  "content": {
+    "headline": "Orgs can add their own rules",
+    "body": "Custom Rules sit beside the default engine.",
+    "bullets": ["Create and toggle rules", "Org scoped", "Used with Guard and scans"],
+    "caption": "Policy stays in Org Settings"
+  }
+}

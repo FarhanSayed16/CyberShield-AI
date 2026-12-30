@@ -1,0 +1,12 @@
+{
+  "id": "21-video",
+  "title": "System demo",
+  "act": "V",
+  "flags": ["core", "wow"],
+  "layout": "video",
+  "content": {
+    "kicker": "Demo",
+    "headline": "Full system walkthrough",
+    "body": "If the video is not attached yet, the stills stay on screen."
+  }
+}
