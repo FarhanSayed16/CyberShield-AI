@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from 'react'
 import apiClient from '../api/client'
+import { useLiveStore } from '../stores/useLiveStore'
 
 export type AuthUser = {
   id: string
@@ -82,6 +83,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const logout = useCallback(() => {
     localStorage.removeItem('access_token')
+    useLiveStore.getState().reset()
     setUser(null)
   }, [])
 

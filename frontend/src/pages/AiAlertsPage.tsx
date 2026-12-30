@@ -10,22 +10,38 @@ export default function Alerts() {
   const [ackTarget, setAckTarget] = useState(null);
   const [busy, setBusy] = useState(false);
   const [toast, setToast] = useState(null);
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(true);
+  const wsOpen = useLiveStore((s) => s.wsOpen);
   const liveRevision = useLiveStore((s) => s.revision);
   const liveAlerts = useLiveStore((s) => s.alerts);
 
-  const load = () => client.get('/api/alerts').then((r) => setAlerts(r.data.alerts));
+  const load = () =>
+    client
+      .get('/api/alerts')
+      .then((r) => {
+        setAlerts(r.data.alerts || []);
+        setError('');
+      })
+      .catch((e) => setError(e.response?.data?.detail?.error?.message || 'Failed to load alerts'))
+      .finally(() => setLoading(false));
 
   useEffect(() => {
     load();
-  }, []);
+    const t = setInterval(load, wsOpen ? 30000 : 8000);
+    return () => clearInterval(t);
+  }, [wsOpen]);
 
   useEffect(() => {
     if (!liveAlerts.length) return;
     setAlerts((prev) => {
       const map = new Map(prev.map((row) => [row.id, row]));
       liveAlerts.forEach((row) => map.set(row.id, { ...map.get(row.id), ...row }));
-      return Array.from(map.values());
+      return Array.from(map.values()).sort(
+        (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()
+      );
     });
+    setLoading(false);
     // revision is the signal; liveAlerts is read from the store at that moment.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [liveRevision]);
@@ -51,7 +67,7 @@ export default function Alerts() {
         showToast('Alert acknowledged.');
       }
     } catch (err) {
-      const msg = err.response?.data?.error?.message || err.message || 'Request failed';
+      const msg = err.response?.data?.detail?.error?.message || err.message || 'Request failed';
       showToast(`Could not acknowledge: ${msg}`, false);
     } finally {
       setBusy(false);
@@ -77,12 +93,19 @@ export default function Alerts() {
       </p>
 
       {toast && (
-        <div
-          className={`mb-4 ${toast.ok ? 'cs-alert-ok' : 'cs-alert-error'}`}
-        >
+        <div className={`mb-4 ${toast.ok ? 'cs-alert-ok' : 'cs-alert-error'}`}>
           {toast.text}
         </div>
       )}
+      {error && (
+        <div className="cs-alert-error mb-4">
+          {error}{' '}
+          <button type="button" className="underline" onClick={load}>
+            Retry
+          </button>
+        </div>
+      )}
+      {loading && !alerts.length && <p className="text-theme-text-secondary text-sm mb-4">Loading alerts…</p>}
 
       <div className="flex gap-2 mb-4">
         {['all', 'open', 'critical'].map((f) => (
@@ -106,7 +129,7 @@ export default function Alerts() {
               <p className="text-sm text-theme-text-secondary mt-1">{a.description}</p>
               <p className="text-xs text-theme-text-secondary mt-2">{new Date(a.created_at).toLocaleString()}</p>
               {a.event_id && (
-                <Link to="/ai/events" className="text-xs text-primary mt-1 inline-block">
+                <Link to={`/ai/events?event=${encodeURIComponent(a.event_id)}`} className="text-xs text-primary mt-1 inline-block">
                   View in Events
                 </Link>
               )}
@@ -123,7 +146,7 @@ export default function Alerts() {
             )}
           </div>
         ))}
-        {!filtered.length && <p className="text-theme-text-secondary">No alerts match this filter.</p>}
+        {!loading && !error && !filtered.length && <p className="text-theme-text-secondary">No alerts match this filter.</p>}
       </div>
 
       {ackTarget && (

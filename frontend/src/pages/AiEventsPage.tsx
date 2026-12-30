@@ -1,6 +1,8 @@
 // @ts-nocheck
 import { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import client from '../api/client';
+import { useAuth } from '../context/AuthContext';
 import { useLiveStore } from '../stores/useLiveStore';
 
 const RISK_STYLES = {
@@ -36,6 +38,8 @@ function ActivityTimeline({ log }) {
 }
 
 export default function Events() {
+  const { user } = useAuth();
+  const [searchParams] = useSearchParams();
   const [events, setEvents] = useState([]);
   const [selected, setSelected] = useState(null);
   const [filter, setFilter] = useState('all');
@@ -65,7 +69,10 @@ export default function Events() {
     if (!liveEvents.length) return;
     setEvents((prev) => {
       const map = new Map(prev.map((row) => [row.id, row]));
-      liveEvents.forEach((row) => map.set(row.id, { ...map.get(row.id), ...row }));
+      liveEvents.forEach((row) => {
+        if (user?.role === 'employee' && row.user?.id && row.user.id !== user.id) return;
+        map.set(row.id, { ...map.get(row.id), ...row });
+      });
       return Array.from(map.values()).sort(
         (a, b) => new Date(b.captured_at).getTime() - new Date(a.captured_at).getTime()
       );
@@ -73,12 +80,24 @@ export default function Events() {
     setLoading(false);
     // revision is the signal; liveEvents is read from the store at that moment.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [liveRevision]);
+  }, [liveRevision, user?.id, user?.role]);
 
   const openDetail = async (id) => {
-    const { data } = await client.get(`/api/events/${id}`);
-    setSelected(data);
+    try {
+      const { data } = await client.get(`/api/events/${id}`);
+      setSelected(data);
+      setError('');
+    } catch (e) {
+      setError(e.response?.data?.detail?.error?.message || 'Could not open that event');
+    }
   };
+
+  useEffect(() => {
+    const eventId = searchParams.get('event');
+    if (eventId) openDetail(eventId);
+    // Open the linked event once when the query is present.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams]);
 
   const filtered =
     filter === 'all'
@@ -162,7 +181,7 @@ export default function Events() {
             ))}
           </tbody>
         </table>
-        {!filtered.length && <p className="p-6 text-theme-text-secondary text-center">No events yet. Submit a prompt in ChatGPT with the extension configured.</p>}
+        {!loading && !error && !filtered.length && <p className="p-6 text-theme-text-secondary text-center">No events yet. Submit a prompt in ChatGPT with the extension configured.</p>}
       </div>
 
       {selected && (

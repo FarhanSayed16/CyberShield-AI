@@ -100,6 +100,8 @@ export default function ScanForm() {
     onDrop,
     noClick: scanType !== 'image' && scanType !== 'video',
     noKeyboard: true,
+    accept: { 'image/png': ['.png'], 'image/jpeg': ['.jpg', '.jpeg'], 'image/webp': ['.webp'] },
+    maxSize: 10 * 1024 * 1024,
   })
 
   const activeTypeInfo =
@@ -197,7 +199,7 @@ export default function ScanForm() {
               <ImageIcon fontSize="large" className="text-primary" />
             </div>
             <p className="font-medium text-theme-text">Upload an image</p>
-            <p className="text-xs mt-1 font-mono text-theme-text-secondary">PNG, JPG, MP4 · max 10MB</p>
+            <p className="text-xs mt-1 font-mono text-theme-text-secondary">PNG, JPG, WEBP · max 10MB. Video is not supported.</p>
             {content && (
               <p className="text-primary mt-3 text-sm font-semibold truncate max-w-[80%] px-3 py-1 bg-primary/10 rounded-full border border-primary/20">
                 {fileName || 'File loaded'}

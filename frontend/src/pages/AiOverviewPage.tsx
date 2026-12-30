@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
 import client from '../api/client';
 import { useAuth } from '../context/AuthContext';
+import { useLiveStore } from '../stores/useLiveStore';
 
 const RISK_STYLES = {
   none: 'text-theme-text-secondary',
@@ -18,6 +19,8 @@ const COLORS = ['#3b5bdb', '#748ffc', '#91a7ff', '#bac8ff'];
 export default function Dashboard() {
   const { user } = useAuth();
   const isManager = user?.role === 'admin' || user?.role === 'manager';
+  const isAdmin = user?.role === 'admin';
+  const liveRevision = useLiveStore((s) => s.revision);
   const [summary, setSummary] = useState(null);
   const [series, setSeries] = useState([]);
   const [platforms, setPlatforms] = useState([]);
@@ -27,8 +30,8 @@ export default function Dashboard() {
   const [loading, setLoading] = useState(true);
   const [demoMode, setDemoMode] = useState(false);
 
-  const loadManager = () => {
-    setLoading(true);
+  const loadManager = (quiet = false) => {
+    if (!quiet) setLoading(true);
     setError('');
     Promise.all([
       client.get('/api/dashboard/summary?period=7d'),
@@ -51,8 +54,8 @@ export default function Dashboard() {
       .finally(() => setLoading(false));
   };
 
-  const loadEmployee = () => {
-    setLoading(true);
+  const loadEmployee = (quiet = false) => {
+    if (!quiet) setLoading(true);
     setError('');
     client
       .get('/api/events?per_page=8')
@@ -82,9 +85,21 @@ export default function Dashboard() {
     if (!user) return;
     if (isManager) loadManager();
     else loadEmployee();
+    const t = setInterval(() => {
+      if (isManager) loadManager(true);
+      else loadEmployee(true);
+    }, 15000);
+    return () => clearInterval(t);
     // loaders are recreated each render; user id and role are the real inputs.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user?.id, user?.role]);
+
+  useEffect(() => {
+    if (!user || !liveRevision) return;
+    if (isManager) loadManager(true);
+    else loadEmployee(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [liveRevision]);
 
   if (loading) return <p className="text-theme-text-secondary">Loading…</p>;
   if (error) {
@@ -130,27 +145,39 @@ export default function Dashboard() {
         {isManager ? (
           <>
             <span className="font-medium text-theme-text">Getting started: </span>
-            <Link to="/ai/users" className="text-primary hover:underline">
-              Invite teammates
-            </Link>
-            {' · '}
-            Configure extension with org key from{' '}
-            <Link to="/ai/settings" className="text-primary hover:underline">
-              Org Settings
-            </Link>
-            {' · '}
-            Confirm ingest on{' '}
-            <Link to="/admin/verify" className="text-primary hover:underline">
-              Admin Verify
+            {isAdmin && (
+              <>
+                <Link to="/ai/users" className="text-primary hover:underline">
+                  Invite teammates
+                </Link>
+                {' · '}
+                Configure extension with org key from{' '}
+                <Link to="/ai/settings" className="text-primary hover:underline">
+                  Org Settings
+                </Link>
+                {' · '}
+                Confirm ingest on{' '}
+                <Link to="/admin/verify" className="text-primary hover:underline">
+                  Admin Verify
+                </Link>
+                {' · '}
+              </>
+            )}
+            <Link to="/ai/alerts" className="text-primary hover:underline">
+              Review alerts
             </Link>
             {' · '}
             <Link to="/dashboard" className="text-primary hover:underline">
               Live Scan
             </Link>
-            {' · '}
-            <Link to="/ai/billing" className="text-primary hover:underline">
-              Billing / trial
-            </Link>
+            {isAdmin && (
+              <>
+                {' · '}
+                <Link to="/ai/billing" className="text-primary hover:underline">
+                  Billing / trial
+                </Link>
+              </>
+            )}
             {' · '}
             <Link to="/install" className="text-primary hover:underline">
               install guide
@@ -187,7 +214,7 @@ export default function Dashboard() {
         </div>
       )}
 
-      <div className={`grid gap-4 mb-8 ${isManager ? 'grid-cols-4' : 'grid-cols-3'}`}>
+      <div className={`grid gap-4 mb-8 ${isManager ? 'grid-cols-2 md:grid-cols-5' : 'grid-cols-3'}`}>
         {cards.map((c) => (
           <div key={c.label} className="bg-theme-card rounded-lg shadow p-4">
             <div className="text-sm text-theme-text-secondary">{c.label}</div>

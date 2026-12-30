@@ -4,7 +4,7 @@ import { useUIStore } from '../stores/useUIStore'
 import { useLiveStore } from '../stores/useLiveStore'
 import toast from 'react-hot-toast'
 
-const WS_BASE = import.meta.env.VITE_WS_URL || 'ws://localhost:8000/api/ws/threats'
+const WS_BASE = (import.meta.env.VITE_WS_URL || 'ws://localhost:8000/api/ws/threats').replace(/\/$/, '')
 
 function buildWsUrl(): string {
   const sep = WS_BASE.includes('?') ? '&' : '?'
@@ -12,11 +12,6 @@ function buildWsUrl(): string {
   if (jwt) {
     return `${WS_BASE}${sep}token=${encodeURIComponent(jwt)}`
   }
-  const apiKey = import.meta.env.VITE_API_KEY
-  if (apiKey) {
-    return `${WS_BASE}${sep}api_key=${encodeURIComponent(apiKey)}`
-  }
-  // No credentials — connection will be rejected; avoid hardcoding weak keys
   return WS_BASE
 }
 
@@ -28,6 +23,7 @@ export function useWebSocket() {
   const wsRef = useRef<WebSocket | null>(null)
   const reconnectTimer = useRef<number | null>(null)
   const reconnectDelay = useRef(1000)
+  const disposed = useRef(false)
   const fetchThreats = useThreatsStore((state) => state.fetchThreats)
   const bumpUnreadHighRisk = useUIStore((state) => state.bumpUnreadHighRisk)
   const setWsOpen = useLiveStore((state) => state.setWsOpen)
@@ -35,13 +31,19 @@ export function useWebSocket() {
   const pushAlert = useLiveStore((state) => state.pushAlert)
 
   const connect = useCallback(() => {
-    if (wsRef.current?.readyState === WebSocket.OPEN) return
+    if (disposed.current) return
+    const state = wsRef.current?.readyState
+    if (state === WebSocket.OPEN || state === WebSocket.CONNECTING) return
+    if (!localStorage.getItem('access_token')) return
 
     const ws = new WebSocket(buildWsUrl())
     wsRef.current = ws
 
     ws.onopen = () => {
-      console.log('[WS] Connected to CyberSentinel live feed')
+      if (disposed.current) {
+        ws.close()
+        return
+      }
       reconnectDelay.current = 1000
       setWsOpen(true)
     }
@@ -63,14 +65,14 @@ export function useWebSocket() {
           return
         }
         if (msg.type === 'new_threat') {
-          const { payload } = msg
+          const payload = msg.payload || {}
           fetchThreats(true)
           if (payload.threat_level === 'High Risk') {
             bumpUnreadHighRisk()
           }
           const icon =
             payload.threat_level === 'Safe' ? '✅' : payload.threat_level === 'High Risk' ? '🚨' : '⚠️'
-          toast(`${icon} ${payload.threat_type}: ${payload.explanation?.substring(0, 80)}...`, {
+          toast(`${icon} ${payload.threat_type || 'Scan'}: ${(payload.explanation || '').substring(0, 80)}`, {
             style: {
               background: 'rgb(var(--color-card))',
               color: 'rgb(var(--color-text-primary))',
@@ -86,8 +88,7 @@ export function useWebSocket() {
 
     ws.onclose = () => {
       setWsOpen(false)
-      console.log('[WS] Disconnected. Reconnecting...')
-      scheduleReconnect()
+      if (!disposed.current) scheduleReconnect()
     }
 
     ws.onerror = () => {
@@ -98,7 +99,7 @@ export function useWebSocket() {
   }, [fetchThreats, bumpUnreadHighRisk, setWsOpen, pushEvent, pushAlert])
 
   const scheduleReconnect = useCallback(() => {
-    if (reconnectTimer.current) return
+    if (disposed.current || reconnectTimer.current) return
     reconnectTimer.current = window.setTimeout(() => {
       reconnectTimer.current = null
       reconnectDelay.current = Math.min(reconnectDelay.current * 2, 30000)
@@ -107,6 +108,7 @@ export function useWebSocket() {
   }, [connect])
 
   useEffect(() => {
+    disposed.current = false
     connect()
 
     const pingInterval = setInterval(() => {
@@ -116,9 +118,14 @@ export function useWebSocket() {
     }, 25000)
 
     return () => {
+      disposed.current = true
       clearInterval(pingInterval)
-      if (reconnectTimer.current) clearTimeout(reconnectTimer.current)
+      if (reconnectTimer.current) {
+        clearTimeout(reconnectTimer.current)
+        reconnectTimer.current = null
+      }
       wsRef.current?.close()
+      wsRef.current = null
     }
   }, [connect])
 }
