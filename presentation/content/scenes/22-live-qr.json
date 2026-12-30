@@ -1,0 +1,11 @@
+{
+  "id": "22-live-qr",
+  "title": "Open the product",
+  "act": "V",
+  "flags": ["core"],
+  "layout": "resources",
+  "content": {
+    "headline": "Scan, open, or copy the links",
+    "body": "The product and this deck are separate sites."
+  }
+}

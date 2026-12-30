@@ -1,0 +1,17 @@
+{
+  "id": "23-team",
+  "title": "Team and Q&A",
+  "act": "V",
+  "flags": ["core"],
+  "layout": "quote",
+  "content": {
+    "headline": "Questions",
+    "quote": "Install the extension. See the AI use. Get the reason, not only a verdict.",
+    "cards": [
+      { "id": "fs", "title": "Farhan Sayed", "body": "Full-stack and extension" },
+      { "id": "ms", "title": "Manas Sawant", "body": "AI/ML engine lead" },
+      { "id": "ss", "title": "Simran Singh", "body": "ML and backend architecture" },
+      { "id": "vd", "title": "Viraj Dalvi", "body": "Co-developer" }
+    ]
+  }
+}
