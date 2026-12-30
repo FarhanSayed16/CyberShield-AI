@@ -1,0 +1,18 @@
+{
+  "id": "06-user-journey",
+  "title": "User journey",
+  "act": "II",
+  "flags": ["core"],
+  "layout": "pipeline",
+  "content": {
+    "headline": "From signup to a reviewed prompt",
+    "body": "Five steps. No second product to install.",
+    "steps": [
+      { "title": "Signup", "body": "Admin creates a trial org." },
+      { "title": "Invite", "body": "Copy the accept link to staff." },
+      { "title": "Install", "body": "Load the Chrome extension." },
+      { "title": "Work", "body": "Use AI tools as usual." },
+      { "title": "Review", "body": "Admin reads activity and alerts." }
+    ]
+  }
+}

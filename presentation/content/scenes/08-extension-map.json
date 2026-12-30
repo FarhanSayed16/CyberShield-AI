@@ -1,0 +1,19 @@
+{
+  "id": "08-extension-map",
+  "title": "Extension map",
+  "act": "II",
+  "flags": ["core", "lab"],
+  "layout": "feature-wall",
+  "content": {
+    "headline": "The extension sits on the page",
+    "body": "Employees do not leave the browser to get a first check.",
+    "cards": [
+      { "id": "quickball", "title": "Quickball", "body": "A floating control on normal pages.", "detail": "Scan, pause, ask, open tools" },
+      { "id": "action", "title": "Action Center", "body": "Run URL, text, prompt, or image checks.", "detail": "Shows risk and explanation" },
+      { "id": "live", "title": "Live checks", "body": "Watches navigation and risky page patterns.", "detail": "Can block a high-risk page" },
+      { "id": "guard", "title": "AI capture", "body": "On send, records the prompt from supported AI sites.", "detail": "ChatGPT, Claude, Gemini, Google" },
+      { "id": "policy", "title": "Submit gate", "body": "Observe, warn, or block before the site sends.", "detail": "Default is observe" },
+      { "id": "popup", "title": "Popup config", "body": "API origin plus org and user tokens.", "detail": "Required for Guard ingest" }
+    ]
+  }
+}

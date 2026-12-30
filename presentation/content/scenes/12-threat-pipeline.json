@@ -1,0 +1,16 @@
+{
+  "id": "12-threat-pipeline",
+  "title": "Threat pipeline",
+  "act": "III",
+  "flags": ["core"],
+  "layout": "pipeline",
+  "content": {
+    "headline": "Three tiers, Gemini explains",
+    "body": "Live production is Gemini-only. Extra intel is optional.",
+    "steps": [
+      { "title": "Tier 1", "body": "Heuristics score the input fast." },
+      { "title": "Tier 2", "body": "Safe Browsing or VirusTotal if keyed." },
+      { "title": "Tier 3", "body": "Gemini returns structured JSON." }
+    ]
+  }
+}

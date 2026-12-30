@@ -1,0 +1,12 @@
+{
+  "id": "04-who-it-is-for",
+  "title": "Who it is for",
+  "act": "I",
+  "flags": ["core"],
+  "layout": "checklist",
+  "content": {
+    "headline": "Built for growing product teams",
+    "body": "The buyer is the engineering lead, not a full SOC.",
+    "bullets": ["10 to 100 person startups", "India first, then wider", "Fast setup, one extension", "Admin sees people and tools", "Employees keep working", "Trial before paid seats"]
+  }
+}

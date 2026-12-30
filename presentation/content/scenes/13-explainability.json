@@ -1,0 +1,12 @@
+{
+  "id": "13-explainability",
+  "title": "Explainability",
+  "act": "III",
+  "flags": ["core"],
+  "layout": "checklist",
+  "content": {
+    "headline": "Every scan returns the same contract",
+    "body": "The operator can brief someone without reading model internals.",
+    "bullets": ["Risk score", "Threat level", "Indicators", "Plain explanation", "Recommended actions", "Same shape in console and extension"]
+  }
+}

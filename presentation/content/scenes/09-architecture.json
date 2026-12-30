@@ -1,0 +1,17 @@
+{
+  "id": "09-architecture",
+  "title": "Architecture",
+  "act": "III",
+  "flags": ["core"],
+  "layout": "pipeline",
+  "content": {
+    "headline": "One API behind both surfaces",
+    "body": "The live product runs as one Render service.",
+    "steps": [
+      { "title": "Browser", "body": "Extension and admin console." },
+      { "title": "FastAPI", "body": "Auth, events, scans, alerts." },
+      { "title": "MongoDB", "body": "Atlas stores org history." },
+      { "title": "Gemini", "body": "Writes the explanation." }
+    ]
+  }
+}

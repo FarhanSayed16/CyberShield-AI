@@ -1,0 +1,15 @@
+{
+  "id": "05-two-jobs",
+  "title": "Two jobs",
+  "act": "II",
+  "flags": ["core"],
+  "layout": "compare",
+  "content": {
+    "headline": "One product, two jobs",
+    "body": "Guard watches AI use. Explainer checks links, mail, prompts, and images.",
+    "leftTitle": "AI Workplace Guard",
+    "leftItems": ["Who sent the prompt", "DLP for secrets and PII", "Warn or block if policy says so"],
+    "rightTitle": "Threat Explainer",
+    "rightItems": ["URL, email, and prompt checks", "Image authenticity signals", "Same explanation contract"]
+  }
+}

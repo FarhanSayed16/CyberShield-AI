@@ -1,0 +1,12 @@
+{
+  "id": "14-what-we-detect",
+  "title": "What we detect",
+  "act": "III",
+  "flags": ["core"],
+  "layout": "checklist",
+  "content": {
+    "headline": "Four checks, one console",
+    "body": "Image checks are in. Video analysis is not.",
+    "bullets": ["Phishing and malicious URLs", "Email and message lures", "Prompt injection patterns", "Image authenticity signals", "Workplace secrets in AI prompts", "Video files are refused"]
+  }
+}

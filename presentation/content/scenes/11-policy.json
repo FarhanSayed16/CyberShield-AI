@@ -1,0 +1,15 @@
+{
+  "id": "11-policy",
+  "title": "Policy",
+  "act": "III",
+  "flags": ["core"],
+  "layout": "compare",
+  "content": {
+    "headline": "Start in observe, tighten later",
+    "body": "New organizations record first. They do not hard-lock AI on day one.",
+    "leftTitle": "Observe",
+    "leftItems": ["Default for new orgs", "Prompt is recorded", "AI site still sends"],
+    "rightTitle": "Warn or block",
+    "rightItems": ["Warn lets the person cancel", "Block stops the send", "Event is still stored"]
+  }
+}

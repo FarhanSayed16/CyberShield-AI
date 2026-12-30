@@ -1,0 +1,17 @@
+{
+  "id": "10-guard-flow",
+  "title": "Guard flow",
+  "act": "III",
+  "flags": ["core"],
+  "layout": "pipeline",
+  "content": {
+    "headline": "A prompt becomes a reviewable event",
+    "body": "The company sees who sent what, then the risk.",
+    "steps": [
+      { "title": "Capture", "body": "Extension reads the composer on send." },
+      { "title": "Local gate", "body": "Regex can warn or block first." },
+      { "title": "Server DLP", "body": "API scores secrets and custom patterns." },
+      { "title": "Alert", "body": "Medium and above can notify managers." }
+    ]
+  }
+}

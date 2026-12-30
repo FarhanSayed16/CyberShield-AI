@@ -1,0 +1,14 @@
+{
+  "id": "15-ai-overview",
+  "title": "AI overview",
+  "act": "IV",
+  "flags": ["core", "wow"],
+  "layout": "screenshot",
+  "content": {
+    "headline": "Admins see AI use in one view",
+    "body": "Live console on the Render product.",
+    "bullets": ["Usage over time", "Split by platform", "Getting started checklist"],
+    "image": "/screenshots/ai-overview.png",
+    "imageAlt": "CyberSentinel AI overview"
+  }
+}
