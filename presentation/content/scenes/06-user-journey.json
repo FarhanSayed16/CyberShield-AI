@@ -1,45 +1,45 @@
 {
   "id": "06-user-journey",
-  "title": "User journey",
+  "title": "How to start",
   "act": "II",
   "flags": ["core"],
   "layout": "pipeline",
   "content": {
-    "kicker": "Onboarding flow",
-    "headline": "From signup to monitored AI work",
-    "body": "Five straightforward steps to start quantifying team prompt activity without heavy IT setup.",
+    "kicker": "Getting started",
+    "headline": "Five simple steps to get your team started",
+    "body": "No complex network setup or extra security tools needed.",
     "cards": [
       {
         "id": "signup",
-        "title": "Signup",
-        "body": "Owner creates a 14-day trial organization.",
-        "points": ["Up to 5 seats included", "Observe mode by default"]
+        "title": "Sign up",
+        "body": "Create your 14-day trial workspace.",
+        "points": ["Up to 5 team members", "Starts quietly in Observe mode"]
       },
       {
         "id": "invite",
-        "title": "Invite",
-        "body": "Share the accept link with each employee.",
-        "points": ["Copied manually in v1", "Assigns role per teammate"]
+        "title": "Invite staff",
+        "body": "Copy and share the invite link with each person.",
+        "points": ["Sent manually (no auto-email yet)", "Sets each person's role"]
       },
       {
         "id": "install",
         "title": "Install",
-        "body": "Load Chrome extension and connect org tokens.",
-        "points": ["Unpacked MV3 install", "Links user to org policy"]
+        "body": "Add the Chrome extension and connect the team key.",
+        "points": ["Unpacked Chrome install in v1", "Applies your company rules"]
       },
       {
         "id": "work",
-        "title": "Work",
-        "body": "Teams keep using everyday AI tools normally.",
-        "points": ["ChatGPT, Claude, Gemini", "Plus Google Search"]
+        "title": "Work normally",
+        "body": "Employees keep using their usual AI sites.",
+        "points": ["ChatGPT, Claude, and Gemini", "Plus Google Search"]
       },
       {
         "id": "review",
         "title": "Review",
-        "body": "Quantify usage, review prompts, tighten policy.",
-        "points": ["Activity & risk alerts", "Move to Warn or Block"]
+        "body": "Check activity, alerts, and update rules anytime.",
+        "points": ["See prompts and risk alerts", "Turn on Warn or Block when ready"]
       }
     ],
-    "caption": "No proxy, VPN, or second security product needed — invites are copied manually in v1."
+    "caption": "No VPN or firewall changes needed — invite links are copied manually in v1."
   }
 }

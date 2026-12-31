@@ -5,27 +5,27 @@
   "flags": ["core"],
   "layout": "checklist",
   "content": {
-    "kicker": "Target audience",
-    "headline": "Built for MSMEs and growing teams",
-    "body": "A practical system to watch employee AI usage — quantify first, then monitor and prevent leaks.",
+    "kicker": "Who it is for",
+    "headline": "Built for growing businesses and MSMEs",
+    "body": "A simple way to see how employees use AI tools, measure risk, and stop accidental data leaks.",
     "cards": [
       {
         "id": "msme",
-        "title": "MSMEs & growing business teams",
-        "body": "Owners, operations managers, and team leads without a dedicated security team.",
-        "points": ["Fits sales, support, ops, and engineering teams using public AI"]
+        "title": "MSMEs and growing teams",
+        "body": "Made for owners, managers, and team leads who do not have a dedicated security team.",
+        "points": ["Works for sales, support, operations, and tech teams alike"]
       },
       {
         "id": "monitor",
-        "title": "Employee prompt monitoring & prevention",
-        "body": "Track how employees write prompts and what data they send across AI tools.",
-        "points": ["Catches intentional and unintentional company data leaks"]
+        "title": "Monitor employee AI prompts",
+        "body": "See how staff write prompts and what company data they share with public AI.",
+        "points": ["Spots both intentional sharing and honest mistakes"]
       },
       {
         "id": "quantify",
-        "title": "Quantify first, enforce when ready",
-        "body": "Start quietly to measure real AI usage before warning or blocking staff.",
-        "points": ["India-first 14-day trial (5 seats) before Starter (10 seats)"]
+        "title": "Start by watching, enforce later",
+        "body": "First understand how much AI your team uses, then turn on warnings or blocking.",
+        "points": ["14-day trial (5 people) before Starter (10 people)"]
       }
     ]
   }

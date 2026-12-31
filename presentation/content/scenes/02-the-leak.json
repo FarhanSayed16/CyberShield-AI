@@ -1,33 +1,33 @@
 {
   "id": "02-the-leak",
-  "title": "The leak",
+  "title": "The problem",
   "act": "I",
   "flags": ["core", "shock"],
   "layout": "concept",
   "content": {
     "kicker": "The problem",
-    "headline": "Company data already leaves in prompts",
-    "body": "Employees use public AI inside everyday work — often sharing sensitive details unintentionally.",
+    "headline": "Sensitive company data gets shared in AI prompts",
+    "body": "Employees paste work details into public AI tools every day — sometimes on purpose, often by mistake, and usually with no record.",
     "cards": [
       {
         "id": "paste",
-        "title": "Employees paste work data",
-        "body": "Prompts often carry business context outside the company.",
-        "points": ["Client notes, contracts, and internal drafts", "API keys, passwords, and personal data", "Shared intentionally or by accident"]
+        "title": "Employees paste work details",
+        "body": "Everyday prompts can carry private business information outside.",
+        "points": ["Client notes, contracts, and internal drafts", "Passwords, API keys, and customer details", "Shared on purpose or by accident"]
       },
       {
         "id": "receive",
-        "title": "Public AI receives it",
-        "body": "Information leaves through the browser tabs teams open daily.",
-        "points": ["ChatGPT, Claude, and Gemini chats", "Google Search queries", "No browser-level gate by default"]
+        "title": "Public AI tools receive it",
+        "body": "Data goes out through the normal browser tabs teams use daily.",
+        "points": ["ChatGPT, Claude, and Gemini chats", "Google Search queries", "No built-in company check by default"]
       },
       {
         "id": "blindspot",
-        "title": "No visibility or record",
-        "body": "Owners and managers cannot quantify exposure or review incidents.",
-        "points": ["No prompt history per employee or team", "No alert when risky data leaves", "Nothing to review after a leak"]
+        "title": "Owners have no record",
+        "body": "Managers cannot see how AI is used or catch leaks after they happen.",
+        "points": ["No prompt history per employee", "No warning when sensitive data is sent", "Nothing to review if a leak happens"]
       }
     ],
-    "caption": "Shadow AI is already part of everyday MSME team work."
+    "caption": "Employees already use public AI at work — most businesses simply cannot see it."
   }
 }

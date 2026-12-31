@@ -5,33 +5,33 @@
   "flags": ["core"],
   "layout": "checklist",
   "content": {
-    "kicker": "Governance",
-    "headline": "Access follows the role",
-    "body": "Visibility is scoped per organization so sensitive prompts stay controlled.",
+    "kicker": "Privacy & access",
+    "headline": "Each team member sees only what their role allows",
+    "body": "Access is kept separate per company so private prompts stay protected.",
     "cards": [
       {
         "id": "admin",
-        "title": "Admin",
-        "body": "Owns team invites, org policy, and retention.",
-        "points": ["Can inspect full captured prompt text"]
+        "title": "Admin (Owner)",
+        "body": "Manages team invites, rules, and data retention.",
+        "points": ["Can view full saved prompts"]
       },
       {
         "id": "manager",
         "title": "Manager",
-        "body": "Reviews AI activity and acknowledges alerts.",
-        "points": ["Can inspect full captured prompt text"]
+        "body": "Reviews team AI use and responds to risk alerts.",
+        "points": ["Can view full saved prompts"]
       },
       {
         "id": "employee",
         "title": "Employee",
         "body": "Uses the extension during normal daily work.",
-        "points": ["Sees only their own captured events"]
+        "points": ["Can see only their own activity"]
       }
     ],
     "bullets": [
-      "List views show a short preview only",
-      "Alert emails omit raw prompt text",
-      "Retention defaults to 90 days"
+      "List views show only a short preview",
+      "Email alerts leave out the actual prompt text",
+      "Saved data is kept for 90 days by default"
     ],
     "caption": "90 days"
   }

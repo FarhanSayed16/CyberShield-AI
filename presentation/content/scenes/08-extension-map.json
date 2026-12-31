@@ -1,43 +1,43 @@
 {
   "id": "08-extension-map",
-  "title": "Extension map",
+  "title": "Browser extension",
   "act": "II",
   "flags": ["core", "lab"],
   "layout": "feature-wall",
   "content": {
-    "kicker": "Surface 2 — Chrome MV3",
-    "headline": "The extension sits on the page",
-    "body": "Employees stay in the browser tab where the work already happens.",
+    "kicker": "Part 2 — Chrome extension",
+    "headline": "Protection built right into the browser",
+    "body": "Employees keep working in their normal tabs while checks run quietly in the background.",
     "cards": [
       {
         "id": "action",
         "title": "Action Center",
-        "body": "Floating Quickball opens an in-page security drawer.",
+        "body": "Click the floating icon to open a quick check panel.",
         "detail": "Quickball",
-        "points": ["Run a scan without switching tabs", "Ask CyberSentinel in context"]
+        "points": ["Scan a link without leaving the tab", "Ask CyberSentinel for help"]
       },
       {
         "id": "guard",
-        "title": "AI capture",
-        "body": "Reads the prompt composer when the user sends.",
+        "title": "Prompt tracking",
+        "body": "Saves what is sent when the user presses send.",
         "detail": "on-send",
-        "points": ["ChatGPT, Claude, Gemini, Search", "Tags org and user identity"]
+        "points": ["ChatGPT, Claude, Gemini, Search", "Linked to the employee's account"]
       },
       {
         "id": "policy",
-        "title": "Submit gate",
-        "body": "Enforces the organization policy mode right before send.",
+        "title": "Send check",
+        "body": "Applies your company's chosen rule before sending.",
         "detail": "policy",
-        "points": ["Observe logs silently by default", "Warn lets user cancel; Block stops"]
+        "points": ["Observe logs silently by default", "Warn lets them cancel; Block stops it"]
       },
       {
         "id": "live",
-        "title": "Live checks",
-        "body": "Monitors risky pages while employees browse.",
+        "title": "Live page checks",
+        "body": "Watches for risky pages while staff browse.",
         "detail": "live",
-        "points": ["Flags suspicious URLs early", "Keeps checks inside the workflow"]
+        "points": ["Flags suspicious links early", "No extra steps for the employee"]
       }
     ],
-    "caption": "Chrome Web Store listing is not live yet — current install is unpacked."
+    "caption": "Not on the Chrome Web Store yet — installed manually as an unpacked extension."
   }
 }

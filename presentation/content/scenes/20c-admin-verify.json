@@ -1,18 +1,18 @@
 {
   "id": "20c-admin-verify",
-  "title": "Admin Verify",
+  "title": "Setup check",
   "act": "IV",
   "flags": ["optional"],
   "layout": "concept",
   "content": {
     "kicker": "Optional detail · /ai/verify",
-    "headline": "Admins can prove the pipes",
-    "body": "Built-in setup verification confirms the backend, ingest, and DLP checks work.",
+    "headline": "Built-in setup check for admins",
+    "body": "Quickly confirm that saving prompts, health checks, and leak tests all work.",
     "cards": [
-      { "id": "health", "title": "API and database health", "body": "Confirms FastAPI connectivity and MongoDB status." },
-      { "id": "ingest", "title": "Test event ingest", "body": "Sends a controlled event through the capture path." },
-      { "id": "fixtures", "title": "Known DLP samples", "body": "Checks secret detection against safe test fixtures." }
+      { "id": "health", "title": "Server and database check", "body": "Confirms the backend and MongoDB are connected." },
+      { "id": "ingest", "title": "Test prompt save", "body": "Sends a sample event to make sure logging works." },
+      { "id": "fixtures", "title": "Sample leak tests", "body": "Runs safe test samples to verify secret detection." }
     ],
-    "caption": "A setup diagnostic screen, not a customer compliance report."
+    "caption": "Made for setup testing, not as a formal compliance report."
   }
 }

@@ -1,21 +1,21 @@
 {
   "id": "19-limits",
-  "title": "Honest limits",
+  "title": "Current limits",
   "act": "IV",
   "flags": ["core"],
   "layout": "checklist",
   "content": {
-    "kicker": "Transparency",
-    "headline": "What this release does not do",
-    "body": "Every limit below belongs in the room before any pilot or commitment.",
+    "kicker": "Being upfront",
+    "headline": "What CyberSentinel does not include yet",
+    "body": "Clear limits upfront so there are no surprises before you start a trial.",
     "cards": [
-      { "id": "video", "title": "No video analysis", "body": "Video files are refused; image authenticity only." },
-      { "id": "cws", "title": "Chrome Web Store not live", "body": "Current extension rollout uses unpacked Chrome install." },
-      { "id": "invites", "title": "Invites are copied, not emailed", "body": "Admins share the accept link manually in v1." },
-      { "id": "observe", "title": "Observe mode does not block", "body": "Default mode logs prompts without stopping sends." },
-      { "id": "sim", "title": "Some signals are simulated", "body": "Geo analytics and select domain reputation values." },
-      { "id": "ent", "title": "No SSO, SIEM, or on-device ML", "body": "Not included in this release; no tokenization vault." }
+      { "id": "video", "title": "No video checks yet", "body": "Only images are checked — video files are rejected." },
+      { "id": "cws", "title": "Not on the Chrome Web Store yet", "body": "The extension is installed manually as an unpacked build." },
+      { "id": "invites", "title": "Invite links are copied manually", "body": "Automatic invite emails are not built in v1." },
+      { "id": "observe", "title": "Observe mode does not block", "body": "It only records prompts until you switch to Warn or Block." },
+      { "id": "sim", "title": "Some map & domain stats are sample data", "body": "Location analytics and select domain scores are simulated." },
+      { "id": "ent", "title": "No SSO, SIEM, or offline AI yet", "body": "Those larger enterprise features are not in this release." }
     ],
-    "caption": "Alert email logs to console unless SMTP is configured · Free Render tier can sleep."
+    "caption": "Alert emails only log to console unless SMTP is set up · Free Render hosting can pause when idle."
   }
 }

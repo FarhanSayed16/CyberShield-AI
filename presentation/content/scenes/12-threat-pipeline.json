@@ -1,33 +1,33 @@
 {
   "id": "12-threat-pipeline",
-  "title": "Threat pipeline",
+  "title": "How scans work",
   "act": "III",
   "flags": ["core"],
   "layout": "pipeline",
   "content": {
     "kicker": "Threat Explainer",
-    "headline": "Three tiers, Gemini explains",
-    "body": "Production today runs Gemini-only explainability without local Torch models.",
+    "headline": "How every threat scan gets scored and explained",
+    "body": "Fast rule checks run first, then Gemini writes a clear explanation in plain English.",
     "cards": [
       {
         "id": "tier-1",
-        "title": "Tier 1 · Heuristics",
-        "body": "Fast deterministic checks score obvious signals first.",
-        "points": ["Runs locally in the API", "Catches pattern-based lures"]
+        "title": "Step 1 · Quick rules",
+        "body": "Checks common warning signs right away.",
+        "points": ["Runs fast inside the server", "Catches obvious phishing patterns"]
       },
       {
         "id": "tier-2",
-        "title": "Tier 2 · Enrichment",
-        "body": "Optional threat intel lookups when API keys are configured.",
-        "points": ["Safe Browsing or VirusTotal", "Skipped cleanly if unkeyed"]
+        "title": "Step 2 · Extra lookups",
+        "body": "Checks outside threat lists when keys are added.",
+        "points": ["Safe Browsing or VirusTotal", "Safely skipped if not configured"]
       },
       {
         "id": "tier-3",
-        "title": "Tier 3 · Gemini JSON",
-        "body": "Writes structured explanation and recommended next steps.",
-        "points": ["Active in live Render deploy", "HF_API_URL left empty"]
+        "title": "Step 3 · Gemini summary",
+        "body": "Turns signals into a clear, readable report.",
+        "points": ["Active in the live Render app", "No heavy local AI models loaded"]
       }
     ],
-    "caption": "Production runs Gemini-only explainability without local Torch models."
+    "caption": "The live app currently uses Gemini for explanations, not local custom ML models."
   }
 }

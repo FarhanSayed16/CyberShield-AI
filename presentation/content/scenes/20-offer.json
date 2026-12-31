@@ -1,27 +1,27 @@
 {
   "id": "20-offer",
-  "title": "Offer",
+  "title": "Plans",
   "act": "IV",
   "flags": ["core"],
   "layout": "concept",
   "content": {
-    "kicker": "Pricing & trial",
-    "headline": "Trial first, then Starter",
-    "body": "MSMEs start quantifying employee AI usage on a 14-day trial before moving to Starter.",
+    "kicker": "Plans and trial",
+    "headline": "Start with a free 14-day trial, then Starter",
+    "body": "Try CyberSentinel with a small group first before moving to the paid monthly plan.",
     "cards": [
       {
         "id": "trial",
         "title": "Trial",
-        "body": "14 days",
-        "detail": "Up to 5 seats",
-        "points": ["Observe mode to quantify baseline", "500 events / day · 100 scans / day", "Full Guard and Explainer jobs"]
+        "body": "14 days free",
+        "detail": "Up to 5 people",
+        "points": ["Starts in Observe mode by default", "500 prompts / day · 100 scans / day", "Includes both Guard and Explainer"]
       },
       {
         "id": "starter",
         "title": "Starter",
         "body": "Rs 4,999 / mo",
-        "detail": "Up to 10 seats",
-        "points": ["Or $149 per month billed globally", "2,000 events / day · 500 scans / day", "Observe, Warn, and Block modes"]
+        "detail": "Up to 10 people",
+        "points": ["Or $149 per month billed globally", "2,000 prompts / day · 500 scans / day", "Full Observe, Warn, and Block modes"]
       }
     ],
     "caption": "Published Trial and Starter plan limits."

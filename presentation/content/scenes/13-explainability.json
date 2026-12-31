@@ -1,19 +1,19 @@
 {
   "id": "13-explainability",
-  "title": "Explainability",
+  "title": "Clear results",
   "act": "III",
   "flags": ["core"],
   "layout": "checklist",
   "content": {
-    "kicker": "The wedge",
-    "headline": "Every scan returns the same contract",
-    "body": "Console and extension share five predictable fields on every check.",
+    "kicker": "Easy to understand",
+    "headline": "Every scan gives the same five clear answers",
+    "body": "Both the dashboard and browser extension show the exact same easy-to-read details.",
     "cards": [
-      { "id": "score", "title": "Risk score", "body": "Numeric severity from 0 to 100." },
-      { "id": "level", "title": "Threat level", "body": "Normalized tier label for quick triage." },
-      { "id": "indicators", "title": "Indicators", "body": "Named signals that triggered the result." },
-      { "id": "explanation", "title": "Explanation", "body": "Plain-language reason a lead can brief." },
-      { "id": "actions", "title": "Recommended actions", "body": "Concrete next steps for the operator." }
+      { "id": "score", "title": "Risk score", "body": "Simple number from 0 to 100." },
+      { "id": "level", "title": "Threat level", "body": "Clear label: low, medium, high, or critical." },
+      { "id": "indicators", "title": "Warning signs", "body": "Exact clues that triggered the flag." },
+      { "id": "explanation", "title": "Plain explanation", "body": "Short reason anyone on the team can read." },
+      { "id": "actions", "title": "Next steps", "body": "What to do right now to stay safe." }
     ]
   }
 }

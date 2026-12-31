@@ -1,39 +1,39 @@
 {
   "id": "14-what-we-detect",
-  "title": "What we detect",
+  "title": "What we check",
   "act": "III",
   "flags": ["core"],
   "layout": "checklist",
   "content": {
-    "kicker": "Coverage",
-    "headline": "Four checks, one console",
-    "body": "Built for the day-to-day AI and threat risks MSME business teams actually face.",
+    "kicker": "What is covered",
+    "headline": "Four everyday risks CyberSentinel checks",
+    "body": "Covers the common online threats and AI misuse risks growing businesses face.",
     "cards": [
       {
         "id": "url",
-        "title": "Phishing and malicious URLs",
-        "body": "Inspects suspicious domains, lures, and deceptive links.",
-        "points": ["Supports optional Safe Browsing / VirusTotal enrichment"]
+        "title": "Fake and unsafe links",
+        "body": "Spots phishing sites, look-alike domains, and harmful URLs.",
+        "points": ["Supports Safe Browsing or VirusTotal when keyed"]
       },
       {
         "id": "email",
-        "title": "Email and message lures",
-        "body": "Checks pasted messages for urgency, spoofing, and social engineering.",
-        "points": ["Returns named red flags and clear actions"]
+        "title": "Scam emails and messages",
+        "body": "Checks pasted messages for urgency tricks and fake senders.",
+        "points": ["Lists exact red flags and safe next steps"]
       },
       {
         "id": "prompt",
-        "title": "Prompt injection",
-        "body": "Flags risky instruction patterns and unsafe prompt content.",
-        "points": ["Complements workplace DLP for secrets in AI tools"]
+        "title": "Risky or trick AI prompts",
+        "body": "Flags prompt injection attempts and unsafe instructions.",
+        "points": ["Works alongside secret and data-leak checks"]
       },
       {
         "id": "image",
-        "title": "Image authenticity",
-        "body": "Evaluates uploaded image files for manipulation signals.",
-        "points": ["Video files are explicitly refused in this release"]
+        "title": "Edited or fake images",
+        "body": "Checks uploaded images for signs of manipulation.",
+        "points": ["Video files are not supported in this release"]
       }
     ],
-    "caption": "Plus employee secrets & PII inside AI prompts · No video deepfake analysis."
+    "caption": "Also checks employee AI prompts for secrets and private data · No video analysis yet."
   }
 }

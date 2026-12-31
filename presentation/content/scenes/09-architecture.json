@@ -1,19 +1,19 @@
 {
   "id": "09-architecture",
-  "title": "Architecture",
+  "title": "How it connects",
   "act": "III",
   "flags": ["core"],
   "layout": "pipeline",
   "content": {
-    "kicker": "System design",
-    "headline": "One API behind both surfaces",
-    "body": "One FastAPI service on Render powers both the extension and console.",
+    "kicker": "System setup",
+    "headline": "One backend powers the extension and dashboard",
+    "body": "Everything connects to a single FastAPI service hosted on Render.",
     "steps": [
-      { "title": "Browser", "body": "MV3 extension and React console." },
-      { "title": "FastAPI", "body": "Auth, ingest, DLP, scans, alerts." },
-      { "title": "MongoDB Atlas", "body": "Stores org history (90d default)." },
-      { "title": "Gemini", "body": "Writes structured JSON explanation." }
+      { "title": "Browser", "body": "Chrome extension and web dashboard." },
+      { "title": "FastAPI", "body": "Handles login, prompts, scans, and alerts." },
+      { "title": "MongoDB Atlas", "body": "Saves team history (90 days default)." },
+      { "title": "Gemini", "body": "Writes plain-English explanations." }
     ],
-    "caption": "Health (30 Dec 2026): db connected · gemini_only · HF_API_URL empty."
+    "caption": "Live check (30 Dec 2026): database connected · Gemini-only mode."
   }
 }

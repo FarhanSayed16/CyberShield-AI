@@ -1,20 +1,20 @@
 {
   "id": "16-live-scan",
-  "title": "Live Scan",
+  "title": "Scan result",
   "act": "IV",
   "flags": ["core", "wow"],
   "layout": "screenshot",
   "content": {
-    "kicker": "Explainer proof",
-    "headline": "A scan shows why it is risky",
-    "body": "Score, named indicators, explanation, and recommended actions stay on one screen.",
+    "kicker": "Scan preview",
+    "headline": "Every scan clearly explains why it was flagged",
+    "body": "Risk score, exact warning signs, plain-English reason, and next steps appear together.",
     "image": "/screenshots/deck/scan-card.png",
     "imageAlt": "CyberSentinel Tier-3 URL analysis card showing risk score 87, indicators, pipeline, and explanation",
     "cards": [
-      { "id": "score", "title": "Risk score & level", "body": "Instant severity badge paired with a 0–100 numeric score." },
-      { "id": "reason", "title": "Named indicators", "body": "Exact signals detected instead of an opaque red warning." },
-      { "id": "action", "title": "Explanation & actions", "body": "Plain-language steps any manager or owner can act on." }
+      { "id": "score", "title": "Score and risk level", "body": "Quick 0–100 score paired with a clear High Risk or Safe label." },
+      { "id": "reason", "title": "Exact warning signs", "body": "Shows the specific clues found instead of a vague red box." },
+      { "id": "action", "title": "Plain reason & next steps", "body": "Clear guidance any owner or manager can understand at once." }
     ],
-    "caption": "Sample output card · live /dashboard in demo"
+    "caption": "Sample result card · live /dashboard in demo"
   }
 }

@@ -167,7 +167,7 @@ export function LeakFlow({ cards, caption }: { cards: Card[]; caption?: string }
             <span className="h-2 w-2 rounded-full bg-[var(--warn)]" />
             {caption}
           </span>
-          <span className="hide-compact text-[11px] font-medium text-[var(--muted)]">Quantify first · Monitor prompts · Prevent leaks</span>
+          <span className="hide-compact text-[11px] font-medium text-[var(--muted)]">Track usage · Spot risky prompts · Prevent leaks</span>
         </div>
       ) : null}
     </div>
@@ -494,7 +494,7 @@ function SeatChart({ caption }: { caption?: string }) {
 
 export function PolicyModes({ cards, caption }: { cards: Card[]; caption?: string }) {
   const icons = [IconEye, IconShield, IconLock];
-  const phases = ["01 · Quantify", "02 · Monitor", "03 · Prevent"];
+  const phases = ["01 · Watch", "02 · Warn", "03 · Block"];
   return (
     <div className="my-auto flex w-full flex-col gap-3">
       <div className="hidden grid-cols-3 gap-3 text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--muted)] md:grid">

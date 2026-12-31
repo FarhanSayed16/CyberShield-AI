@@ -1,41 +1,41 @@
 {
   "id": "07-console-map",
-  "title": "Console map",
+  "title": "Dashboard tools",
   "act": "II",
   "flags": ["core", "lab"],
   "layout": "feature-wall",
   "content": {
-    "kicker": "Surface 1 — Web console",
-    "headline": "Four console jobs",
-    "body": "Admins and managers review workplace AI and run scans from one signed-in app.",
+    "kicker": "Part 1 — Admin dashboard",
+    "headline": "Four main tools inside the admin dashboard",
+    "body": "Everything owners and managers need to review AI use and scan threats in one place.",
     "cards": [
       {
         "id": "overview",
         "title": "AI Overview",
-        "body": "Org-wide AI usage summary in a single screen.",
+        "body": "Quick summary of how your team uses AI.",
         "detail": "/ai",
-        "points": ["Platform split across AI sites", "Recent flagged prompt activity"]
+        "points": ["Usage split across AI sites", "Recent flagged prompts"]
       },
       {
         "id": "activity",
         "title": "AI Activity",
-        "body": "Review captured prompts with role-gated access.",
+        "body": "Read captured prompts based on your role.",
         "detail": "/ai/events",
-        "points": ["Short previews in list views", "Full text for admin and manager"]
+        "points": ["Short preview in list view", "Full prompt for admins and managers"]
       },
       {
         "id": "alerts",
         "title": "Risk Alerts",
-        "body": "Surface medium and higher severity prompt sends.",
+        "body": "Highlights medium and high-risk prompts.",
         "detail": "alerts",
-        "points": ["Managers acknowledge alerts", "Alert mail omits raw prompt text"]
+        "points": ["Managers can review and mark done", "Email alerts leave out prompt text"]
       },
       {
         "id": "scan",
         "title": "Live Scan",
-        "body": "Run Threat Explainer directly from the console.",
+        "body": "Check any link, email, prompt, or image on demand.",
         "detail": "/dashboard",
-        "points": ["URL, email, prompt, or image", "Same structured explanation output"]
+        "points": ["Works for quick spot checks", "Shows score, reason, and next step"]
       }
     ]
   }

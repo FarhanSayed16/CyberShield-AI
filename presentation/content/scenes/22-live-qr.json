@@ -1,12 +1,12 @@
 {
   "id": "22-live-qr",
-  "title": "Open the product",
+  "title": "Links",
   "act": "V",
   "flags": ["core"],
   "layout": "resources",
   "content": {
     "kicker": "Links",
-    "headline": "Scan, open, or copy the links",
-    "body": "The live product and this presentation deck are hosted separately."
+    "headline": "Open the live app or share this deck",
+    "body": "The product and this presentation are hosted at separate links."
   }
 }

@@ -1,34 +1,34 @@
 {
   "id": "21-video",
-  "title": "System demo",
+  "title": "Product demo",
   "act": "V",
   "flags": ["core", "wow"],
   "layout": "video",
   "content": {
     "kicker": "Demo walkthrough",
-    "headline": "Full system walkthrough",
-    "body": "Teammate demo video plugs into workshop.meta.json — fallback sequence below.",
+    "headline": "Full product walkthrough",
+    "body": "Three quick stops showing the dashboard, a live scan, and the Chrome extension.",
     "cards": [
       {
         "id": "step-console",
-        "title": "Open the console",
-        "body": "Start inside the signed-in admin view.",
+        "title": "Open the dashboard",
+        "body": "Start in the signed-in admin view.",
         "detail": "/ai",
-        "points": ["Review AI Overview & platform split", "Inspect captured prompt activity"]
+        "points": ["See AI usage across the team", "Check recent saved prompts"]
       },
       {
         "id": "step-scan",
         "title": "Run a Live Scan",
-        "body": "Submit a URL, email, prompt, or image.",
+        "body": "Paste a link, email, prompt, or image.",
         "detail": "/dashboard",
-        "points": ["Point out score, level, and indicators", "Walk through recommended actions"]
+        "points": ["Show score, level, and clues", "Read the plain explanation"]
       },
       {
         "id": "step-ext",
         "title": "Show the extension",
-        "body": "Keep the check right on the active tab.",
+        "body": "See protection right inside the browser tab.",
         "detail": "Quickball",
-        "points": ["Open Action Center drawer", "Demonstrate Observe / Warn / Block"]
+        "points": ["Open the Action Center panel", "Show Observe, Warn, and Block"]
       }
     ]
   }

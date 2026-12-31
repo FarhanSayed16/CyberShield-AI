@@ -6,13 +6,13 @@
   "layout": "concept",
   "content": {
     "kicker": "Optional detail · /rules",
-    "headline": "Orgs can add their own rules",
-    "body": "Custom Rules run right alongside the default DLP and heuristic checks.",
+    "headline": "Add your own company rules anytime",
+    "body": "Custom rules run right beside the built-in leak and safety checks.",
     "cards": [
-      { "id": "toggle", "title": "Create and toggle rules", "body": "Add org-specific patterns and enable or pause anytime." },
-      { "id": "scoped", "title": "Strictly org scoped", "body": "Rules apply only within the organization that owns them." },
-      { "id": "shared", "title": "Shared with Guard and scans", "body": "Evaluated across both workplace prompts and Live Scan." }
+      { "id": "toggle", "title": "Add and switch on/off", "body": "Create rules for your own keywords and pause them anytime." },
+      { "id": "scoped", "title": "Private to your company", "body": "Your rules apply only inside your own workspace." },
+      { "id": "shared", "title": "Used across the app", "body": "Checked automatically in both AI Guard and Live Scan." }
     ],
-    "caption": "Organization policy mode remains configured in Org Settings."
+    "caption": "Choose Observe, Warn, or Block inside Org Settings."
   }
 }

@@ -1,18 +1,18 @@
 {
   "id": "20b-billing",
-  "title": "Quotas",
+  "title": "Usage limits",
   "act": "IV",
   "flags": ["optional"],
   "layout": "checklist",
   "content": {
     "kicker": "Optional detail",
-    "headline": "Plans also set daily quotas",
-    "body": "How usage is capped per organization in the published plan table.",
+    "headline": "Daily usage limits by plan",
+    "body": "How many prompts and threat scans each plan includes per day.",
     "cards": [
-      { "id": "trial-q", "title": "Trial daily limits", "body": "500 AI events and 100 threat scans per day.", "points": ["Up to 5 invited seats for 14 days"] },
-      { "id": "starter-q", "title": "Starter daily limits", "body": "2,000 AI events and 500 threat scans per day.", "points": ["Up to 10 seats at Rs 4,999 or $149 / month"] },
-      { "id": "growth", "title": "Growth tier", "body": "Planned per-seat scaling beyond Starter.", "points": ["Introduced after initial team pilots"] },
-      { "id": "billing-ui", "title": "Billing view", "body": "Shows active plan, seat cap, and daily usage.", "points": ["Managed directly inside the admin console"] }
+      { "id": "trial-q", "title": "Trial daily limits", "body": "500 AI prompts and 100 threat scans per day.", "points": ["Up to 5 team members for 14 days"] },
+      { "id": "starter-q", "title": "Starter daily limits", "body": "2,000 AI prompts and 500 threat scans per day.", "points": ["Up to 10 people at Rs 4,999 or $149 / month"] },
+      { "id": "growth", "title": "Larger teams", "body": "Per-seat pricing planned for bigger rollouts.", "points": ["Added after initial team pilots"] },
+      { "id": "billing-ui", "title": "Billing page", "body": "Shows current plan, seat count, and daily usage.", "points": ["Built right into the admin dashboard"] }
     ]
   }
 }

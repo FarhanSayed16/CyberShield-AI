@@ -1,19 +1,19 @@
 {
   "id": "15-ai-overview",
-  "title": "Console proof",
+  "title": "Dashboard view",
   "act": "IV",
   "flags": ["core", "wow"],
   "layout": "screenshot",
   "content": {
-    "kicker": "Console proof",
-    "headline": "Admins see AI and threat activity together",
-    "body": "Toggle between real Threat History and Security Analytics captures; live AI Overview opens at /ai.",
+    "kicker": "Dashboard preview",
+    "headline": "See team AI use and threat scans in one place",
+    "body": "Switch between Threat History and Security Analytics below; live AI Overview opens at /ai.",
     "image": "/screenshots/deck/scan-history.png",
     "imageAlt": "CyberSentinel Threat History showing captured Extension and Dashboard scans",
     "cards": [
-      { "id": "who", "title": "Multi-surface log", "body": "Extension and Dashboard scans land in one searchable history table." },
-      { "id": "platform", "title": "All threat types", "body": "Malicious URLs, prompt injection, phishing, benign, and image checks." },
-      { "id": "review", "title": "Live analytics", "body": "Switch to Analytics for scan counts and the 48-hour activity timeline." }
+      { "id": "who", "title": "One shared history", "body": "Scans from the browser extension and dashboard appear in one searchable list." },
+      { "id": "platform", "title": "Every risk type together", "body": "Unsafe links, risky prompts, phishing, safe checks, and image scans side by side." },
+      { "id": "review", "title": "Simple charts", "body": "Switch to Analytics to see scan totals and the 48-hour activity timeline." }
     ],
     "caption": "Threat History · live /ai in demo"
   }

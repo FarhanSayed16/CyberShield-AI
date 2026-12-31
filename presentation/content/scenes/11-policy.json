@@ -1,36 +1,36 @@
 {
   "id": "11-policy",
-  "title": "Policy",
+  "title": "Control modes",
   "act": "III",
   "flags": ["core"],
   "layout": "compare",
   "content": {
-    "kicker": "Quantify · Monitor · Prevent",
-    "headline": "Start in observe, tighten later",
-    "body": "Measure how employees actually use AI first, then add warnings or blocks once baselines are clear.",
+    "kicker": "Watch · Warn · Block",
+    "headline": "Start by watching, then warn or block when ready",
+    "body": "See how your team uses AI first — without interrupting work on day one.",
     "cards": [
       {
         "id": "observe",
         "title": "Observe",
-        "body": "Phase 1 — Quantify real employee AI usage silently.",
-        "detail": "Default · Quantify",
-        "points": ["AI site still sends as normal", "Every prompt is logged and scored", "Shows who uses which AI tool", "Zero disruption to daily work"]
+        "body": "Step 1 — See how much AI your team uses.",
+        "detail": "Default · Watch",
+        "points": ["AI site works completely normally", "Every prompt is saved and scored", "Shows who uses which AI tool", "Zero slowdown for employees"]
       },
       {
         "id": "warn",
         "title": "Warn",
-        "body": "Phase 2 — Coach staff before sensitive data leaves.",
-        "detail": "Monitor",
-        "points": ["Flags risky prompts before send", "Employee can cancel or revise", "Helps curb accidental data leaks", "Event stays recorded for review"]
+        "body": "Step 2 — Pause before risky data is sent.",
+        "detail": "Warn staff",
+        "points": ["Shows a warning before sending", "Employee can cancel or edit first", "Helps prevent honest mistakes", "Event is still saved for review"]
       },
       {
         "id": "block",
         "title": "Block",
-        "body": "Phase 3 — Enforce hard prevention on risky sends.",
-        "detail": "Prevent",
-        "points": ["Flagged send is stopped in-tab", "Clear reason is shown on screen", "Stops secrets and policy breaches", "Full audit event stays stored"]
+        "body": "Step 3 — Stop flagged sends automatically.",
+        "detail": "Stop sends",
+        "points": ["Blocks the prompt inside the tab", "Shows a clear reason on screen", "Stops secrets from leaving", "Full record stays saved for review"]
       }
     ],
-    "caption": "Recommended MSME rollout: Observe first to establish baseline, then graduate to Warn and Block."
+    "caption": "Recommended rollout: start on Observe to learn real team habits, then turn on Warn and Block."
   }
 }

@@ -5,14 +5,14 @@
   "flags": ["core"],
   "layout": "title",
   "content": {
-    "kicker": "Product briefing",
-    "headline": "Explainable defense for AI work",
-    "body": "Monitor how employees use public AI tools, quantify risky prompts, and prevent accidental data leaks — from one extension and one console.",
-    "bullets": ["Quantify AI usage", "Monitor prompts", "Prevent leaks"],
+    "kicker": "Product overview",
+    "headline": "See and protect how your team uses AI",
+    "body": "A Chrome extension and admin dashboard that track employee AI prompts, warn before sensitive data is shared, and explain every risk in plain English.",
+    "bullets": ["Track AI usage", "Spot risky prompts", "Prevent data leaks"],
     "steps": [
-      { "title": "Employee writes prompt", "body": "ChatGPT, Claude, Gemini, Search" },
-      { "title": "Usage is logged & scored", "body": "Prompts and risk captured on-page" },
-      { "title": "Team reviews or prevents", "body": "Observe, warn, or block with reasons" }
+      { "title": "Employee writes a prompt", "body": "ChatGPT, Claude, Gemini, or Google Search" },
+      { "title": "Prompt is logged and checked", "body": "Saves the send and flags risky data" },
+      { "title": "Team reviews or stops it", "body": "Watch quietly, warn, or block with reasons" }
     ]
   }
 }

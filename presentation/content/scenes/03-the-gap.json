@@ -1,24 +1,24 @@
 {
   "id": "03-the-gap",
-  "title": "The gap",
+  "title": "Why simple blocks fail",
   "act": "I",
   "flags": ["core"],
   "layout": "compare",
   "content": {
-    "kicker": "Why explainability matters",
-    "headline": "A yes or no verdict is not enough",
-    "body": "Business owners and managers need the score, the reason behind it, and a clear next action.",
-    "leftTitle": "Typical blockers",
+    "kicker": "Why clear explanations matter",
+    "headline": "A simple \"safe\" or \"unsafe\" label is not enough",
+    "body": "Owners and managers need to know the risk score, why it was flagged, and what to do next.",
+    "leftTitle": "Basic security tools",
     "leftItems": [
-      "Safe or unsafe only — No severity scale to prioritize employee events",
-      "Little or no context — Unclear what data or pattern triggered the flag",
-      "Hard to coach teams — No plain-language explanation to share with staff"
+      "Only says safe or unsafe — No score to tell urgent issues from minor ones",
+      "No clear reason — Hard to tell which word or link caused the flag",
+      "Hard to guide employees — No plain-English note you can share with the team"
     ],
     "rightTitle": "CyberSentinel",
     "rightItems": [
-      "Risk score and level — Consistent risk_score and threat_level fields",
-      "Named indicators — Exact secrets, leaks, or phishing signals found",
-      "Recommended actions — Plain explanation plus concrete next steps"
+      "Risk score and level — Every check gives a 0–100 score and clear label",
+      "Exact warning signs — Shows the secrets, leaks, or phishing clues found",
+      "Clear next steps — Gives a short explanation and what to do about it"
     ]
   }
 }

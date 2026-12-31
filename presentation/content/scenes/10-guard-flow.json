@@ -1,39 +1,39 @@
 {
   "id": "10-guard-flow",
-  "title": "Guard flow",
+  "title": "Prompt check flow",
   "act": "III",
   "flags": ["core"],
   "layout": "pipeline",
   "content": {
     "kicker": "AI Workplace Guard",
-    "headline": "A prompt becomes a reviewable event",
-    "body": "From send event in the tab to an alertable record for managers.",
+    "headline": "How an AI prompt is checked and logged",
+    "body": "From the moment an employee clicks send to the moment a manager reviews any alert.",
     "cards": [
       {
         "id": "capture",
-        "title": "Capture",
-        "body": "Extension reads the composer on send.",
-        "points": ["Runs on 4 AI sites", "Attaches org and user"]
+        "title": "Read on send",
+        "body": "Extension picks up the prompt when sent.",
+        "points": ["Covers 4 public AI sites", "Tags employee and company"]
       },
       {
         "id": "gate",
-        "title": "Local gate",
-        "body": "Fast regex check before leaving the tab.",
-        "points": ["Applies org mode", "Can warn or stop send"]
+        "title": "Quick browser check",
+        "body": "Fast pattern check runs before it leaves the tab.",
+        "points": ["Follows your company rule", "Can warn or stop the send"]
       },
       {
         "id": "dlp",
-        "title": "Server DLP",
-        "body": "API scores secrets and custom patterns.",
-        "points": ["Org-scoped rules", "Stores prompt record"]
+        "title": "Server safety scan",
+        "body": "Checks for secrets, personal info, and custom rules.",
+        "points": ["Uses your company rules", "Saves the prompt record"]
       },
       {
         "id": "alert",
-        "title": "Alert",
-        "body": "Medium and above can notify managers.",
-        "points": ["Shows in Risk Alerts", "Email omits prompt text"]
+        "title": "Alert managers",
+        "body": "Medium and high-risk prompts raise an alert.",
+        "points": ["Listed in Risk Alerts", "Email leaves out prompt text"]
       }
     ],
-    "caption": "Default observe mode records the prompt without interrupting the user."
+    "caption": "In default Observe mode, prompts are logged quietly without blocking work."
   }
 }

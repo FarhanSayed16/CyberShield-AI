@@ -1,24 +1,24 @@
 {
   "id": "05-two-jobs",
-  "title": "Two jobs",
+  "title": "What it does",
   "act": "II",
   "flags": ["core"],
   "layout": "compare",
   "content": {
     "kicker": "Product overview",
-    "headline": "One product, two jobs",
-    "body": "Quantify and guard employee AI usage while checking everyday phishing and threat inputs.",
+    "headline": "Two things CyberSentinel does in one app",
+    "body": "Monitor how employees use public AI, and check suspicious links, emails, prompts, and images.",
     "leftTitle": "AI Workplace Guard",
     "leftItems": [
-      "Track employee prompts — Who wrote what across ChatGPT, Claude, Gemini, Search",
-      "Catch accidental leaks — DLP detects secrets, PII, and custom org patterns",
-      "Quantify then prevent — Start in Observe, escalate to Warn or Block"
+      "See who sent which prompt — Across ChatGPT, Claude, Gemini, and Google Search",
+      "Catch accidental data leaks — Flags secrets, customer info, and custom company words",
+      "Watch, warn, or block — Starts quietly in watch mode and tightens when you choose"
     ],
     "rightTitle": "Threat Explainer",
     "rightItems": [
-      "Multi-type checks — URL, email text, prompt injection, and images",
-      "Image authenticity — Flags manipulated visuals (no video analysis)",
-      "Shared contract — Same score, indicators, and next actions"
+      "Check suspicious inputs — Links, emails, prompts, and uploaded images",
+      "Image authenticity check — Spots signs of fake or edited images (no video yet)",
+      "Same easy-to-read result — Every scan shows score, reasons, and next steps"
     ]
   }
 }

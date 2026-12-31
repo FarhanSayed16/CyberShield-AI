@@ -1,19 +1,19 @@
 {
   "id": "17-extension",
-  "title": "Extension",
+  "title": "Extension view",
   "act": "IV",
   "flags": ["core", "wow"],
   "layout": "screenshot",
   "content": {
-    "kicker": "In-browser proof",
-    "headline": "Checks stay on the page",
-    "body": "Employees run scans and see clear verdicts without leaving the active tab.",
+    "kicker": "Browser preview",
+    "headline": "Employees see warnings without leaving their tab",
+    "body": "Scan pages and catch risky prompts right inside the browser where work happens.",
     "image": "/screenshots/deck/extension-result.png",
     "imageAlt": "CyberSentinel Chrome extension Action Center analysis results and Page Scanned Safe toast",
     "cards": [
-      { "id": "tab", "title": "Verdict in the tab", "body": "Score, threat level, and Tier 3 Gemini summary appear inline." },
-      { "id": "toast", "title": "Instant page toast", "body": "Lightweight Page Scanned banner keeps employees moving." },
-      { "id": "report", "title": "One-click full report", "body": "Jump to the full console breakdown when deeper review is needed." }
+      { "id": "tab", "title": "Result right on the page", "body": "Score, safety label, and Gemini summary open inside the same tab." },
+      { "id": "toast", "title": "Quick popup alert", "body": "A small banner tells staff right away if a page looks safe." },
+      { "id": "report", "title": "Open full details anytime", "body": "One click opens the full report inside the dashboard when needed." }
     ],
     "caption": "Extension Action Center · Tier 3 Gemini"
   }

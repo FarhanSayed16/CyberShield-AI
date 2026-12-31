@@ -1,18 +1,18 @@
 {
   "id": "20e-live-feed",
-  "title": "Live feed",
+  "title": "Live updates",
   "act": "IV",
   "flags": ["optional"],
   "layout": "concept",
   "content": {
-    "kicker": "Optional detail · WebSocket",
-    "headline": "The console can update live",
-    "body": "Signed-in dashboards subscribe to new threats and AI events in real time.",
+    "kicker": "Optional detail · Live feed",
+    "headline": "Live updates inside the dashboard",
+    "body": "Signed-in dashboards refresh automatically when new prompts or threats arrive.",
     "cards": [
-      { "id": "ws", "title": "WebSocket after login", "body": "Streams live event notifications without manual refresh." },
-      { "id": "rooms", "title": "Org scoped rooms", "body": "Each organization receives only its own updates." },
-      { "id": "safe", "title": "No prompt dump on socket", "body": "Raw prompt text is not broadcast over the WebSocket." }
+      { "id": "ws", "title": "Real-time updates", "body": "Shows new alerts without needing to refresh the page." },
+      { "id": "rooms", "title": "Separate per company", "body": "Each business receives only its own updates." },
+      { "id": "safe", "title": "Prompt text stays hidden", "body": "Full prompt text is not pushed over the live feed." }
     ],
-    "caption": "Requires an active API connection; free Render instances sleep when idle."
+    "caption": "Needs an active backend; free Render hosting sleeps when idle."
   }
 }
