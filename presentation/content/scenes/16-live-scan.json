@@ -13,7 +13,7 @@
     "cards": [
       { "id": "score", "title": "Risk score & level", "body": "Instant severity badge paired with a 0–100 numeric score." },
       { "id": "reason", "title": "Named indicators", "body": "Exact signals detected instead of an opaque red warning." },
-      { "id": "action", "title": "Explanation & actions", "body": "Plain-language rationale with practical next steps." }
+      { "id": "action", "title": "Explanation & actions", "body": "Plain-language steps any manager or owner can act on." }
     ],
     "caption": "Sample output card · live /dashboard in demo"
   }

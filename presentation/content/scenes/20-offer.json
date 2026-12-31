@@ -7,21 +7,21 @@
   "content": {
     "kicker": "Pricing & trial",
     "headline": "Trial first, then Starter",
-    "body": "A new organization starts on a 14-day trial before moving to Starter.",
+    "body": "MSMEs start quantifying employee AI usage on a 14-day trial before moving to Starter.",
     "cards": [
       {
         "id": "trial",
         "title": "Trial",
         "body": "14 days",
         "detail": "Up to 5 seats",
-        "points": ["Observe mode by default", "500 events / day · 100 scans / day", "Full Guard and Explainer jobs"]
+        "points": ["Observe mode to quantify baseline", "500 events / day · 100 scans / day", "Full Guard and Explainer jobs"]
       },
       {
         "id": "starter",
         "title": "Starter",
         "body": "Rs 4,999 / mo",
         "detail": "Up to 10 seats",
-        "points": ["Or $149 per month billed globally", "2,000 events / day · 500 scans / day", "Same Guard and Explainer jobs"]
+        "points": ["Or $149 per month billed globally", "2,000 events / day · 500 scans / day", "Observe, Warn, and Block modes"]
       }
     ],
     "caption": "Published Trial and Starter plan limits."
