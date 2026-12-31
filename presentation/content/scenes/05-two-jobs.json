@@ -7,17 +7,17 @@
   "content": {
     "kicker": "Product overview",
     "headline": "One product, two jobs",
-    "body": "One console and one extension cover both AI workplace visibility and ad-hoc threat checks.",
+    "body": "Quantify and guard employee AI usage while checking everyday phishing and threat inputs.",
     "leftTitle": "AI Workplace Guard",
     "leftItems": [
-      "Track prompt sends — Who sent what across ChatGPT, Claude, Gemini, Search",
-      "DLP for secrets and PII — Detects keys and custom org patterns",
-      "Observe, warn, or block — New orgs start in observe mode first"
+      "Track employee prompts — Who wrote what across ChatGPT, Claude, Gemini, Search",
+      "Catch accidental leaks — DLP detects secrets, PII, and custom org patterns",
+      "Quantify then prevent — Start in Observe, escalate to Warn or Block"
     ],
     "rightTitle": "Threat Explainer",
     "rightItems": [
       "Multi-type checks — URL, email text, prompt injection, and images",
-      "Image authenticity — Signals suspicious visuals (no video analysis)",
+      "Image authenticity — Flags manipulated visuals (no video analysis)",
       "Shared contract — Same score, indicators, and next actions"
     ]
   }

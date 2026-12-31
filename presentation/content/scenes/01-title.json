@@ -7,12 +7,12 @@
   "content": {
     "kicker": "Product briefing",
     "headline": "Explainable defense for AI work",
-    "body": "One Chrome extension and one admin console for teams that already use public AI tools.",
-    "bullets": ["See the prompt", "Score the risk", "Explain the next step"],
+    "body": "Monitor how employees use public AI tools, quantify risky prompts, and prevent accidental data leaks — from one extension and one console.",
+    "bullets": ["Quantify AI usage", "Monitor prompts", "Prevent leaks"],
     "steps": [
-      { "title": "Employee uses AI", "body": "ChatGPT, Claude, Gemini, Google Search" },
-      { "title": "Prompt is recorded", "body": "The extension captures the send on-page" },
-      { "title": "Team gets the reason", "body": "Score, indicators, and next action" }
+      { "title": "Employee writes prompt", "body": "ChatGPT, Claude, Gemini, Search" },
+      { "title": "Usage is logged & scored", "body": "Prompts and risk captured on-page" },
+      { "title": "Team reviews or prevents", "body": "Observe, warn, or block with reasons" }
     ]
   }
 }

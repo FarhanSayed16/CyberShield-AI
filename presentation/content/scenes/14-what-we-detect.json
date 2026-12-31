@@ -7,7 +7,7 @@
   "content": {
     "kicker": "Coverage",
     "headline": "Four checks, one console",
-    "body": "Built for the day-to-day risks product teams actually run into.",
+    "body": "Built for the day-to-day AI and threat risks MSME business teams actually face.",
     "cards": [
       {
         "id": "url",
@@ -34,6 +34,6 @@
         "points": ["Video files are explicitly refused in this release"]
       }
     ],
-    "caption": "Plus workplace secrets & PII inside AI prompts · No video deepfake analysis."
+    "caption": "Plus employee secrets & PII inside AI prompts · No video deepfake analysis."
   }
 }

@@ -6,26 +6,26 @@
   "layout": "checklist",
   "content": {
     "kicker": "Target audience",
-    "headline": "Built for growing product teams",
-    "body": "Commercial focus: small teams without a dedicated SOC.",
+    "headline": "Built for MSMEs and growing teams",
+    "body": "A practical system to watch employee AI usage — quantify first, then monitor and prevent leaks.",
     "cards": [
       {
-        "id": "size",
-        "title": "10 to 100 person startups",
-        "body": "Teams already pasting code, tickets, and docs into public AI.",
-        "points": ["Immediate visibility without deploying an enterprise proxy"]
+        "id": "msme",
+        "title": "MSMEs & growing business teams",
+        "body": "Owners, operations managers, and team leads without a dedicated security team.",
+        "points": ["Fits sales, support, ops, and engineering teams using public AI"]
       },
       {
-        "id": "buyer",
-        "title": "Engineering lead buyer",
-        "body": "Designed for a technical lead who reviews risk directly.",
-        "points": ["Clear explanations instead of raw SOC log queues"]
+        "id": "monitor",
+        "title": "Employee prompt monitoring & prevention",
+        "body": "Track how employees write prompts and what data they send across AI tools.",
+        "points": ["Catches intentional and unintentional company data leaks"]
       },
       {
-        "id": "rollout",
-        "title": "India first, trial before paid",
-        "body": "Start small, verify fit, and expand only after review.",
-        "points": ["14-day trial for up to 5 seats before Starter"]
+        "id": "quantify",
+        "title": "Quantify first, enforce when ready",
+        "body": "Start quietly to measure real AI usage before warning or blocking staff.",
+        "points": ["India-first 14-day trial (5 seats) before Starter (10 seats)"]
       }
     ]
   }

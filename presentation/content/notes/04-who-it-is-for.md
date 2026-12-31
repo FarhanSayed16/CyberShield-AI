@@ -1,1 +1,1 @@
-Target is Indian startups with 10 to 100 seats. The buyer is the engineering lead, not a SOC. Keep this slide commercial. Source: Phase0 kickoff and the one-pager.
+Target is MSMEs and growing business teams (not only tech startups with a SOC). Buyers include founders, operations managers, and team leads who want to quantify employee AI usage first, monitor prompts for intentional or accidental data leaks, and then tighten to Warn or Block. Mention 14-day trial (5 seats) before Starter (10 seats).

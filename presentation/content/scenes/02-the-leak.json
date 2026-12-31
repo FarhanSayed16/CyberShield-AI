@@ -7,27 +7,27 @@
   "content": {
     "kicker": "The problem",
     "headline": "Company data already leaves in prompts",
-    "body": "Employees use public AI inside normal work. Without browser visibility, teams have no record.",
+    "body": "Employees use public AI inside everyday work — often sharing sensitive details unintentionally.",
     "cards": [
       {
         "id": "paste",
-        "title": "Employee pastes",
-        "body": "Everyday work context moves straight into a chat box.",
-        "points": ["API keys and credentials", "Customer notes and internal text"]
+        "title": "Employees paste work data",
+        "body": "Prompts often carry business context outside the company.",
+        "points": ["Client notes, contracts, and internal drafts", "API keys, passwords, and personal data", "Shared intentionally or by accident"]
       },
       {
         "id": "receive",
         "title": "Public AI receives it",
-        "body": "Prompts go out across the four sites teams open daily.",
-        "points": ["ChatGPT, Claude, and Gemini", "Google Search queries"]
+        "body": "Information leaves through the browser tabs teams open daily.",
+        "points": ["ChatGPT, Claude, and Gemini chats", "Google Search queries", "No browser-level gate by default"]
       },
       {
         "id": "blindspot",
-        "title": "No company record",
-        "body": "Security and engineering leads are left blind after the send.",
-        "points": ["No prompt audit trail", "Nothing for managers to review"]
+        "title": "No visibility or record",
+        "body": "Owners and managers cannot quantify exposure or review incidents.",
+        "points": ["No prompt history per employee or team", "No alert when risky data leaves", "Nothing to review after a leak"]
       }
     ],
-    "caption": "Shadow AI is already part of everyday engineering work."
+    "caption": "Shadow AI is already part of everyday MSME team work."
   }
 }

@@ -83,7 +83,25 @@ export function ConceptLayout({ scene }: { scene: Scene }) {
   if (scene.id === "02-the-leak") {
     return (
       <div className="flex h-full min-h-0 flex-col">
-        <Headline scene={scene} />
+        <div className="mb-2.5 flex shrink-0 items-center justify-between gap-6">
+          <div className="min-w-0">
+            {scene.content.kicker ? (
+              <p className="mb-0.5 text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--muted)]">{scene.content.kicker}</p>
+            ) : null}
+            <h1 className="text-[clamp(1.3rem,2vw,1.9rem)] font-bold leading-[1.1] tracking-[-0.025em] text-[var(--ink)]">
+              {scene.content.headline}
+            </h1>
+            {scene.content.body ? (
+              <p className="mt-0.5 max-w-2xl text-[12.5px] leading-snug text-[var(--muted)] md:text-[13.5px]">{scene.content.body}</p>
+            ) : null}
+          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/illustrations/leak-concept.png"
+            alt="Laptop sending document, key, and code icons into an unmonitored cloud chat bubble"
+            className="hide-compact h-auto max-h-[min(108px,18dvh)] w-auto shrink-0 object-contain"
+          />
+        </div>
         <LeakFlow cards={scene.content.cards || []} caption={scene.content.caption} />
       </div>
     );
@@ -109,7 +127,7 @@ export function CompareLayout({ scene }: { scene: Scene }) {
     return (
       <div className="flex h-full min-h-0 flex-col">
         <Headline scene={scene} />
-        <PolicyModes cards={scene.content.cards || []} />
+        <PolicyModes cards={scene.content.cards || []} caption={scene.content.caption} />
       </div>
     );
   }

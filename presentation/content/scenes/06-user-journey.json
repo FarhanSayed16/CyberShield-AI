@@ -6,15 +6,40 @@
   "layout": "pipeline",
   "content": {
     "kicker": "Onboarding flow",
-    "headline": "From signup to a reviewed prompt",
-    "body": "Five straightforward steps. No second product to deploy.",
-    "steps": [
-      { "title": "Signup", "body": "Admin creates a 14-day trial org." },
-      { "title": "Invite", "body": "Copy accept link to each teammate." },
-      { "title": "Install", "body": "Load extension and paste org tokens." },
-      { "title": "Work", "body": "Use ChatGPT, Claude, Gemini, Search." },
-      { "title": "Review", "body": "Admin checks activity, alerts, actions." }
+    "headline": "From signup to monitored AI work",
+    "body": "Five straightforward steps to start quantifying team prompt activity without heavy IT setup.",
+    "cards": [
+      {
+        "id": "signup",
+        "title": "Signup",
+        "body": "Owner creates a 14-day trial organization.",
+        "points": ["Up to 5 seats included", "Observe mode by default"]
+      },
+      {
+        "id": "invite",
+        "title": "Invite",
+        "body": "Share the accept link with each employee.",
+        "points": ["Copied manually in v1", "Assigns role per teammate"]
+      },
+      {
+        "id": "install",
+        "title": "Install",
+        "body": "Load Chrome extension and connect org tokens.",
+        "points": ["Unpacked MV3 install", "Links user to org policy"]
+      },
+      {
+        "id": "work",
+        "title": "Work",
+        "body": "Teams keep using everyday AI tools normally.",
+        "points": ["ChatGPT, Claude, Gemini", "Plus Google Search"]
+      },
+      {
+        "id": "review",
+        "title": "Review",
+        "body": "Quantify usage, review prompts, tighten policy.",
+        "points": ["Activity & risk alerts", "Move to Warn or Block"]
+      }
     ],
-    "caption": "Manual invites (not emailed) · unpacked Chrome install."
+    "caption": "No proxy, VPN, or second security product needed — invites are copied manually in v1."
   }
 }

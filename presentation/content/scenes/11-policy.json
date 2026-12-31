@@ -5,31 +5,32 @@
   "flags": ["core"],
   "layout": "compare",
   "content": {
-    "kicker": "Rollout controls",
+    "kicker": "Quantify · Monitor · Prevent",
     "headline": "Start in observe, tighten later",
-    "body": "New organizations record first rather than hard-blocking AI on day one.",
+    "body": "Measure how employees actually use AI first, then add warnings or blocks once baselines are clear.",
     "cards": [
       {
         "id": "observe",
         "title": "Observe",
-        "body": "Low-friction baseline for new teams.",
-        "detail": "Default",
-        "points": ["AI site still sends as normal", "Prompt is logged for review", "Zero workflow disruption"]
+        "body": "Phase 1 — Quantify real employee AI usage silently.",
+        "detail": "Default · Quantify",
+        "points": ["AI site still sends as normal", "Every prompt is logged and scored", "Shows who uses which AI tool", "Zero disruption to daily work"]
       },
       {
         "id": "warn",
         "title": "Warn",
-        "body": "Pause before sending risky content.",
-        "detail": "Prompt user",
-        "points": ["Employee sees risk warning", "Can cancel before the send", "Event is still recorded"]
+        "body": "Phase 2 — Coach staff before sensitive data leaves.",
+        "detail": "Monitor",
+        "points": ["Flags risky prompts before send", "Employee can cancel or revise", "Helps curb accidental data leaks", "Event stays recorded for review"]
       },
       {
         "id": "block",
         "title": "Block",
-        "body": "Stop flagged sends under strict policy.",
-        "detail": "Enforce",
-        "points": ["Submission is prevented", "Reason is shown in-page", "Event is still stored for audit"]
+        "body": "Phase 3 — Enforce hard prevention on risky sends.",
+        "detail": "Prevent",
+        "points": ["Flagged send is stopped in-tab", "Clear reason is shown on screen", "Stops secrets and policy breaches", "Full audit event stays stored"]
       }
-    ]
+    ],
+    "caption": "Recommended MSME rollout: Observe first to establish baseline, then graduate to Warn and Block."
   }
 }
